@@ -1,0 +1,8 @@
+<grain.geo.PhaseResults 'remblai': completed, 5 step(s)> - 7 appels de suivi
+surpression maximale : 25.6 kPa
+sous l'axe, entre 0 et -1 m : p_excess / q = 0.755
+surpression / variation de la contrainte moyenne totale : 0.978
+tassement immédiat sous l'axe : 7.50 mm
+<grain.geo.PhaseResults 'sécurité': factor of safety 1.379, 16 step(s)>
+coefficient de sécurité : 1.379 (Griffiths et Lane : 1,4)
+dernières étapes (ΣMsf, déplacement max en mm) : [(1.3785, 335.5), (1.3785, 556.2), (1.3785, 997.8)]

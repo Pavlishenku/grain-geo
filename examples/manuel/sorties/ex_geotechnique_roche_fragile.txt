@@ -1,0 +1,5 @@
+déformation plastique 0.0 % : m_b = 2.40, compression simple 4.28 MPa
+déformation plastique 0.5 % : m_b = 1.40, compression simple 1.79 MPa
+déformation plastique 1.0 % : m_b = 0.82, compression simple 0.69 MPa
+sans adoucissement : la paroi avance de 19 mm, roche rompue jusqu'à 4.5 m de l'axe
+avec adoucissement : la paroi avance de 37 mm, roche rompue jusqu'à 5.9 m de l'axe

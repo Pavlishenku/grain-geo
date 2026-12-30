@@ -1,0 +1,4 @@
+phase        mean s_u below the fill      factor of safety
+at once                  6.5 kPa                   1.06
+lift 1                   6.5 kPa                   1.52
+lift 2                  10.4 kPa                   1.36

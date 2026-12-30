@@ -1,0 +1,4 @@
+sand       k = 8.2e-05 m/s, n = 0.43: S = 0.15 on average, 0.11 at the top
+sandy_loam k = 1.2e-05 m/s, n = 0.41: S = 0.32 on average, 0.21 at the top
+silt_loam  k = 1.3e-06 m/s, n = 0.45: S = 0.70 on average, 0.55 at the top
+clay       k = 5.6e-07 m/s, n = 0.38: S = 0.95 on average, 0.92 at the top

@@ -1,0 +1,5 @@
+test                     s_u / s_A
+triaxial compression        0.990
+triaxial extension          0.390
+simple shear                0.650
+bearing capacity q / s_A: 3.527; slip lines 3.521; isotropic 5.142

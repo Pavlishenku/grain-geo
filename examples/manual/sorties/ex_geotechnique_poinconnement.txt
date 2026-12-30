@@ -1,0 +1,2 @@
+prevent_punching=False : 0 elastic points out of 123 in the zone below the foot, 2796 plastic points in all
+prevent_punching=True : 123 elastic points out of 123 in the zone below the foot, 2673 plastic points in all

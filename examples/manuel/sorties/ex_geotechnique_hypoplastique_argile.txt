@@ -1,0 +1,8 @@
+essai triaxial non drainé sous 100 kPa : résistance et pression moyenne à 30 %
+surconsolidation 1 : s_u =  22.0 kPa (état critique  22.0), p =  50.0 kPa
+surconsolidation 2 : s_u =  44.1 kPa (état critique  44.1), p = 100.0 kPa
+surconsolidation 5 : s_u = 110.2 kPa (état critique 110.2), p = 250.0 kPa
+argile normalement consolidée : K0 = 0.687, p_e/p = 1.13
+tassement de la bande sous 60 kPa [mm]
+surconsolidation 1.2 : 372
+surconsolidation 3.0 : 88

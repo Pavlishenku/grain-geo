@@ -1,0 +1,4 @@
+30 pas, temps 1157 jours
+succion en tête -49.050 kPa (formule -49.050 kPa)
+écart max à p_w = -gamma_w y : 8.9e-16 gamma_w H ; à S = exp(-alpha y) : 2.2e-16
+tassement 11.1868 mm (formule 11.1868 mm)

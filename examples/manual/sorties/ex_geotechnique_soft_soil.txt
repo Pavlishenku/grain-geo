@@ -1,0 +1,5 @@
+settlement under q2: -197.044 mm (closed form -197.098 mm)
+points on the cap: 100%
+σ'_h / σ'_v: 0.5774 (K0nc = 0.5774)
+overconsolidated (POP = 60 kPa) under 40 kPa: -21.737 mm, 100% of the points elastic
+with creep: -21.74 mm at 1 days, -62.74 mm at 3651 days

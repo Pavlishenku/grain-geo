@@ -1,0 +1,5 @@
+normally consolidated settlement: -15.481 mm (closed form -15.542 mm)
+points on the cap: 100%
+σ'_h / σ'_v: 0.4265 (K0nc = 0.4264)
+overconsolidated (POP = 50 kPa) under 40 kPa: -3.079 mm, 100% of the points elastic
+with HSsmall: -1.441 mm, G / G_ur from 1.00 to 1.90

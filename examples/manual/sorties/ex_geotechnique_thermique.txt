@@ -1,0 +1,5 @@
+freezing front after 30 days: 0.72 m (Neumann: 0.72 m)
+   1 d:  669 W, outlet at 3.67 °C
+  10 d:  527 W, outlet at 3.32 °C
+  30 d:  479 W, outlet at 3.20 °C
+  90 d:  441 W, outlet at 3.10 °C

@@ -1,0 +1,8 @@
+<grain.geo.PhaseResults 'embankment': completed, 5 step(s)> - 7 progress calls
+largest excess pressure: 25.6 kPa
+under the axis, between 0 and -1 m: p_excess / q = 0.755
+excess pressure / change of the mean total stress: 0.978
+immediate settlement under the axis: 7.50 mm
+<grain.geo.PhaseResults 'safety': factor of safety 1.379, 16 step(s)>
+factor of safety: 1.379 (Griffiths and Lane: 1.4)
+last steps (Sum Msf, largest displacement in mm): [(1.3785, 335.5), (1.3785, 556.2), (1.3785, 997.8)]

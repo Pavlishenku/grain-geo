@@ -1,0 +1,3 @@
+rain 2 K_s          : the soil takes +1.050000 K_s (closed form +1.050000), surface p_w +0.981 kPa
+rain 0.5 K_s        : the soil takes +0.500000 K_s (closed form +0.500000), surface p_w -5.555 kPa
+evaporation 0.5 K_s : the soil takes -0.098938 K_s (closed form -0.098938), surface p_w -29.430 kPa

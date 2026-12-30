@@ -1,0 +1,3 @@
+installed (P0 = 100 kN): force of 92.6 kN at most, zero at both ends
+bond of the grout: 40.8 to 49.8 kN/m with the depth
+pulled: out of the ground at 272 kN of the 400 asked for

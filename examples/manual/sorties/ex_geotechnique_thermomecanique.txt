@@ -1,0 +1,5 @@
+heave by freezing: 35.49 mm (formula: 35.49 mm)
+  19 d at 1 m:   7.2 °C, excess pressure  3258 kPa (solution: 3364)
+  40 d at 1 m:   9.4 °C, excess pressure  3115 kPa (solution: 3117)
+  61 d at 1 m:  10.3 °C, excess pressure  2791 kPa (solution: 2781)
+ 100 d at 1 m:  11.3 °C, excess pressure  2341 kPa (solution: 2331)

@@ -1,0 +1,2 @@
+k_phi = 1e+09 N m/rad/m: M = 33.2604 kN m/m (closed form 33.2604), end rotation 16.630 µrad (16.630), end reaction 63.913 kN/m (63.913)
+k_phi = 0e+00 N m/rad/m: M = 0.0000 kN m/m (closed form 0.0000), end rotation 43.945 µrad (43.945), end reaction 75.000 kN/m (75.000)

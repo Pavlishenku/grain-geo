@@ -1,0 +1,13 @@
+essai triaxial drainé, q / p : pic, puis à 40 %
+lâche,  50 kPa : 1.366 1.366
+lâche, 800 kPa : 1.379 1.379
+dense,  50 kPa : 2.058 1.469
+dense, 800 kPa : 1.719 1.465
+état critique, 6 sin / (3 - sin) : 1.375
+cinq cycles non drainés de 0,05 % sous 200 kPa, pression moyenne restante
+déformation intergranulaire : non, 43 kPa
+déformation intergranulaire : oui, 173 kPa
+tassement de la bande sous 100 kPa, puis après déchargement [mm]
+sans déformation intergranulaire : 30.5 puis 22.9
+avec, nulle au départ            : 2.7 puis 0.1
+avec, mobilisée verticalement    : 30.2 puis 27.7

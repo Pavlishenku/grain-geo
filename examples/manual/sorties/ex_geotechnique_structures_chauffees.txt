@@ -1,0 +1,4 @@
+excavation: strut   -85.3 kN, |M| max  18.6 kN m/m
+summer  : strut  -177.7 kN, |M| max  23.2 kN m/m
+winter  : strut  -112.3 kN, |M| max  36.0 kN m/m
+warming adds 92 kN, 12 % of E A alpha dT = 750 kN

@@ -1,0 +1,12 @@
+no retardation
+  x = 0.2 m : c = 0.99925 (closed form 0.99927)
+  x = 0.3 m : c = 0.98385 (closed form 0.98390)
+  x = 0.4 m : c = 0.86785 (closed form 0.86791)
+  x = 0.5 m : c = 0.53927 (closed form 0.53951)
+  mass in the column: 3.0604 g per metre
+R = 2, λ = 1e-3 /s
+  x = 0.2 m : c = 0.67775 (closed form 0.67782)
+  x = 0.3 m : c = 0.22473 (closed form 0.22504)
+  x = 0.4 m : c = 0.01685 (closed form 0.01703)
+  x = 0.5 m : c = 0.00018 (closed form 0.00022)
+  mass in the column: 2.7739 g per metre

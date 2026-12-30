@@ -1,0 +1,3 @@
+5064 stress points, σ'_v deviation from Terzaghi 1.6e-10 Pa
+at the base: p_w = 82.22 kPa, σ'_v = -37.51 kPa
+gradient i = 0.40, critical gradient i_c = 1.039, safety against heave 2.60

@@ -1,0 +1,10 @@
+triaxial test at 100 kPa, deviator in kPa: peak, then at 20%
+loose, drained   :  182.2  182.2
+loose, undrained :   60.1   31.4
+dense, drained   :  261.7  203.9
+dense, undrained : 3986.1 3986.1
+loose, undrained, critical state: 29.9 kPa
+psi = +0.03, drained    : load carried 100 kPa of 100
+psi = +0.03, undrained_a: load carried 14 kPa of 100
+psi = +0.01, undrained_a: load carried 35 kPa of 100
+psi = -0.05, undrained_a: load carried 100 kPa of 100

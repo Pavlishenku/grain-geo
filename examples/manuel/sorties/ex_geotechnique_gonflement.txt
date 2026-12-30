@@ -1,0 +1,7 @@
+sous   10 kPa : gonflement final 6.53 %
+sous  100 kPa : gonflement final 3.53 %
+sous  500 kPa : gonflement final 1.43 %
+sous 1500 kPa : gonflement final 0.00 %
+soutènement   0 kPa : la paroi avance de  9.2 mm en 100 jours et de 31.9 mm en 10 ans, le gonflement dépasse 1 % sur 1.8 m
+soutènement 100 kPa : la paroi avance de  7.3 mm en 100 jours et de 26.8 mm en 10 ans, le gonflement dépasse 1 % sur 1.7 m
+soutènement 300 kPa : la paroi avance de  4.8 mm en 100 jours et de 19.1 mm en 10 ans, le gonflement dépasse 1 % sur 1.3 m

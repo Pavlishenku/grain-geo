@@ -1,0 +1,7 @@
+argile seule     : charge ultime  11.0 MN (déplacement de D/10 au niveau du sol)
+argile sur sable : charge ultime  30.2 MN (déplacement de D/10 au niveau du sol)
+sous 4 MN et 60 MN.m : tête 0.15 m, rotation au sol 1.5 mrad,
+moment le plus grand 271 MN.m à 5.2 m de profondeur
+à 10 m : raideur initiale 286 MN/m², réaction à 10 cm 1617 kN/m
+sur le sol      : 0.242 Hz, 1.249 Hz
+encastré au sol : 0.270 Hz, 1.516 Hz

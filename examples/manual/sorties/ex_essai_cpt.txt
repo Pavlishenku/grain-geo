@@ -1,0 +1,7 @@
+ 0.0 to  5.0 m: zone 6 (Ic = 1.61)
+    friction angle 42°
+ 5.0 to 12.0 m: zone 3 (Ic = 3.16)
+    undrained strength 45 kPa, standard deviation 4 kPa
+layer 1: E' = 48 MPa, drained, k = 1.1e-04 m/s
+layer 2: E' = 4 MPa, undrained_b, k = 2.2e-09 m/s
+2 layers in the section, water table at -2.0 m

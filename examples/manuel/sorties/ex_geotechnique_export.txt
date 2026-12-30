@@ -1,0 +1,14 @@
+étape 2 sur 5 : ΣMstage = 0.20, tassement maximal 2.40 mm
+étape 4 sur 5 : ΣMstage = 0.80, tassement maximal 9.60 mm
+remblai_sol.pvd
+remblai_points.pvd
+remblai_sol_001.vtu
+remblai_points_001.vtu
+remblai_sol_002_002.vtu
+remblai_sol_002_004.vtu
+remblai_sol_002.vtu
+remblai_points_002_002.vtu
+remblai_points_002_004.vtu
+remblai_points_002.vtu
+cluster 1 : sxx = -25.6 kPa, uy = -2.69 mm
+cluster 2 : sxx = -40.3 kPa, uy = -2.69 mm

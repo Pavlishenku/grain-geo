@@ -1,0 +1,9 @@
+2 years: 20.0 m put down, surface at 15.43 m, excess pressure at the base 43 kPa
+5 years: 21.0 m put down, surface at 12.26 m, excess pressure at the base 47 kPa
+final height: 9.19 m
+95 % of the settlement after 16.0 years
+with a drained base: 8.9 years
+z =  0.05 m: e = 2.19, sigma' =   9.2 kPa, u =  43.4 kPa
+z =  3.85 m: e = 3.40, sigma' =   1.1 kPa, u =  34.1 kPa
+z =  9.02 m: e = 4.74, sigma' =   0.2 kPa, u =  17.6 kPa
+z = 15.33 m: e = 5.50, sigma' =   0.0 kPa, u =   0.3 kPa

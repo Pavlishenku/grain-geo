@@ -1,0 +1,3 @@
+Sable : E' = 30 MPa, drained (Triaxiaux drainés, forage F2)
+Argile : E' = 8 MPa, undrained_b (Scissomètre, 4 à 9 m)
+2 matériaux ajoutés, 1 renommé : Sable, Sable (2), Argile

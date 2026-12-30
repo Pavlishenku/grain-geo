@@ -1,0 +1,4 @@
+30 steps, time 1157 days
+suction at the top -49.050 kPa (formula -49.050 kPa)
+largest gap to p_w = -gamma_w y: 8.9e-16 gamma_w H; to S = exp(-alpha y): 2.2e-16
+settlement 11.1868 mm (formula 11.1868 mm)

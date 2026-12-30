@@ -1,0 +1,3 @@
+sand: q = 269.0 kPa at the end (failure at 269.0 kPa), on the hyperbola to 1e-6
+clay: q_f = 68.92 kPa (closed form 68.92 kPa), u = 65.5 kPa
+soft clay: ε = 0.0281 after 1000 days of creep (closed form 0.0276)

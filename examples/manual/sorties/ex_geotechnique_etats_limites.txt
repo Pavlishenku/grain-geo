@@ -1,0 +1,9 @@
+excavation (EC7 AC1-1) verified
+  wall    M =     30 kN m/m  E_d/R_d = 0.10
+  strut   N =    -75 kN      E_d/R_d = 0.16
+excavation (EC7 AC1-2) verified
+  wall    M =     41 kN m/m  E_d/R_d = 0.13
+  strut   N =   -116 kN      E_d/R_d = 0.26
+excavation (EC7 AC2*)  verified
+  wall    M =     37 kN m/m  E_d/R_d = 0.12
+  strut   N =    -88 kN      E_d/R_d = 0.19

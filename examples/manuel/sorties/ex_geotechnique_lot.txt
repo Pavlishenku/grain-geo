@@ -1,0 +1,3 @@
+fouille de 1 m : soulèvement 5.35 mm (forme fermée 5.35 mm)
+fouille de 2 m : soulèvement 10.70 mm (forme fermée 10.70 mm)
+fouille de 3 m : soulèvement 16.05 mm (forme fermée 16.05 mm)

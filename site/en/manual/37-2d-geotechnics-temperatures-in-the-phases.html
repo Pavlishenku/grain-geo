@@ -1,0 +1,203 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><title>2D geotechnics: temperatures in the phases — Python API User Manual — grain</title><meta name="description" content="A phase can change the temperature of the ground: artificial freezing, heat source, energy geostructure, heated wall. The soil expands or contracts, and …"/><link rel="canonical" href="https://pavlishenku.github.io/grain-geo/en/manual/37-2d-geotechnics-temperatures-in-the-phases.html"/><link rel="alternate" hreflang="en" href="https://pavlishenku.github.io/grain-geo/en/manual/37-2d-geotechnics-temperatures-in-the-phases.html"/><link rel="alternate" hreflang="fr" href="https://pavlishenku.github.io/grain-geo/fr/manuel/37-geotechnique-2d-temperatures-dans-les-phases.html"/><link rel="stylesheet" href="../../assets/fonts.css"/><link rel="stylesheet" href="../../assets/katex/katex.min.css"/><link rel="stylesheet" href="../../assets/site.css"/></head><body><header class="bandeau"><div class="bandeau-int"><a class="nom" href="../../en/index.html">grain</a><nav><a href="../../en/index.html">Home</a><a href="../../en/manual/index.html" class="actif">User manual</a><a href="../../en/principles/index.html">Calculation principles</a><a href="../../en/manual/commands.html">Command summary</a></nav><span class="langue"><b>EN</b> · <a href="../../fr/manuel/37-geotechnique-2d-temperatures-dans-les-phases.html" hreflang="fr">Français</a></span></div></header><div class="cadre"><nav class="table-nav"><div class="doc"><a href="../../en/manual/index.html">Python API User Manual</a></div><div class="partie">Getting started</div><ol><li><a href="../../en/manual/01-overview.html"><span class="n">1</span>Overview</a></li><li><a href="../../en/manual/02-installation.html"><span class="n">2</span>Installation</a></li><li><a href="../../en/manual/03-units-axes-and-sign-conventions.html"><span class="n">3</span>Units, axes and sign conventions</a></li></ol><div class="partie">Geotechnical project</div><ol><li><a href="../../en/manual/04-2d-geotechnics.html"><span class="n">4</span>2D geotechnics</a></li><li><a href="../../en/manual/05-2d-geotechnics-undrained-behaviour-safety-calculation-progre.html"><span class="n">5</span>2D geotechnics: undrained behaviour, safety, calculation progress</a></li><li><a href="../../en/manual/06-2d-geotechnics-structures-and-interfaces.html"><span class="n">6</span>2D geotechnics: structures and interfaces</a></li><li><a href="../../en/manual/07-updated-mesh.html"><span class="n">7</span>Updated mesh</a></li></ol><div class="partie">Soil and rock models</div><ol><li><a href="../../en/manual/08-2d-geotechnics-hardening-soil.html"><span class="n">8</span>2D geotechnics: Hardening Soil</a></li><li><a href="../../en/manual/09-2d-geotechnics-soft-soil.html"><span class="n">9</span>2D geotechnics: Soft Soil</a></li><li><a href="../../en/manual/10-2d-geotechnics-modified-cam-clay.html"><span class="n">10</span>2D geotechnics: Modified Cam-Clay</a></li><li><a href="../../en/manual/11-2d-geotechnics-generalised-hoek-brown.html"><span class="n">11</span>2D geotechnics: generalised Hoek-Brown</a></li><li><a href="../../en/manual/12-2d-geotechnics-anisotropic-elasticity-and-jointed-rock.html"><span class="n">12</span>2D geotechnics: anisotropic elasticity and Jointed Rock</a></li><li><a href="../../en/manual/13-2d-geotechnics-clay-of-anisotropic-strength-ngi-adp.html"><span class="n">13</span>2D geotechnics: clay of anisotropic strength (NGI-ADP)</a></li><li><a href="../../en/manual/14-2d-geotechnics-clay-under-cyclic-loading-udcam-s.html"><span class="n">14</span>2D geotechnics: clay under cyclic loading (UDCAM-S)</a></li><li><a href="../../en/manual/15-2d-geotechnics-k0-consolidated-clay-sekiguchi-ohta.html"><span class="n">15</span>2D geotechnics: K0-consolidated clay (Sekiguchi-Ohta)</a></li><li><a href="../../en/manual/16-2d-geotechnics-liquefaction-of-sands-pm4sand.html"><span class="n">16</span>2D geotechnics: liquefaction of sands (PM4Sand)</a></li><li><a href="../../en/manual/17-2d-geotechnics-sands-by-their-state-parameter-norsand.html"><span class="n">17</span>2D geotechnics: sands by their state parameter (NorSand)</a></li><li><a href="../../en/manual/18-2d-geotechnics-pore-pressure-build-up-in-sands-ubc3d-plm.html"><span class="n">18</span>2D geotechnics: pore pressure build-up in sands (UBC3D-PLM)</a></li><li><a href="../../en/manual/19-2d-geotechnics-clays-and-silts-under-earthquakes-pm4silt.html"><span class="n">19</span>2D geotechnics: clays and silts under earthquakes (PM4Silt)</a></li><li><a href="../../en/manual/20-2d-geotechnics-concrete-and-sprayed-concrete-concrete.html"><span class="n">20</span>2D geotechnics: concrete and sprayed concrete (Concrete)</a></li><li><a href="../../en/manual/21-2d-geotechnics-creep-of-rocks-and-salt.html"><span class="n">21</span>2D geotechnics: creep of rocks and salt</a></li><li><a href="../../en/manual/22-2d-geotechnics-soil-models-of-the-user.html"><span class="n">22</span>2D geotechnics: soil models of the user</a></li><li><a href="../../en/manual/23-2d-geotechnics-hypoplasticity-of-sands.html"><span class="n">23</span>2D geotechnics: hypoplasticity of sands</a></li><li><a href="../../en/manual/24-2d-geotechnics-unsaturated-soils-barcelona-model.html"><span class="n">24</span>2D geotechnics: unsaturated soils, Barcelona model</a></li><li><a href="../../en/manual/25-2d-geotechnics-clays-and-sands-at-the-critical-state-casm.html"><span class="n">25</span>2D geotechnics: clays and sands at the critical state (CASM)</a></li><li><a href="../../en/manual/26-2d-geotechnics-swelling-of-rocks.html"><span class="n">26</span>2D geotechnics: swelling of rocks</a></li><li><a href="../../en/manual/27-2d-geotechnics-viscoelasticity-of-rocks.html"><span class="n">27</span>2D geotechnics: viscoelasticity of rocks</a></li><li><a href="../../en/manual/28-2d-geotechnics-hypoplasticity-of-clays.html"><span class="n">28</span>2D geotechnics: hypoplasticity of clays</a></li><li><a href="../../en/manual/29-2d-geotechnics-sands-under-a-large-number-of-cycles-sanisand.html"><span class="n">29</span>2D geotechnics: sands under a large number of cycles (SANISAND-MS)</a></li><li><a href="../../en/manual/30-2d-geotechnics-undrained-strength-from-the-consolidation-sha.html"><span class="n">30</span>2D geotechnics: undrained strength from the consolidation (SHANSEP)</a></li></ol><div class="partie">Dynamics, tunnels, temperatures and results</div><ol><li><a href="../../en/manual/31-2d-geotechnics-dynamic-phases.html"><span class="n">31</span>2D geotechnics: dynamic phases</a></li><li><a href="../../en/manual/32-2d-geotechnics-reading-the-results.html"><span class="n">32</span>2D geotechnics: reading the results</a></li><li><a href="../../en/manual/33-2d-geotechnics-tunnels.html"><span class="n">33</span>2D geotechnics: tunnels</a></li><li><a href="../../en/manual/34-2d-geotechnics-ultimate-limit-states.html"><span class="n">34</span>2D geotechnics: ultimate limit states</a></li><li><a href="../../en/manual/35-2d-geotechnics-parameter-studies-and-reliability.html"><span class="n">35</span>2D geotechnics: parameter studies and reliability</a></li><li><a href="../../en/manual/36-2d-geotechnics-heat-in-the-ground.html"><span class="n">36</span>2D geotechnics: heat in the ground</a></li><li class="courant"><a href="../../en/manual/37-2d-geotechnics-temperatures-in-the-phases.html"><span class="n">37</span>2D geotechnics: temperatures in the phases</a><ol class="sections"><li><a href="#s37.1"><span class="n">37.1</span>Preparing the project</a></li><li><a href="#s37.2"><span class="n">37.2</span>Temperatures of a phase</a></li><li><a href="#s37.3"><span class="n">37.3</span>Structures</a></li><li><a href="#s37.4"><span class="n">37.4</span>Results</a></li></ol></li></ol><div class="partie">Stability, tests and foundations</div><ol><li><a href="../../en/manual/38-2d-limit-equilibrium-slope-stability.html"><span class="n">38</span>2D limit equilibrium: slope stability</a></li><li><a href="../../en/manual/39-laboratory-tests.html"><span class="n">39</span>Laboratory tests</a></li><li><a href="../../en/manual/40-monopiles-under-lateral-load.html"><span class="n">40</span>Monopiles under lateral load</a></li><li><a href="../../en/manual/41-cone-penetration-soundings.html"><span class="n">41</span>Cone penetration soundings</a></li><li><a href="../../en/manual/42-library-of-materials.html"><span class="n">42</span>Library of materials</a></li><li><a href="../../en/manual/43-large-strain-consolidation-of-slurries.html"><span class="n">43</span>Large-strain consolidation of slurries</a></li></ol></nav><main><h1 class="chapitre" id="c37"><span class="chap-label">Chapter 37 </span><span class="chap-titre">2D geotechnics: temperatures in the phases</span></h1>
+<p>A phase can change the temperature of the ground: artificial freezing, heat source, energy geostructure, heated wall. The soil expands or
+contracts, and trapped water rises in pressure. The equations and their verification are in the chapter
+“2D geotechnics: temperatures in the phases” of the theory manual. The thermal materials, the conditions, the sources and the pipes are
+those of the previous chapter.</p>
+
+<h2 id="s37.1"><span class="num">37.1</span> Preparing the project<a class="ancre" href="#s37.1" aria-hidden="true">#</a></h2>
+<div class="tableau"><table class='params'><thead><tr><th>Parameter</th><th>Unit</th><th>Default</th><th>Meaning</th></tr></thead><tbody><tr><td class='pn'><code>SoilMaterial.thermal</code></td><td class='pu'>—</td><td class='pd'>None</td><td>a <code>gt.ThermalMaterial</code>, required of every active soil as soon as a phase has temperatures; the porosity and the retention curve are those of the soil</td></tr><tr><td class='pn'><code>Phase.temperature</code></td><td class='pu'>—</td><td class='pd'>None</td><td>the temperatures of the phase; None: those of the previous phase</td></tr><tr><td class='pn'><code>Project.water</code></td><td class='pu'>—</td><td class='pd'>None</td><td>None: properties of water at each temperature; or <code>gt.ConstantWater()</code></td></tr><tr><td class='pn'><code>Project.ice</code></td><td class='pu'>—</td><td class='pd'>None</td><td>None: <code>gt.Ice()</code></td></tr></tbody></table></div>
+<p>The initial phase gives the first temperatures, without strain. The expansions <code>expansion</code>, <code>expansion_y</code> and
+<code>expansion_z</code> of the material are 0 by default: without them the skeleton does not expand.</p>
+<p>A soil with the default hydraulic model, <code>geo.Saturated()</code>, stays saturated above the phreatic level. For a soil to dry, give it a
+retention curve. A phase with neither phreatic level nor flow is dry.</p>
+
+<h2 id="s37.2"><span class="num">37.2</span> Temperatures of a phase<a class="ancre" href="#s37.2" aria-hidden="true">#</a></h2>
+<div class="tableau"><table>
+<tr><th>Object</th><th>Temperatures</th><th>Phases</th></tr>
+<tr><td><code>gt.GeothermalGradient(surface_temperature, surface, gradient)</code></td><td>uniform or growing with depth</td><td>initial, plastic, thermal, fully coupled</td></tr>
+<tr><td><code>gt.SteadyTemperature(conditions, …)</code></td><td>the steady state of the conditions</td><td>initial, plastic, thermal</td></tr>
+<tr><td><code>gt.TransientTemperature(conditions, …)</code></td><td>calculated in time from the previous phase</td><td>thermal, fully coupled</td></tr>
+</table></div>
+<div class="cmd" id="k101"><div class="cmd-tag">Syntax</div><pre>gt.<b>TransientTemperature</b>(conditions=(), sources=(), contacts=(), exchangers=(), options=gt.HeatOptions(), duration=None, steps=50, coupling_tolerance=1e-3)</pre></div>
+<div class="tableau"><table class='params'><thead><tr><th>Parameter</th><th>Unit</th><th>Default</th><th>Meaning</th></tr></thead><tbody><tr><td class='pn'><code>conditions, sources, contacts, exchangers</code></td><td class='pu'>—</td><td class='pd'>none</td><td>as for <code>gt.HeatTransfer</code>; their variations count the time from the start of the phase</td></tr><tr><td class='pn'><code>duration</code></td><td class='pu'>s</td><td class='pd'>None</td><td>duration of a thermal phase; None in a fully coupled one, where it comes from <code>flow_deformation</code></td></tr><tr><td class='pn'><code>steps</code></td><td class='pu'>—</td><td class='pd'>50</td><td>equal time steps of a thermal phase</td></tr><tr><td class='pn'><code>coupling_tolerance</code></td><td class='pu'>K</td><td class='pd'>1e-3</td><td>fully coupled: change of temperature that ends the iterations of a step</td></tr></tbody></table></div>
+<p>Four uses:</p>
+<div class="tableau"><table>
+<tr><th>Purpose</th><th>Phases</th></tr>
+<tr><td>effect of a known change, drained or undrained soil</td><td>a plastic phase with a gradient or a steady state</td></tr>
+<tr><td>temperature after a given time, then its effects</td><td>a <code>kind=geo.PhaseKind.THERMAL</code> phase, then a plastic phase</td></tr>
+<tr><td>pressures that rise and dissipate during heating</td><td>a <code>kind=geo.PhaseKind.FULLY_COUPLED</code> phase with <code>gt.TransientTemperature</code></td></tr>
+<tr><td>safety after the change</td><td>a plastic phase, then a safety phase</td></tr>
+</table></div>
+<p>A thermal phase changes neither the stresses nor the displacements: the next phase, plastic or fully coupled, takes the strains. A phase that
+changes the temperature keeps <code>sum_m_stage=1</code>.</p>
+
+<h2 id="s37.3"><span class="num">37.3</span> Structures<a class="ancre" href="#s37.3" aria-hidden="true">#</a></h2>
+<p>The structures expand when their material has an <code>expansion</code> (1/K). Plates, geogrids and embedded beams follow the temperature of the
+soil around them. A change of a plate, an anchor or an embedded beam of its own is given in the phase, with or without temperatures of the soil: a
+strut in the sun, a heated slab, the fluid of an energy pile.</p>
+<div class="cmd" id="k102"><div class="cmd-tag">Syntax</div><pre>geo.<b>Phase</b>(…, heating={strut: geo.TemperatureChange(25.0), wall: geo.TemperatureChange(-5.0, difference=10.0)})</pre></div>
+<div class="tableau"><table class='params'><thead><tr><th>Parameter</th><th>Unit</th><th>Default</th><th>Meaning</th></tr></thead><tbody><tr><td class='pn'><code>expansion</code></td><td class='pu'>1/K</td><td class='pd'>0</td><td>linear expansion of <code>PlateMaterial</code>, <code>GeogridMaterial</code>, <code>AnchorMaterial</code> and <code>EmbeddedBeamMaterial</code></td></tr><tr><td class='pn'><code>thermal_thickness</code></td><td class='pu'>m</td><td class='pd'>None</td><td><code>PlateMaterial</code>: distance between the faces, which gives the curvature; None: <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1.24em;vertical-align:-0.305em;"></span><span class="mord sqrt"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.935em;"><span class="svg-align" style="top:-3.2em;"><span class="pstrut" style="height:3.2em;"></span><span class="mord" style="padding-left:1em;"><span class="mord">12</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal" style="margin-right:0.05764em;">E</span><span class="mord mathnormal" style="margin-right:0.07847em;">I</span><span class="mord">/</span><span class="mord mathnormal" style="margin-right:0.05764em;">E</span><span class="mord mathnormal">A</span></span></span><span style="top:-2.895em;"><span class="pstrut" style="height:3.2em;"></span><span class="hide-tail" style="min-width:1.02em;height:1.28em;"><svg xmlns="http://www.w3.org/2000/svg" width="400em" height="1.28em" viewBox="0 0 400000 1296" preserveAspectRatio="xMinYMin slice"><path d="M263,681c0.7,0,18,39.7,52,119
+c34,79.3,68.167,158.7,102.5,238c34.3,79.3,51.8,119.3,52.5,120
+c340,-704.7,510.7,-1060.3,512,-1067
+l0 -0
+c4.7,-7.3,11,-11,19,-11
+H40000v40H1012.3
+s-271.3,567,-271.3,567c-38.7,80.7,-84,175,-136,283c-52,108,-89.167,185.3,-111.5,232
+c-22.3,46.7,-33.8,70.3,-34.5,71c-4.7,4.7,-12.3,7,-23,7s-12,-1,-12,-1
+s-109,-253,-109,-253c-72.7,-168,-109.3,-252,-110,-252c-10.7,8,-22,16.7,-34,26
+c-22,17.3,-33.3,26,-34,26s-26,-26,-26,-26s76,-59,76,-59s76,-60,76,-60z
+M1001 80h400000v40h-400000z"/></svg></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.305em;"><span></span></span></span></span></span></span></span></span></td></tr><tr><td class='pn'><code>TemperatureChange.mean</code></td><td class='pu'>K</td><td class='pd'>—</td><td>change of the mean temperature</td></tr><tr><td class='pn'><code>TemperatureChange.difference</code></td><td class='pu'>K</td><td class='pd'>0</td><td>plate: change of the difference between the left and right faces, seen from the start of the line towards its end</td></tr></tbody></table></div>
+<p>Each phase gives the change it adds; the next phases keep it. An anchor prestressed in a phase takes no change of temperature there: give it in
+the next one. K0, thermal, safety, dynamic and modal phases take none. For a plate continuous out of plane, in plane strain, give
+<span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0037em;">α</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mopen">(</span><span class="mord">1</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.06366em;">ν</span><span class="mclose">)</span></span></span></span>.</p>
+<p>The example gives the force of a strut in summer and the bending of the wall in winter.</p>
+<div class="exemple"><div class="ex-tete"><span>Example</span><code>examples/manual/ex_geotechnique_structures_chauffees.py</code></div><pre class="code"><span class="co"># A strutted excavation of 4 m (half section, axis of symmetry on the left): the strut warms by 25 K</span>
+<span class="co"># in summer, then the face of the wall on the excavation side cools by 10 K in winter.</span>
+<span class="kw">import</span> math
+
+<span class="kw">import</span> numpy <span class="kw">as</span> np
+
+<span class="kw">from</span> grain <span class="kw">import</span> geo
+<span class="kw">from</span> grain.units <span class="kw">import</span> kN, kPa, MPa
+
+ALPHA = <span class="nu">1.2e-5</span>  <span class="co"># steel [1/K]</span>
+
+
+<span class="kw">def</span> rectangle(x0: <span class="bi">float</span>, y0: <span class="bi">float</span>, x1: <span class="bi">float</span>, y1: <span class="bi">float</span>) -&gt; geo.SoilPolygon:
+    <span class="kw">return</span> geo.<span class="fn">SoilPolygon</span>([(x0, y0), (x1, y0), (x1, y1), (x0, y1)])
+
+
+line = geo.<span class="fn">GeometryLine</span>((<span class="nu">5</span>, <span class="nu">12</span>), (<span class="nu">5</span>, <span class="nu">4</span>), refinement=<span class="nu">0.5</span>, interface_left=<span class="kw">True</span>, interface_right=<span class="kw">True</span>)
+head = geo.<span class="fn">GeometryPoint</span>((<span class="nu">5</span>, <span class="nu">11</span>))
+m = geo.<span class="fn">mesh_geometry</span>(geo.<span class="fn">Geometry</span>([rectangle(<span class="nu">0</span>, <span class="nu">8</span>, <span class="nu">5</span>, <span class="nu">12</span>), rectangle(<span class="nu">5</span>, <span class="nu">8</span>, <span class="nu">20</span>, <span class="nu">12</span>), rectangle(<span class="nu">0</span>, <span class="nu">0</span>, <span class="nu">20</span>, <span class="nu">8</span>)],
+                                   lines=[line], points=[head]),
+                      options=geo.<span class="fn">MeshOptions</span>(element_type=geo.ElementType.T6))
+sand = geo.<span class="fn">SoilMaterial</span>(<span class="st">&quot;sand&quot;</span>, gamma_unsat=<span class="nu">18</span> * kN, gamma_sat=<span class="nu">20</span> * kN, E=<span class="nu">40</span> * MPa, nu=<span class="nu">0.3</span>,
+                        c=<span class="nu">5</span> * kPa, phi=math.<span class="fn">radians</span>(<span class="nu">32</span>), psi=math.<span class="fn">radians</span>(<span class="nu">2</span>))
+everything = {c.number: sand <span class="kw">for</span> c <span class="kw">in</span> m.partition.clusters}
+dug_cluster = m.partition.<span class="fn">cluster_at</span>((<span class="nu">2</span>, <span class="nu">10</span>)).number
+wall = geo.<span class="fn">Plate</span>(<span class="st">&quot;wall&quot;</span>, line, geo.<span class="fn">PlateMaterial</span>(<span class="st">&quot;sheet piles&quot;</span>, EA=<span class="nu">3.8e9</span>, EI=<span class="nu">7.6e7</span>, w=<span class="nu">1.4</span> * kN, expansion=ALPHA,
+                                                  thermal_thickness=<span class="nu">0.4</span>))
+interfaces = [geo.<span class="fn">Interface</span>(<span class="st">&quot;excavation&quot;</span>, line, side=geo.InterfaceSide.RIGHT, R_inter=<span class="nu">0.67</span>),
+              geo.<span class="fn">Interface</span>(<span class="st">&quot;soil side&quot;</span>, line, side=geo.InterfaceSide.LEFT, R_inter=<span class="nu">0.67</span>)]
+pipe = geo.<span class="fn">AnchorMaterial</span>(<span class="st">&quot;pipe&quot;</span>, EA=<span class="nu">2.5e9</span>, spacing=<span class="nu">4.0</span>, expansion=ALPHA)
+strut = geo.<span class="fn">Anchor</span>(<span class="st">&quot;strut&quot;</span>, head, geo.<span class="fn">FixedEnd</span>((-<span class="nu">1</span>, <span class="nu">0</span>), <span class="nu">5.0</span>), pipe)  <span class="co"># half length: to the axis</span>
+structures: <span class="bi">list</span>[geo.Structure] = [wall, *interfaces, strut]
+
+initial = geo.<span class="fn">Phase</span>(<span class="st">&quot;initial&quot;</span>, kind=geo.PhaseKind.K0_PROCEDURE, soil=everything)
+placed = geo.<span class="fn">Phase</span>(<span class="st">&quot;wall and strut&quot;</span>, parent=initial, soil=everything, structures=structures)
+dug = geo.<span class="fn">Phase</span>(<span class="st">&quot;excavation&quot;</span>, parent=placed, soil={n: s <span class="kw">for</span> n, s <span class="kw">in</span> everything.<span class="fn">items</span>() <span class="kw">if</span> n != dug_cluster}, structures=structures)
+summer = geo.<span class="fn">Phase</span>(<span class="st">&quot;summer&quot;</span>, parent=dug, soil=dug.soil, structures=structures,
+                   heating={strut: geo.<span class="fn">TemperatureChange</span>(<span class="nu">25.0</span>)})
+<span class="co"># the line goes down: its left is the soil side; the right face, excavation side, loses 10 K, the mean 5 K</span>
+winter = geo.<span class="fn">Phase</span>(<span class="st">&quot;winter&quot;</span>, parent=dug, soil=dug.soil, structures=structures,
+                   heating={wall: geo.<span class="fn">TemperatureChange</span>(-<span class="nu">5.0</span>, difference=<span class="nu">10.0</span>)})
+phases = [initial, placed, dug, summer, winter]
+r = geo.<span class="fn">run</span>(geo.<span class="fn">Project</span>(<span class="st">&quot;strutted excavation&quot;</span>, mesh=m.mesh, phases=phases, structures=structures))
+<span class="kw">for</span> p <span class="kw">in</span> (dug, summer, winter):
+    s = r[p].structures
+    <span class="bi">print</span>(<span class="st">f&quot;</span>{p.name:<span class="st">8s</span>}<span class="st">: strut </span>{s.<span class="fn">anchor_force</span>(strut) * pipe.spacing / kN:<span class="st">7.1f</span>}<span class="st"> kN, </span><span class="st">&quot;</span>
+          <span class="st">f&quot;</span><span class="st">|M| max </span>{np.<span class="fn">abs</span>(s.<span class="fn">plate_forces</span>(wall).M).<span class="fn">max</span>() / kN:<span class="st">5.1f</span>}<span class="st"> kN m/m</span><span class="st">&quot;</span>)
+added = (r[dug].structures.<span class="fn">anchor_force</span>(strut) - r[summer].structures.<span class="fn">anchor_force</span>(strut)) * pipe.spacing
+held = pipe.EA * ALPHA * <span class="nu">25</span>
+<span class="bi">print</span>(<span class="st">f&quot;</span><span class="st">warming adds </span>{added / kN:<span class="st">.0f</span>}<span class="st"> kN, </span>{<span class="nu">100</span> * added / held:<span class="st">.0f</span>}<span class="st"> % of E A alpha dT = </span>{held / kN:<span class="st">.0f</span>}<span class="st"> kN</span><span class="st">&quot;</span>)
+<span class="kw">assert</span> <span class="nu">0</span> &lt; added &lt; held
+</pre><div class="ex-sortie-tete">Output</div><pre class="sortie">excavation: strut   -85.3 kN, |M| max  18.6 kN m/m
+summer  : strut  -177.7 kN, |M| max  23.2 kN m/m
+winter  : strut  -112.3 kN, |M| max  36.0 kN m/m
+warming adds 92 kN, 12 % of E A alpha dT = 750 kN
+</pre></div>
+
+<h2 id="s37.4"><span class="num">37.4</span> Results<a class="ancre" href="#s37.4" aria-hidden="true">#</a></h2>
+<p><code>PhaseResults.temperatures</code> (<code>gt.PhaseTemperatures</code>) gives the temperature at the nodes, the heat leaving by the boundary, the
+state of the pipes and, in time, the heat stored per step (<code>history</code>). The stress points carry <code>temperature</code> and
+<code>ice_saturation</code>, the tracked nodes <code>temperature</code> after each step.</p>
+<p>The time step of a fully coupled phase doubles while the iterations converge. Bound it with <code>max_time_step</code> to follow a pressure peak: the
+implicit scheme spreads it when the step is long.</p>
+<p>The example follows a freezing layer, then the excess pressure around a heat source.</p>
+<div class="exemple"><div class="ex-tete"><span>Example</span><code>examples/manual/ex_geotechnique_thermomecanique.py</code></div><pre class="code"><span class="co"># Temperatures in the phases. 1) A layer of silt freezes: the swelling of the water lifts it,</span>
+<span class="co"># compared with the formula. 2) A point heat source in a saturated stiff clay (axisymmetry):</span>
+<span class="co"># the excess pressure rises then dissipates, compared with Booker and Savvidou (1985).</span>
+<span class="kw">import</span> math
+
+<span class="kw">from</span> grain <span class="kw">import</span> geo
+<span class="kw">from</span> grain <span class="kw">import</span> geo_thermal <span class="kw">as</span> gt
+
+<span class="co"># 1) freezing, eps_x = eps_z = 0 and sigma_y = 0: eps_y = eps_free (1 + nu) / (1 - nu)</span>
+nu, porosity, residual = <span class="nu">0.3</span>, <span class="nu">0.4</span>, <span class="nu">0.2</span>
+silt = geo.<span class="fn">SoilMaterial</span>(
+    <span class="st">&quot;silt&quot;</span>, model=geo.SoilModel.LINEAR_ELASTIC, E=<span class="nu">30e6</span>, nu=nu, porosity=porosity,
+    thermal=gt.<span class="fn">ThermalMaterial</span>(conductivity=<span class="nu">3.0</span>, specific_heat=<span class="nu">800.0</span>, expansion=<span class="nu">1e-5</span>,
+                               freezing=gt.<span class="fn">TableFreezing</span>([(-<span class="nu">1.0</span>, residual), (<span class="nu">0.0</span>, <span class="nu">1.0</span>)])))
+mesh = geo.<span class="fn">mesh_layered_rectangle</span>((<span class="nu">0</span>, <span class="nu">1</span>), (<span class="nu">0</span>, <span class="nu">2</span>), element_size=<span class="nu">0.5</span>)
+water_table = geo.<span class="fn">PhreaticLevel</span>([(<span class="nu">0</span>, <span class="nu">2</span>), (<span class="nu">1</span>, <span class="nu">2</span>)])
+initial = geo.<span class="fn">Phase</span>(<span class="st">&quot;initial&quot;</span>, kind=geo.PhaseKind.K0_PROCEDURE, soil={<span class="nu">1</span>: silt}, phreatic_level=water_table,
+                     temperature=gt.<span class="fn">GeothermalGradient</span>(<span class="nu">4.0</span>, <span class="nu">2</span>, <span class="nu">0</span>))
+freezing = geo.<span class="fn">Phase</span>(<span class="st">&quot;freezing&quot;</span>, parent=initial, soil={<span class="nu">1</span>: silt}, phreatic_level=water_table,
+                temperature=gt.<span class="fn">GeothermalGradient</span>(-<span class="nu">6.0</span>, <span class="nu">2</span>, <span class="nu">0</span>))
+result = geo.<span class="fn">run</span>(geo.<span class="fn">Project</span>(<span class="st">&quot;freezing&quot;</span>, mesh=mesh, phases=[initial, freezing], water=gt.<span class="fn">ConstantWater</span>()))[freezing]
+free = <span class="nu">1e-5</span> * -<span class="nu">10</span> + porosity * (<span class="nu">1</span> - residual) * (<span class="nu">1000</span> / <span class="nu">917</span> - <span class="nu">1</span>) / <span class="nu">3</span>  <span class="co"># contraction, then ice</span>
+heave = <span class="bi">float</span>(result.displacement[:, <span class="nu">1</span>].<span class="fn">max</span>())
+<span class="bi">print</span>(<span class="st">f&quot;</span><span class="st">heave by freezing: </span>{<span class="nu">1e3</span> * heave:<span class="st">.2f</span>}<span class="st"> mm (formula: </span>{<span class="nu">2e3</span> * free * (<span class="nu">1</span> + nu) / (<span class="nu">1</span> - nu):<span class="st">.2f</span>}<span class="st"> mm)</span><span class="st">&quot;</span>)
+<span class="kw">assert</span> <span class="bi">abs</span>(heave - <span class="nu">2</span> * free * (<span class="nu">1</span> + nu) / (<span class="nu">1</span> - nu)) &lt; <span class="nu">1e-6</span>
+
+<span class="co"># 2) the source of 300 W; the half space above it receives half of it</span>
+clay = geo.<span class="fn">SoilMaterial</span>(
+    <span class="st">&quot;stiff clay&quot;</span>, model=geo.SoilModel.LINEAR_ELASTIC, E=<span class="nu">5e9</span>, nu=<span class="nu">0.3</span>, nu_u=<span class="nu">0.4999</span>, porosity=<span class="nu">0.16</span>, k_x=<span class="nu">1.962e-13</span>,
+    thermal=gt.<span class="fn">ThermalMaterial</span>(conductivity=<span class="nu">1.838</span>, specific_heat=<span class="nu">917.654</span>, density=<span class="nu">2290.0</span>, expansion=<span class="nu">1.5e-5</span>))
+radius = <span class="nu">20.0</span>
+ground = geo.<span class="fn">Geometry</span>([geo.<span class="fn">SoilPolygon</span>([(<span class="nu">0</span>, <span class="nu">0</span>), (radius, <span class="nu">0</span>), (radius, radius), (<span class="nu">0</span>, radius)])],
+                      points=[geo.<span class="fn">GeometryPoint</span>((<span class="nu">0</span>, <span class="nu">0</span>), <span class="nu">0.1</span>)])
+mesh = geo.<span class="fn">mesh_geometry</span>(ground, options=geo.<span class="fn">MeshOptions</span>(coarseness=geo.Coarseness.VERY_COARSE)).mesh
+water_table = geo.<span class="fn">PhreaticLevel</span>([(<span class="nu">0</span>, radius), (radius, radius)])
+rest = geo.<span class="fn">Phase</span>(<span class="st">&quot;rest&quot;</span>, kind=geo.PhaseKind.K0_PROCEDURE, soil={<span class="nu">1</span>: clay}, phreatic_level=water_table,
+                  temperature=gt.<span class="fn">GeothermalGradient</span>(<span class="nu">0.0</span>, <span class="nu">0</span>, <span class="nu">0</span>))
+years = <span class="nu">0.3</span>
+duration = years * <span class="nu">365.25</span> * <span class="nu">86400</span>
+heating = geo.<span class="fn">Phase</span>(
+    <span class="st">&quot;heating&quot;</span>, kind=geo.PhaseKind.FULLY_COUPLED, parent=rest, soil={<span class="nu">1</span>: clay}, phreatic_level=water_table,
+    temperature=gt.<span class="fn">TransientTemperature</span>(sources=[gt.<span class="fn">PointHeatSource</span>((<span class="nu">0</span>, <span class="nu">0</span>), <span class="nu">150.0</span>)]),
+    flow_deformation=geo.<span class="fn">FlowDeformation</span>(
+        duration=duration, first_time_step=<span class="nu">2e3</span>, max_time_step=<span class="nu">2e5</span>,
+        conditions=[geo.<span class="fn">HeadBoundary</span>((radius, <span class="nu">0</span>), (radius, radius), radius), geo.<span class="fn">HeadBoundary</span>((<span class="nu">0</span>, radius), (radius, radius), radius)]))
+project = geo.<span class="fn">Project</span>(<span class="st">&quot;heat source&quot;</span>, mesh=mesh, phases=[rest, heating], model_type=geo.ModelType.AXISYMMETRY,
+                     boundary=geo.<span class="fn">BoundaryConditions</span>(y_min=geo.Fixity.NORMAL),  <span class="co"># plane of symmetry</span>
+                     water=gt.<span class="fn">ConstantWater</span>(density=<span class="nu">1000.0</span>, specific_heat=<span class="nu">4280.0</span>, expansion=<span class="nu">4e-4</span>),
+                     tracked=geo.<span class="fn">TrackedPoints</span>(stress_points=[(<span class="nu">1</span>, <span class="nu">0</span>)]))
+result = geo.<span class="fn">run</span>(project)[heating]
+tracked = result.tracked_stress_points[<span class="nu">0</span>]
+
+conductivity = <span class="nu">0.84</span> * <span class="nu">1.838</span> + <span class="nu">0.16</span> * <span class="nu">0.6</span>
+capacity = <span class="nu">0.84</span> * <span class="nu">2290</span> * <span class="nu">917.654</span> + <span class="nu">0.16</span> * <span class="nu">1000</span> * <span class="nu">4280</span>
+diffusivity = conductivity / capacity
+modulus = <span class="nu">5e9</span> * <span class="nu">0.7</span> / (<span class="nu">1.3</span> * <span class="nu">0.4</span>)  <span class="co"># oedometric</span>
+consolidation = <span class="nu">1.962e-13</span> / <span class="nu">9810</span> * modulus
+pore_expansion = <span class="nu">0.84</span> * <span class="nu">4.5e-5</span> + <span class="nu">0.16</span> * <span class="nu">4e-4</span>  <span class="co"># of the grains and the water</span>
+skeleton = <span class="nu">5e9</span> / (<span class="nu">3</span> * <span class="nu">0.4</span>) * <span class="nu">4.5e-5</span>
+
+
+<span class="kw">def</span> excess_pressure(r: <span class="bi">float</span>, t: <span class="bi">float</span>) -&gt; <span class="bi">float</span>:
+    <span class="kw">def</span> f(a: <span class="bi">float</span>) -&gt; <span class="bi">float</span>:
+        <span class="kw">return</span> math.<span class="fn">erfc</span>(r / (<span class="nu">2</span> * math.<span class="fn">sqrt</span>(a * t)))
+    x = (pore_expansion * modulus - skeleton) / (<span class="nu">1</span> - consolidation / diffusivity)
+    <span class="kw">return</span> x * <span class="nu">300</span> / (<span class="nu">4</span> * math.pi * conductivity * r) * (f(diffusivity) - f(consolidation))
+
+
+times = [step.time <span class="kw">for</span> step <span class="kw">in</span> result.history]
+x, y = tracked.position
+distance = math.<span class="fn">hypot</span>(x, y)
+<span class="kw">for</span> days <span class="kw">in</span> (<span class="nu">20</span>, <span class="nu">40</span>, <span class="nu">60</span>, <span class="nu">100</span>):
+    i = <span class="bi">min</span>(<span class="bi">range</span>(<span class="bi">len</span>(times)), key=<span class="kw">lambda</span> k: <span class="bi">abs</span>(times[k] - days * <span class="nu">86400</span>))
+    computed = <span class="bi">float</span>(tracked.states.p_water[i]) - <span class="nu">9810</span> * (radius - y)
+    exact = excess_pressure(distance, times[i])
+    <span class="bi">print</span>(<span class="st">f&quot;</span>{times[i] / <span class="nu">86400</span>:<span class="st">4.0f</span>}<span class="st"> d at 1 m: </span>{tracked.states.temperature[i]:<span class="st">5.1f</span>}<span class="st"> °C, excess pressure </span>{computed / <span class="nu">1e3</span>:<span class="st">5.0f</span>}<span class="st"> kPa </span><span class="st">&quot;</span>
+          <span class="st">f&quot;</span><span class="st">(solution: </span>{exact / <span class="nu">1e3</span>:<span class="st">.0f</span>}<span class="st">)</span><span class="st">&quot;</span>)
+    <span class="kw">assert</span> <span class="bi">abs</span>(computed - exact) &lt; <span class="nu">0.04</span> * exact
+</pre><div class="ex-sortie-tete">Output</div><pre class="sortie">heave by freezing: 35.49 mm (formula: 35.49 mm)
+  19 d at 1 m:   7.2 °C, excess pressure  3258 kPa (solution: 3364)
+  40 d at 1 m:   9.4 °C, excess pressure  3115 kPa (solution: 3117)
+  61 d at 1 m:  10.3 °C, excess pressure  2791 kPa (solution: 2781)
+ 100 d at 1 m:  11.3 °C, excess pressure  2341 kPa (solution: 2331)
+</pre></div>
+
+<div class="suite"><a href="36-2d-geotechnics-heat-in-the-ground.html"><span class="lib">Previous</span>36. 2D geotechnics: heat in the ground</a><a class="suiv" href="38-2d-limit-equilibrium-slope-stability.html"><span class="lib">Next</span>38. 2D limit equilibrium: slope stability</a></div><footer class="pied">grain — MIT licence</footer></main></div></body></html>

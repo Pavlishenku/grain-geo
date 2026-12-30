@@ -1,0 +1,5 @@
+maillage : fréquences transmises jusqu'à 9 Hz
+rocher affleurant : accélération maximale 0.98 m/s²
+champ libre : accélération maximale 1.54 m/s²
+crête : accélération maximale 2.68 m/s²
+crête, déplacement horizontal restant : -0.8 mm

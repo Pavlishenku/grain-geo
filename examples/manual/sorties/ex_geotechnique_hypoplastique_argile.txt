@@ -1,0 +1,8 @@
+undrained triaxial test under 100 kPa: strength and mean pressure at 30%
+overconsolidation 1: s_u =  22.0 kPa (critical state  22.0), p =  50.0 kPa
+overconsolidation 2: s_u =  44.1 kPa (critical state  44.1), p = 100.0 kPa
+overconsolidation 5: s_u = 110.2 kPa (critical state 110.2), p = 250.0 kPa
+normally consolidated clay: K0 = 0.687, p_e/p = 1.13
+settlement of the strip under 60 kPa [mm]
+overconsolidation 1.2: 372
+overconsolidation 3.0: 88

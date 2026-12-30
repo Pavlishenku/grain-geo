@@ -1,0 +1,6 @@
+cyclic strength: 0.692 s_u; N_eq = 4.9
+G / s_u = 710; root mean square gap 0.034 s_u
+compression          s_u,cy / s_u = 1.117   gamma_f = 10.7 %
+simple shear         s_u,cy / s_u = 1.004   gamma_f = 8.9 %
+extension            s_u,cy / s_u = 0.791   gamma_f = 8.4 %
+triaxial compression: tau / s_u = 1.117

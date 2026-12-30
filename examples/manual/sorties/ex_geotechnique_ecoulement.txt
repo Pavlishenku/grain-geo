@@ -1,0 +1,3 @@
+7129 nodes, 2 iteration(s), balance error 4.6e-15
+discharge 1.728612e-05 m²/s per metre, Harr 1.730023e-05 m²/s (-0.08 %)
+at the toe of the sheet pile: head 1.975 m, Darcy velocity (1.83e-05, 1.30e-06) m/s

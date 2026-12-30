@@ -1,0 +1,2 @@
+évaporation réelle : 0.615912 PE (forme fermée 0.615912 PE)
+succion en surface : 28851.8 kPa (forme fermée 28851.9 kPa)

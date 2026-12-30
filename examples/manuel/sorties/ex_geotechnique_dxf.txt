@@ -1,0 +1,5 @@
+calques : polygones ('sable', 'argile'), lignes ('charge',), points ('mesures',) ; entités ignorées ('TEXT',)
+côtés de la lentille : [60.0, 60.0] degrés
+cluster 1 (sable) : aire 188.404982565622 m², à la main 188.404982565622 m²
+cluster 2 (argile) : aire 11.595017434378 m², à la main 11.595017434378 m²
+574 éléments T15

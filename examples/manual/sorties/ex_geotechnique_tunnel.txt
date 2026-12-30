@@ -1,0 +1,5 @@
+ratio  mean convergence [mm]   mean N [kN/m]
+0.2      2.77                      -580.2
+0.5      6.59                      -362.6
+0.8     15.95                      -151.2
+trough: 6.8 mm at most, 0.281 m³/m; volume lost 0.283 m³/m

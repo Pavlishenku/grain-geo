@@ -1,0 +1,11 @@
+7 pas acceptés, 39 essais refusés, 12 inconnues
+  de 0.000 à 0.100 : 1 itération(s), accepted
+  de 0.100 à 0.300 : 1 itération(s), accepted
+  de 0.300 à 0.700 : 1 itération(s), accepted
+  de 0.700 à 1.000 : 4 itération(s), not_converged
+  de 0.700 à 1.000 : 4 itération(s), not_converged
+  de 0.700 à 0.850 : 3 itération(s), not_converged
+  de 0.700 à 0.850 : 3 itération(s), not_converged
+  de 0.700 à 0.775 : 1 itération(s), accepted
+dernière charge acceptée 40.39 kPa, résistance 2 c = 40 kPa
+pas minimal atteint sans équilibre (rupture du sol ou mécanisme)

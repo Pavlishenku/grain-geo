@@ -1,0 +1,3 @@
+von Mises : paramètres E [Pa], nu [-], c [Pa] ; état eps_q^p
+en service : tassement 6.6 mm, eps_q^p au plus 0.19 %
+charge limite : 5.22 c, théorie 5.14 c

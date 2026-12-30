@@ -1,0 +1,3 @@
+capacité Q = 659.5 kN/m ; raideur de frottement par défaut R_S = 6.799 MPa/m
+service (0,4 Q) : tassement de tête 8.34 mm, N en tête -263.8 kN/m, effort de pied 57.9 kN/m
+rupture (1,25 Q) : Sigma M_stage = 0.8003 (Q / P = 0,8), effort de pied 250.0 kN/m (F_max / L_s = 250.0)

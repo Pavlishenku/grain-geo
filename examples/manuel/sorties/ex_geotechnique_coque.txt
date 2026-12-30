@@ -1,0 +1,3 @@
+flèche au centre 0.63000 mm (Mindlin 0.63000)
+M_r(0) = 13.7109, M_theta(0) = 13.7109 kN m/m (Mindlin 13.7109)
+M_theta(a) = 6.3281 kN m/m (Mindlin 6.3281), réaction 33.750 kN/rad (q a²/2 = 33.750)

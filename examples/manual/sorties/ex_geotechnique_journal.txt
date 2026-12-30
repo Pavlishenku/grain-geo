@@ -1,0 +1,11 @@
+7 steps accepted, 39 trials refused, 12 unknowns
+  from 0.000 to 0.100: 1 iteration(s), accepted
+  from 0.100 to 0.300: 1 iteration(s), accepted
+  from 0.300 to 0.700: 1 iteration(s), accepted
+  from 0.700 to 1.000: 4 iteration(s), not_converged
+  from 0.700 to 1.000: 4 iteration(s), not_converged
+  from 0.700 to 0.850: 3 iteration(s), not_converged
+  from 0.700 to 0.850: 3 iteration(s), not_converged
+  from 0.700 to 0.775: 1 iteration(s), accepted
+last load accepted 40.39 kPa, strength 2 c = 40 kPa
+pas minimal atteint sans équilibre (rupture du sol ou mécanisme)

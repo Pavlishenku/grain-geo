@@ -1,0 +1,127 @@
+#include "grain/parallel.h"
+
+#include <algorithm>
+#include <atomic>
+#include <condition_variable>
+#include <exception>
+#include <mutex>
+#include <thread>
+#include <vector>
+
+namespace grain {
+
+namespace {
+
+thread_local bool tl_in_worker = false;
+
+class Pool {
+ public:
+  explicit Pool(int n) {
+    for (int i = 0; i < n; ++i) workers_.emplace_back([this, i]() { loop(i); });
+  }
+  Pool(const Pool&) = delete;
+  Pool& operator=(const Pool&) = delete;
+  int size() const { return static_cast<int>(workers_.size()); }
+
+  void run(std::size_t n, int threads, const std::function<void(std::size_t)>& body) {
+    std::lock_guard<std::mutex> job_lock(job_mu_);
+    errs_.assign(n, nullptr);
+    {
+      std::lock_guard<std::mutex> lk(mu_);
+      body_ = &body;
+      n_ = n;
+      helpers_ = std::min(threads - 1, size());
+      chunk_ = std::max<std::size_t>(1, n / (8 * static_cast<std::size_t>(helpers_ + 1)));
+      next_.store(0);
+      pending_ = size();
+      ++generation_;
+    }
+    cv_.notify_all();
+    tl_in_worker = true;
+    work();
+    tl_in_worker = false;
+    {
+      std::unique_lock<std::mutex> lk(mu_);
+      done_cv_.wait(lk, [this]() { return pending_ == 0; });
+      body_ = nullptr;
+    }
+    for (const std::exception_ptr& e : errs_)
+      if (e) std::rethrow_exception(e);
+  }
+
+ private:
+  void work() {
+    for (;;) {
+      const std::size_t a = next_.fetch_add(chunk_);
+      if (a >= n_) return;
+      const std::size_t b = std::min(n_, a + chunk_);
+      for (std::size_t i = a; i < b; ++i) {
+        try {
+          (*body_)(i);
+        } catch (...) {
+          errs_[i] = std::current_exception();
+        }
+      }
+    }
+  }
+  void loop(int worker) {
+    tl_in_worker = true;
+    std::size_t seen = 0;
+    for (;;) {
+      bool helps = false;
+      {
+        std::unique_lock<std::mutex> lk(mu_);
+        cv_.wait(lk, [&]() { return generation_ != seen; });
+        seen = generation_;
+        helps = worker < helpers_;
+      }
+      if (helps) work();
+      {
+        std::lock_guard<std::mutex> lk(mu_);
+        if (--pending_ == 0) done_cv_.notify_one();
+      }
+    }
+  }
+
+  std::vector<std::thread> workers_;
+  std::mutex mu_, job_mu_;
+  std::condition_variable cv_, done_cv_;
+  std::size_t generation_ = 0;
+  const std::function<void(std::size_t)>* body_ = nullptr;
+  std::size_t n_ = 0, chunk_ = 1;
+  std::atomic<std::size_t> next_{0};
+  int pending_ = 0;
+  int helpers_ = 0;
+  std::vector<std::exception_ptr> errs_;
+};
+
+Pool& pool() {
+  static Pool& p = *new Pool(std::max(1, static_cast<int>(std::thread::hardware_concurrency())) - 1);
+  return p;
+}
+
+}
+
+int resolve_threads(int threads) {
+  return threads == 0 ? std::max(1, static_cast<int>(std::thread::hardware_concurrency()))
+                      : std::max(1, threads);
+}
+
+void parallel_for(std::size_t n, int threads, const std::function<void(std::size_t)>& body) {
+  const int want = std::min<int>(resolve_threads(threads), static_cast<int>(std::max<std::size_t>(n, 1)));
+  if (want <= 1 || tl_in_worker || pool().size() == 0) {
+    std::exception_ptr first;
+    for (std::size_t i = 0; i < n; ++i) {
+      try {
+        body(i);
+      } catch (...) {
+        if (!first) first = std::current_exception();
+      }
+    }
+    if (first) std::rethrow_exception(first);
+    return;
+  }
+  pool().run(n, want, body);
+}
+
+}

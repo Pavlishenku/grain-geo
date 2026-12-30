@@ -1,0 +1,4 @@
+K0nc du modèle : 0.6429
+tassement sous q2 : -181.055 mm (forme fermée -181.049 mm)
+points de l'argile sur la surface de charge : 100%
+σ'_h / σ'_v dans l'argile : 0.6429

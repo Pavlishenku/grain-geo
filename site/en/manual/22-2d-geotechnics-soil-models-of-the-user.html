@@ -1,0 +1,135 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><title>2D geotechnics: soil models of the user — Python API User Manual — grain</title><meta name="description" content="This chapter describes the use of a constitutive law written by the user and compiled into a shared library. The conventions and the verification are in the …"/><link rel="canonical" href="https://pavlishenku.github.io/grain-geo/en/manual/22-2d-geotechnics-soil-models-of-the-user.html"/><link rel="alternate" hreflang="en" href="https://pavlishenku.github.io/grain-geo/en/manual/22-2d-geotechnics-soil-models-of-the-user.html"/><link rel="alternate" hreflang="fr" href="https://pavlishenku.github.io/grain-geo/fr/manuel/22-geotechnique-2d-lois-de-sol-de-l-utilisateur.html"/><link rel="stylesheet" href="../../assets/fonts.css"/><link rel="stylesheet" href="../../assets/katex/katex.min.css"/><link rel="stylesheet" href="../../assets/site.css"/></head><body><header class="bandeau"><div class="bandeau-int"><a class="nom" href="../../en/index.html">grain</a><nav><a href="../../en/index.html">Home</a><a href="../../en/manual/index.html" class="actif">User manual</a><a href="../../en/principles/index.html">Calculation principles</a><a href="../../en/manual/commands.html">Command summary</a></nav><span class="langue"><b>EN</b> · <a href="../../fr/manuel/22-geotechnique-2d-lois-de-sol-de-l-utilisateur.html" hreflang="fr">Français</a></span></div></header><div class="cadre"><nav class="table-nav"><div class="doc"><a href="../../en/manual/index.html">Python API User Manual</a></div><div class="partie">Getting started</div><ol><li><a href="../../en/manual/01-overview.html"><span class="n">1</span>Overview</a></li><li><a href="../../en/manual/02-installation.html"><span class="n">2</span>Installation</a></li><li><a href="../../en/manual/03-units-axes-and-sign-conventions.html"><span class="n">3</span>Units, axes and sign conventions</a></li></ol><div class="partie">Geotechnical project</div><ol><li><a href="../../en/manual/04-2d-geotechnics.html"><span class="n">4</span>2D geotechnics</a></li><li><a href="../../en/manual/05-2d-geotechnics-undrained-behaviour-safety-calculation-progre.html"><span class="n">5</span>2D geotechnics: undrained behaviour, safety, calculation progress</a></li><li><a href="../../en/manual/06-2d-geotechnics-structures-and-interfaces.html"><span class="n">6</span>2D geotechnics: structures and interfaces</a></li><li><a href="../../en/manual/07-updated-mesh.html"><span class="n">7</span>Updated mesh</a></li></ol><div class="partie">Soil and rock models</div><ol><li><a href="../../en/manual/08-2d-geotechnics-hardening-soil.html"><span class="n">8</span>2D geotechnics: Hardening Soil</a></li><li><a href="../../en/manual/09-2d-geotechnics-soft-soil.html"><span class="n">9</span>2D geotechnics: Soft Soil</a></li><li><a href="../../en/manual/10-2d-geotechnics-modified-cam-clay.html"><span class="n">10</span>2D geotechnics: Modified Cam-Clay</a></li><li><a href="../../en/manual/11-2d-geotechnics-generalised-hoek-brown.html"><span class="n">11</span>2D geotechnics: generalised Hoek-Brown</a></li><li><a href="../../en/manual/12-2d-geotechnics-anisotropic-elasticity-and-jointed-rock.html"><span class="n">12</span>2D geotechnics: anisotropic elasticity and Jointed Rock</a></li><li><a href="../../en/manual/13-2d-geotechnics-clay-of-anisotropic-strength-ngi-adp.html"><span class="n">13</span>2D geotechnics: clay of anisotropic strength (NGI-ADP)</a></li><li><a href="../../en/manual/14-2d-geotechnics-clay-under-cyclic-loading-udcam-s.html"><span class="n">14</span>2D geotechnics: clay under cyclic loading (UDCAM-S)</a></li><li><a href="../../en/manual/15-2d-geotechnics-k0-consolidated-clay-sekiguchi-ohta.html"><span class="n">15</span>2D geotechnics: K0-consolidated clay (Sekiguchi-Ohta)</a></li><li><a href="../../en/manual/16-2d-geotechnics-liquefaction-of-sands-pm4sand.html"><span class="n">16</span>2D geotechnics: liquefaction of sands (PM4Sand)</a></li><li><a href="../../en/manual/17-2d-geotechnics-sands-by-their-state-parameter-norsand.html"><span class="n">17</span>2D geotechnics: sands by their state parameter (NorSand)</a></li><li><a href="../../en/manual/18-2d-geotechnics-pore-pressure-build-up-in-sands-ubc3d-plm.html"><span class="n">18</span>2D geotechnics: pore pressure build-up in sands (UBC3D-PLM)</a></li><li><a href="../../en/manual/19-2d-geotechnics-clays-and-silts-under-earthquakes-pm4silt.html"><span class="n">19</span>2D geotechnics: clays and silts under earthquakes (PM4Silt)</a></li><li><a href="../../en/manual/20-2d-geotechnics-concrete-and-sprayed-concrete-concrete.html"><span class="n">20</span>2D geotechnics: concrete and sprayed concrete (Concrete)</a></li><li><a href="../../en/manual/21-2d-geotechnics-creep-of-rocks-and-salt.html"><span class="n">21</span>2D geotechnics: creep of rocks and salt</a></li><li class="courant"><a href="../../en/manual/22-2d-geotechnics-soil-models-of-the-user.html"><span class="n">22</span>2D geotechnics: soil models of the user</a><ol class="sections"><li><a href="#s22.1"><span class="n">22.1</span>Library and material</a></li><li><a href="#s22.2"><span class="n">22.2</span>Writing a law</a></li><li><a href="#s22.3"><span class="n">22.3</span>Results, tests and calibration</a></li><li><a href="#s22.4"><span class="n">22.4</span>Scope</a></li><li><a href="#s22.5"><span class="n">22.5</span>Example</a></li></ol></li><li><a href="../../en/manual/23-2d-geotechnics-hypoplasticity-of-sands.html"><span class="n">23</span>2D geotechnics: hypoplasticity of sands</a></li><li><a href="../../en/manual/24-2d-geotechnics-unsaturated-soils-barcelona-model.html"><span class="n">24</span>2D geotechnics: unsaturated soils, Barcelona model</a></li><li><a href="../../en/manual/25-2d-geotechnics-clays-and-sands-at-the-critical-state-casm.html"><span class="n">25</span>2D geotechnics: clays and sands at the critical state (CASM)</a></li><li><a href="../../en/manual/26-2d-geotechnics-swelling-of-rocks.html"><span class="n">26</span>2D geotechnics: swelling of rocks</a></li><li><a href="../../en/manual/27-2d-geotechnics-viscoelasticity-of-rocks.html"><span class="n">27</span>2D geotechnics: viscoelasticity of rocks</a></li><li><a href="../../en/manual/28-2d-geotechnics-hypoplasticity-of-clays.html"><span class="n">28</span>2D geotechnics: hypoplasticity of clays</a></li><li><a href="../../en/manual/29-2d-geotechnics-sands-under-a-large-number-of-cycles-sanisand.html"><span class="n">29</span>2D geotechnics: sands under a large number of cycles (SANISAND-MS)</a></li><li><a href="../../en/manual/30-2d-geotechnics-undrained-strength-from-the-consolidation-sha.html"><span class="n">30</span>2D geotechnics: undrained strength from the consolidation (SHANSEP)</a></li></ol><div class="partie">Dynamics, tunnels, temperatures and results</div><ol><li><a href="../../en/manual/31-2d-geotechnics-dynamic-phases.html"><span class="n">31</span>2D geotechnics: dynamic phases</a></li><li><a href="../../en/manual/32-2d-geotechnics-reading-the-results.html"><span class="n">32</span>2D geotechnics: reading the results</a></li><li><a href="../../en/manual/33-2d-geotechnics-tunnels.html"><span class="n">33</span>2D geotechnics: tunnels</a></li><li><a href="../../en/manual/34-2d-geotechnics-ultimate-limit-states.html"><span class="n">34</span>2D geotechnics: ultimate limit states</a></li><li><a href="../../en/manual/35-2d-geotechnics-parameter-studies-and-reliability.html"><span class="n">35</span>2D geotechnics: parameter studies and reliability</a></li><li><a href="../../en/manual/36-2d-geotechnics-heat-in-the-ground.html"><span class="n">36</span>2D geotechnics: heat in the ground</a></li><li><a href="../../en/manual/37-2d-geotechnics-temperatures-in-the-phases.html"><span class="n">37</span>2D geotechnics: temperatures in the phases</a></li></ol><div class="partie">Stability, tests and foundations</div><ol><li><a href="../../en/manual/38-2d-limit-equilibrium-slope-stability.html"><span class="n">38</span>2D limit equilibrium: slope stability</a></li><li><a href="../../en/manual/39-laboratory-tests.html"><span class="n">39</span>Laboratory tests</a></li><li><a href="../../en/manual/40-monopiles-under-lateral-load.html"><span class="n">40</span>Monopiles under lateral load</a></li><li><a href="../../en/manual/41-cone-penetration-soundings.html"><span class="n">41</span>Cone penetration soundings</a></li><li><a href="../../en/manual/42-library-of-materials.html"><span class="n">42</span>Library of materials</a></li><li><a href="../../en/manual/43-large-strain-consolidation-of-slurries.html"><span class="n">43</span>Large-strain consolidation of slurries</a></li></ol></nav><main><h1 class="chapitre" id="c22"><span class="chap-label">Chapter 22 </span><span class="chap-titre">2D geotechnics: soil models of the user</span></h1>
+<p>This chapter describes the use of a constitutive law written by the user and compiled into a shared library. The conventions and the verification are in the chapter "2D geotechnics: soil models of the user" of the calculation
+principles.</p>
+<p><b>Opening a library runs its code, with the rights of the program: open only the files you trust.</b> Reading a file of materials that
+names one does not open it; a calculation with that material does.</p>
+
+<h2 id="s22.1"><span class="num">22.1</span> Library and material<a class="ancre" href="#s22.1" aria-hidden="true">#</a></h2>
+<div class="cmd" id="k59"><div class="cmd-tag">Syntax</div><pre>geo_user.<b>UserModelLibrary</b>(path, convention=&quot;grain&quot;)
+library.model(name, {parameter: value, ...})
+geo.SoilMaterial(name, model=geo.SoilModel.USER_DEFINED, user_model=..., ...)</pre></div>
+<div class="tableau"><table class='params'><thead><tr><th>Parameter</th><th>Unit</th><th>Default</th><th>Meaning</th></tr></thead><tbody><tr><td class='pn'><code>path</code></td><td class='pu'>—</td><td class='pd'>—</td><td>file of the library (<code>.so</code>, <code>.dll</code>)</td></tr><tr><td class='pn'><code>convention</code></td><td class='pu'>—</td><td class='pd'>"grain"</td><td><code>"grain"</code>: the function <code>udsm</code> of Grain; <code>"plaxis"</code>: the subroutine <code>User_Mod</code></td></tr><tr><td class='pn'><code>name</code></td><td class='pu'>—</td><td class='pd'>—</td><td>name or number of a model of the library</td></tr></tbody></table></div>
+<ul>
+<li>a library is iterated over: each model gives its <code>name</code>, its <code>parameters</code> and its state variables
+<code>state</code>, with their units;</li>
+<li>the parameters are in the units of the library: SI units in the example below, usually kPa and days in a library written for
+PLAXIS;</li>
+<li><code>geo_user.UserModel(library, parameters, number, convention)</code> names a model without opening the file;</li>
+<li>drainages: <code>DRAINED</code>, <code>UNDRAINED_A</code> and <code>NON_POROUS</code>. A K0 procedure needs <code>K0</code>, which the law
+does not give.</li>
+</ul>
+
+<h2 id="s22.2"><span class="num">22.2</span> Writing a law<a class="ancre" href="#s22.2" aria-hidden="true">#</a></h2>
+<p><code>geo_user.interface_header()</code> gives the path of <code>udsm.h</code>, a C header without any other dependency that describes the
+tasks, the conventions and the context passed: element, point, coordinates, phase, time, OCR, POP, reduction factor. The optional function
+<code>udsm_describe</code> names the models, the parameters and the state variables. The library may:</p>
+<ul>
+<li>program its tangent matrix; otherwise Grain calculates it by finite differences, at the cost of four more calls per point;</li>
+<li>declare itself reentrant, and is then called by several threads at once;</li>
+<li>reduce its strengths by the factor passed: a safety phase requires it;</li>
+<li>ask for a smaller increment, or stop the calculation with a message.</li>
+</ul>
+
+<h2 id="s22.3"><span class="num">22.3</span> Results, tests and calibration<a class="ancre" href="#s22.3" aria-hidden="true">#</a></h2>
+<p><code>stress_points.user_state</code> gives the state variables, one column per variable. The tests of <code>grain.lab</code> accept these
+laws: they are the first check to make of a new law. <code>calibration</code> and <code>geo_study</code> name a parameter by its number, from
+1: <code>user_model.parameters.3</code>.</p>
+
+<h2 id="s22.4"><span class="num">22.4</span> Scope<a class="ancre" href="#s22.4" aria-hidden="true">#</a></h2>
+<ul>
+<li>refused with a message: the updated mesh, an embedded beam in this soil, an interface along this soil without its own material, and a
+safety phase if the library does not reduce its strengths, which is always the case in the convention of PLAXIS;</li>
+<li>the convention of PLAXIS was tried with a library written for Grain, not with a commercial library nor with a Fortran compiler; the
+loading was not tried under Windows.</li>
+</ul>
+
+<h2 id="s22.5"><span class="num">22.5</span> Example<a class="ancre" href="#s22.5" aria-hidden="true">#</a></h2>
+<p>A von Mises law written in C, compiled by the program itself, then the limit load of a flexible strip footing. A C compiler
+(<code>cc</code>) is needed.</p>
+<div class="exemple"><div class="ex-tete"><span>Example</span><code>examples/manual/ex_geotechnique_loi_utilisateur.py</code></div><pre class="code"><span class="co"># A law written in C, compiled then loaded: perfectly plastic von Mises, under a strip footing.</span>
+<span class="kw">import</span> math
+<span class="kw">import</span> pathlib
+<span class="kw">import</span> subprocess
+<span class="kw">import</span> tempfile
+
+<span class="kw">from</span> grain <span class="kw">import</span> geo, geo_user
+<span class="kw">from</span> grain.units <span class="kw">import</span> MPa, kPa
+
+SOURCE = <span class="st">r&quot;&quot;&quot;
+#include &lt;math.h&gt;
+#include &lt;stdio.h&gt;
+#include &quot;udsm.h&quot;
+
+/* E, nu, c: q &lt;= sqrt(3) c; one state variable, the cumulated plastic multiplier */
+GRAIN_UDSM_EXPORT int udsm(int task, const GrainUdsmContext* at, const double* props, int nprops, const double* sig0,
+                           const double* state0, int nstate, const double* deps, double dt, double pw, double* sig,
+                           double* state, double* D, double* pw_out, double* Kw_n, int* status) {
+  double K, G, mean, volume, s[6], q, limit, kept;
+  int i, j;
+  if (at-&gt;model != 1) return 1;
+  if (task == GRAIN_UDSM_STATE_COUNT) { *status = 1; return 0; }
+  if (task == GRAIN_UDSM_ATTRIBUTES) { *status = GRAIN_UDSM_REENTRANT | GRAIN_UDSM_REDUCES; return 0; }
+  K = props[0] / (3 * (1 - 2 * props[1])), G = props[0] / (2 * (1 + props[1]));
+  if (task == GRAIN_UDSM_INITIALISE) state[0] = 0;
+  if (task == GRAIN_UDSM_ELASTIC)
+    for (i = 0; i &lt; 6; ++i)
+      for (j = 0; j &lt; 6; ++j) D[6 * i + j] = (i &lt; 3 &amp;&amp; j &lt; 3 ? K - 2 * G / 3 : 0) + (i == j ? (i &lt; 3 ? 2 * G : G) : 0);
+  if (task != GRAIN_UDSM_UPDATE) return 0;
+  mean = (sig0[0] + sig0[1] + sig0[2]) / 3, volume = deps[0] + deps[1] + deps[2];
+  for (i = 0; i &lt; 6; ++i) s[i] = i &lt; 3 ? sig0[i] - mean + 2 * G * (deps[i] - volume / 3) : sig0[i] + G * deps[i];
+  q = sqrt(1.5 * (s[0] * s[0] + s[1] * s[1] + s[2] * s[2] + 2 * (s[3] * s[3] + s[4] * s[4] + s[5] * s[5])));
+  limit = sqrt(3.0) * props[2] / at-&gt;msf;
+  kept = q &gt; limit ? limit / q : 1;
+  for (i = 0; i &lt; 6; ++i) sig[i] = kept * s[i] + (i &lt; 3 ? mean + K * volume : 0);
+  state[0] = state0[0] + (q &gt; limit ? (q - limit) / (3 * G) : 0);
+  *status = q &gt; limit ? GRAIN_UDSM_FAILURE : GRAIN_UDSM_ELASTIC_POINT;
+  return 0;
+}
+
+GRAIN_UDSM_EXPORT int udsm_describe(int model, int item, int index, char* text, int size) {
+  static const char* const names[] = {&quot;E&quot;, &quot;nu&quot;, &quot;c&quot;};
+  static const char* const units[] = {&quot;Pa&quot;, &quot;-&quot;, &quot;Pa&quot;};
+  if (item == GRAIN_UDSM_MODEL_COUNT) return 1;
+  if (item == GRAIN_UDSM_PARAMETER_COUNT) return 3;
+  if (item == GRAIN_UDSM_MODEL_NAME) snprintf(text, size, &quot;von Mises&quot;);
+  if (item == GRAIN_UDSM_PARAMETER_NAME) snprintf(text, size, &quot;%s&quot;, names[index - 1]);
+  if (item == GRAIN_UDSM_PARAMETER_UNIT) snprintf(text, size, &quot;%s&quot;, units[index - 1]);
+  if (item == GRAIN_UDSM_STATE_NAME) snprintf(text, size, &quot;eps_q^p&quot;);
+  if (item == GRAIN_UDSM_STATE_UNIT) snprintf(text, size, &quot;-&quot;);
+  return 0;
+}
+&quot;&quot;&quot;</span>
+
+folder = pathlib.<span class="fn">Path</span>(tempfile.<span class="fn">mkdtemp</span>())
+(folder / <span class="st">&quot;von_mises.c&quot;</span>).<span class="fn">write_text</span>(SOURCE, encoding=<span class="st">&quot;utf-8&quot;</span>)
+subprocess.<span class="fn">run</span>([<span class="st">&quot;cc&quot;</span>, <span class="st">&quot;-O2&quot;</span>, <span class="st">&quot;-shared&quot;</span>, <span class="st">&quot;-fPIC&quot;</span>, <span class="st">f&quot;</span><span class="st">-I</span>{geo_user.<span class="fn">interface_header</span>().parent}<span class="st">&quot;</span>, <span class="bi">str</span>(folder / <span class="st">&quot;von_mises.c&quot;</span>),
+                <span class="st">&quot;-o&quot;</span>, <span class="bi">str</span>(folder / <span class="st">&quot;von_mises.so&quot;</span>), <span class="st">&quot;-lm&quot;</span>], check=<span class="kw">True</span>)
+
+library = geo_user.<span class="fn">UserModelLibrary</span>(folder / <span class="st">&quot;von_mises.so&quot;</span>)
+<span class="kw">for</span> law <span class="kw">in</span> library:
+    <span class="bi">print</span>(<span class="st">f&quot;</span>{law.name}<span class="st">: parameters </span>{<span class="st">&#x27;, &#x27;</span>.<span class="fn">join</span>(<span class="st">f&#x27;</span>{p.name}<span class="st"> [</span>{p.unit}<span class="st">]</span><span class="st">&#x27;</span> <span class="kw">for</span> p <span class="kw">in</span> law.parameters)}<span class="st">; state </span>{law.state[<span class="nu">0</span>].name}<span class="st">&quot;</span>)
+c = <span class="nu">25</span> * kPa
+von_mises = library.<span class="fn">model</span>(<span class="st">&quot;von Mises&quot;</span>, {<span class="st">&quot;E&quot;</span>: <span class="nu">20</span> * MPa, <span class="st">&quot;nu&quot;</span>: <span class="nu">0.45</span>, <span class="st">&quot;c&quot;</span>: c})
+clay = geo.<span class="fn">SoilMaterial</span>(<span class="st">&quot;clay&quot;</span>, model=geo.SoilModel.USER_DEFINED, drainage=geo.Drainage.NON_POROUS, gamma_unsat=<span class="nu">0.0</span>,
+                        gamma_sat=<span class="nu">0.0</span>, K0=<span class="nu">1.0</span>, user_model=von_mises)
+
+<span class="co"># half of a flexible footing 2 m wide: the limit load is (2 + pi) c</span>
+grid = geo.<span class="fn">mesh_layered_rectangle</span>((<span class="nu">0</span>, <span class="nu">6</span>), (-<span class="nu">3</span>, <span class="nu">0</span>), element_size=<span class="nu">0.5</span>, vertical_cuts=[<span class="nu">1.0</span>])
+soils = {<span class="nu">1</span>: clay, <span class="nu">2</span>: clay}
+limit = (<span class="nu">2</span> + math.pi) * c
+initial = geo.<span class="fn">Phase</span>(<span class="st">&quot;initial&quot;</span>, kind=geo.PhaseKind.GRAVITY_LOADING, soil=soils)
+service = geo.<span class="fn">Phase</span>(<span class="st">&quot;service&quot;</span>, parent=initial, soil=soils, line_loads=[geo.<span class="fn">LineLoad</span>((<span class="nu">0</span>, <span class="nu">0</span>), (<span class="nu">1</span>, <span class="nu">0</span>), qy=-limit / <span class="nu">1.5</span>)])
+collapse = geo.<span class="fn">Phase</span>(<span class="st">&quot;collapse&quot;</span>, parent=service, soil=soils, line_loads=[geo.<span class="fn">LineLoad</span>((<span class="nu">0</span>, <span class="nu">0</span>), (<span class="nu">1</span>, <span class="nu">0</span>), qy=-<span class="nu">1.5</span> * limit)])
+results = geo.<span class="fn">run</span>(geo.<span class="fn">Project</span>(<span class="st">&quot;footing&quot;</span>, mesh=grid, phases=[initial, service, collapse]))
+points = results[service].stress_points
+<span class="bi">print</span>(<span class="st">f&quot;</span><span class="st">in service: settlement </span>{-<span class="nu">1000</span> * results[service].displacement[:, <span class="nu">1</span>].<span class="fn">min</span>():<span class="st">.1f</span>}<span class="st"> mm, </span><span class="st">&quot;</span>
+      <span class="st">f&quot;</span><span class="st">eps_q^p at most </span>{<span class="nu">100</span> * points.user_state[:, <span class="nu">0</span>].<span class="fn">max</span>():<span class="st">.2f</span>}<span class="st"> %</span><span class="st">&quot;</span>)
+load = (<span class="nu">1</span> / <span class="nu">1.5</span> + results[collapse].sum_m_stage * (<span class="nu">1.5</span> - <span class="nu">1</span> / <span class="nu">1.5</span>)) * limit
+<span class="bi">print</span>(<span class="st">f&quot;</span><span class="st">limit load: </span>{load / c:<span class="st">.2f</span>}<span class="st"> c, theory </span>{<span class="nu">2</span> + math.pi:<span class="st">.2f</span>}<span class="st"> c</span><span class="st">&quot;</span>)
+</pre><div class="ex-sortie-tete">Output</div><pre class="sortie">von Mises: parameters E [Pa], nu [-], c [Pa]; state eps_q^p
+in service: settlement 6.6 mm, eps_q^p at most 0.19 %
+limit load: 5.22 c, theory 5.14 c
+</pre></div>
+<p>The calculated limit load is slightly above <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">(</span><span class="mord">2</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.03588em;">π</span><span class="mclose">)</span><span class="mord mathnormal">c</span></span></span></span>, as expected from a rather coarse mesh.</p>
+
+<div class="suite"><a href="21-2d-geotechnics-creep-of-rocks-and-salt.html"><span class="lib">Previous</span>21. 2D geotechnics: creep of rocks and salt</a><a class="suiv" href="23-2d-geotechnics-hypoplasticity-of-sands.html"><span class="lib">Next</span>23. 2D geotechnics: hypoplasticity of sands</a></div><footer class="pied">grain — MIT licence</footer></main></div></body></html>

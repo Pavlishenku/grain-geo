@@ -1,0 +1,10 @@
+section 80.7 m², height 9.91 m, invert radius 8.81 m
+deconfinement ratio at installation: 0.53
+gallery, excavation 1        0 structures, surface settlement  5.6 mm at most
+gallery, soutènement 1      16 structures, surface settlement  8.3 mm at most
+gallery, excavation 2       15 structures, surface settlement 10.3 mm at most
+gallery, soutènement 2      21 structures, surface settlement  9.1 mm at most
+N = -644 kN/m, M = 2.2 kN m/m
+  one rib : -157 kN, fibres -31 and -27 MPa
+  concrete: -539 kN/m, fibres -2.3 and -2.0 MPa
+shield: bouclier, injection, revêtement

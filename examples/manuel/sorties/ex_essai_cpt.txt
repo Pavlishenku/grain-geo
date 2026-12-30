@@ -1,0 +1,7 @@
+ 0.0 à  5.0 m : zone 6, Sables : sable propre à sable silteux (Ic = 1.61)
+    angle de frottement 42°
+ 5.0 à 12.0 m : zone 3, Argiles : argile silteuse à argile (Ic = 3.16)
+    résistance non drainée 45 kPa, écart type 4 kPa
+couche 1 : E' = 48 MPa, drained, k = 1.1e-04 m/s
+couche 2 : E' = 4 MPa, undrained_b, k = 2.2e-09 m/s
+2 couches dans la coupe, nappe à -2.0 m

@@ -1,0 +1,7 @@
+record: PGA 1.18 m/s², PGV 0.156 m/s, PGD 1.239 m, Arias 0.330 m/s, duration 3.7 s
+corrected: PGA 1.18 m/s², PGV 0.052 m/s, PGD 0.004 m, Arias 0.329 m/s, duration 3.7 s
+largest amplification 12.8 at 2.49 Hz
+T = 0.1 s: S_a 1.37 m/s² at the rock, 6.47 m/s² at the surface
+T = 0.2 s: S_a 5.46 m/s² at the rock, 8.58 m/s² at the surface
+T = 0.4 s: S_a 4.51 m/s² at the rock, 31.08 m/s² at the surface
+T = 1.0 s: S_a 0.17 m/s² at the rock, 1.01 m/s² at the surface

@@ -1,0 +1,4 @@
+fouille : buton   -85.3 kN, |M| max  18.6 kN m/m
+été     : buton  -177.7 kN, |M| max  23.2 kN m/m
+hiver   : buton  -112.3 kN, |M| max  36.0 kN m/m
+l'échauffement ajoute 92 kN, 12 % de E A alpha dT = 750 kN

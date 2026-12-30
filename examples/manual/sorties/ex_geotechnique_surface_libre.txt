@@ -1,0 +1,8 @@
+283 free surface segments
+  x =  0.00 m: free surface at y = 6.000 m
+  x =  2.50 m: free surface at y = 5.365 m
+  x =  5.00 m: free surface at y = 4.513 m
+  x =  7.50 m: free surface at y = 3.413 m
+  x = 10.00 m: free surface at y = 1.625 m
+exit on the downstream face at y = 1.625 m, above the tailwater (1.0 m)
+discharge 1.7731e-05 m²/s per metre, Dupuit 1.7500e-05 (+1.3 % capillary fringe)

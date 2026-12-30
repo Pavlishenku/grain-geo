@@ -1,0 +1,3 @@
+von Mises: parameters E [Pa], nu [-], c [Pa]; state eps_q^p
+in service: settlement 6.6 mm, eps_q^p at most 0.19 %
+limit load: 5.22 c, theory 5.14 c

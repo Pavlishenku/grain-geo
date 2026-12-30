@@ -1,0 +1,8 @@
+K_G = 1046, K_B = 732, K_Gp = 715, R_f = 0.74
+résistance attendue CRR = 0.148
+f_dens = 0.45 : r_u = 0,95 en 10.5 cycles
+f_dens = 0.58 : r_u = 0,95 en 14.5 cycles
+f_dens = 1.00 : r_u = 0,95 en 39.0 cycles
+à 4.8 m : r_u = 0.77 à 1 s, 1.00 à 2 s, 1.00 à 5 s
+à 3.2 m : r_u = 0.42 à 1 s, 0.49 à 2 s, 0.49 à 5 s
+à 1.2 m : r_u = 0.55 à 1 s, 0.82 à 2 s, 0.91 à 5 s

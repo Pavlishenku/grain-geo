@@ -1,0 +1,5 @@
+ 0.5 d: compression   5.5 MPa, tension 0.46 MPa
+ 1.0 d: compression  12.0 MPa, tension 1.00 MPa
+28.0 d: compression  30.0 MPa, tension 2.50 MPa
+loading: age 2.0 d, E 21.7 GPa, shortening 0.22 mm, utilisation 0.28, cracking 0.00
+waiting: age 62.0 d, E 30.0 GPa, shortening 1.34 mm, utilisation 0.29, cracking 0.00

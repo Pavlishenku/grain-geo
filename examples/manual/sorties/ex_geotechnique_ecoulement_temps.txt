@@ -1,0 +1,5 @@
+linear rise, Crank-Nicolson in 40 steps: off Carslaw and Jaeger by 6.2e-05 m for 1 m
+  x = 0.5 m: h − h0 = 0.5491 m (exact 0.5491 m)
+  x = 1.0 m: h − h0 = 0.2798 m (exact 0.2799 m)
+  x = 2.0 m: h − h0 = 0.0568 m (exact 0.0568 m)
+same rise by a table: off by 0.0e+00 m

@@ -1,0 +1,3 @@
+cluster area 11.780972450962 m², pi (b² - a²) / 4 = 11.780972450962 m²
+r = 1 m : 37 nodes, u_r = 14.213335 mm, Lamé 14.213333 mm, largest deviation 4.2e-06
+r = 4 m : 145 nodes, u_r = 4.853333 mm, Lamé 4.853333 mm, largest deviation 2.6e-08

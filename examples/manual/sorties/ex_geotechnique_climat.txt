@@ -1,0 +1,2 @@
+actual evaporation: 0.615912 PE (closed form 0.615912 PE)
+suction at the surface: 28851.8 kPa (closed form 28851.9 kPa)

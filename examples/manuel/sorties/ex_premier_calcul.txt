@@ -1,0 +1,2 @@
+phase terminée : True
+tassement : 26.74 mm (formule : 26.74 mm)

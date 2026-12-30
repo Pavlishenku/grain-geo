@@ -1,0 +1,7 @@
+<grain.geo.Mesh: 2009 nodes, 960 T6 elements, 2 clusters>
+<grain.geo.PhaseResults 'initial': completed, 0 step(s)>
+<grain.geo.PhaseResults 'excavation': completed, 5 step(s)>
+<grain.geo.PhaseResults 'charge': completed, 5 step(s)>
+K0 à y = -7.083 m : p_w = 30.25 kPa, sigma'_v = -98.34 kPa, sigma'_h = -58.34 kPa
+soulèvement du fond de fouille : 11.30 mm (forme fermée 11.30 mm)
+tassement sous la charge : -10.69 mm, points plastiques : 0

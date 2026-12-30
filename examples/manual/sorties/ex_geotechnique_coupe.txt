@@ -1,0 +1,5 @@
+calculation completed: True
+fill on the back of the wall: thrust 28.6 kN/m, friction 19.2 kN/m
+wall, 1.0 m below the crest: N = -51.8 kN/m, V = -1.7 kN/m, M = -3.7 kN.m/m; weight above: 48.0 kN/m
+wall, 2.0 m below the crest: N = -105.5 kN/m, V = -6.8 kN/m, M = -5.5 kN.m/m; weight above: 96.0 kN/m
+wall, 3.5 m below the crest: N = -188.4 kN/m, V = -21.6 kN/m, M = 2.2 kN.m/m; weight above: 168.0 kN/m

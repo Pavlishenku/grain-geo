@@ -1,0 +1,11 @@
+undrained clay: cell, largest q, q at 20% [kPa]
+ 207.0  114.7   90.9
+  34.5   81.0   81.0
+at the critical state, q = 2 su = 89.7 kPa
+drained sand under 100 kPa: e, largest q/p', volume change at 5% [%]
+0.59  1.59   1.66
+0.70  1.36   0.50
+0.80  1.03  -0.95
+settlement of the strip [mm]
+OCR 1.5  200.8
+OCR 4.0   81.2

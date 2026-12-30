@@ -1,0 +1,9 @@
+2 ans : 20.0 m déposés, surface à 15.43 m, surpression à la base 43 kPa
+5 ans : 21.0 m déposés, surface à 12.26 m, surpression à la base 47 kPa
+hauteur finale : 9.19 m
+95 % du tassement après 16.0 ans
+avec une base drainée : 8.9 ans
+z =  0.05 m : e = 2.19, sigma' =   9.2 kPa, u =  43.4 kPa
+z =  3.85 m : e = 3.40, sigma' =   1.1 kPa, u =  34.1 kPa
+z =  9.02 m : e = 4.74, sigma' =   0.2 kPa, u =  17.6 kPa
+z = 15.33 m : e = 5.50, sigma' =   0.0 kPa, u =   0.3 kPa

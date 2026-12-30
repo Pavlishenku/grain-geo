@@ -1,0 +1,10 @@
+strain accumulated since the first cycle, in %:
+mu_0 =  60: 0.309 after 10 cycles, 0.799 after 100
+mu_0 = 260: 0.144 after 10 cycles, 0.273 after 100
+mu_0 = 560: 0.095 after 10 cycles, 0.165 after 100
+largest settlement, loaded then unloaded, in mm:
+cycle 1: 6.78, 2.07
+cycle 2: 8.11, 3.49
+cycle 3: 9.05, 4.48
+cycle 4: 9.78, 5.26
+cycle 5: 10.38, 5.88

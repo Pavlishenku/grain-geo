@@ -1,0 +1,4 @@
+phase        s_u moyen sous le remblai   coefficient de sécurité
+une fois                 6.5 kPa                   1.06
+levée 1                  6.5 kPa                   1.52
+levée 2                 10.4 kPa                   1.36

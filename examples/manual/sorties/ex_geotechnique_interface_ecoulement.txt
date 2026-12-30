@@ -1,0 +1,4 @@
+impermeable    : q = -1.053281e-19 m/s per metre of height (closed form 0.000000e+00)
+permeable      : q = 5.000000e-06 m/s per metre of height (closed form 5.000000e-06)
+semi-permeable : q = 4.444444e-06 m/s per metre of height (closed form 4.444444e-06)
+head jump at the semi-permeable joint: 0.2222 m

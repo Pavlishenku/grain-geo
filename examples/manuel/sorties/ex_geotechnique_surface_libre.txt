@@ -1,0 +1,8 @@
+283 segments de surface libre
+  x =  0.00 m : surface libre à y = 6.000 m
+  x =  2.50 m : surface libre à y = 5.365 m
+  x =  5.00 m : surface libre à y = 4.513 m
+  x =  7.50 m : surface libre à y = 3.413 m
+  x = 10.00 m : surface libre à y = 1.625 m
+sortie sur le parement aval à y = 1.625 m, au-dessus de l'aval (1.0 m)
+débit 1.7731e-05 m²/s par mètre, Dupuit 1.7500e-05 (+1.3 % de frange capillaire)

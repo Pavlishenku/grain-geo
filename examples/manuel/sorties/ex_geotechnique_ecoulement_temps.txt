@@ -1,0 +1,5 @@
+montée linéaire, Crank-Nicolson en 40 pas : écart à Carslaw et Jaeger 6.2e-05 m pour 1 m
+  x = 0.5 m : h − h0 = 0.5491 m (exact 0.5491 m)
+  x = 1.0 m : h − h0 = 0.2798 m (exact 0.2799 m)
+  x = 2.0 m : h − h0 = 0.0568 m (exact 0.0568 m)
+même montée par un tableau : écart 0.0e+00 m

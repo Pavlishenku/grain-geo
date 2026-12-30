@@ -1,0 +1,3 @@
+petits déplacements : tassement du terrain sur l'axe 0.819 m
+maillage actualisé : tassement du terrain sur l'axe 0.775 m
+pressions actualisées : tassement du terrain sur l'axe 0.769 m

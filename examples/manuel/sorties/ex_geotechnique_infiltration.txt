@@ -1,0 +1,3 @@
+pluie 2 K_s          : le sol prend +1.050000 K_s (forme fermée +1.050000), p_w en surface +0.981 kPa
+pluie 0,5 K_s        : le sol prend +0.500000 K_s (forme fermée +0.500000), p_w en surface -5.555 kPa
+évaporation 0,5 K_s  : le sol prend -0.098938 K_s (forme fermée -0.098938), p_w en surface -29.430 kPa

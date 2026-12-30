@@ -1,0 +1,5 @@
+front de gel après 30 jours : 0.72 m (Neumann : 0.72 m)
+   1 j :  669 W, sortie à 3.67 °C
+  10 j :  527 W, sortie à 3.32 °C
+  30 j :  479 W, sortie à 3.20 °C
+  90 j :  441 W, sortie à 3.10 °C

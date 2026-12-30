@@ -1,0 +1,14 @@
+step 2 of 5: ΣMstage = 0.20, largest settlement 2.40 mm
+step 4 of 5: ΣMstage = 0.80, largest settlement 9.60 mm
+fill_sol.pvd
+fill_points.pvd
+fill_sol_001.vtu
+fill_points_001.vtu
+fill_sol_002_002.vtu
+fill_sol_002_004.vtu
+fill_sol_002.vtu
+fill_points_002_002.vtu
+fill_points_002_004.vtu
+fill_points_002.vtu
+cluster 1: sxx = -25.6 kPa, uy = -2.69 mm
+cluster 2: sxx = -40.3 kPa, uy = -2.69 mm

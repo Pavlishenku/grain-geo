@@ -1,0 +1,5 @@
+tassement sous q2 : -197.044 mm (forme fermée -197.098 mm)
+points sur le cap : 100%
+σ'_h / σ'_v : 0.5774 (K0nc = 0.5774)
+surconsolidée (POP = 60 kPa) sous 40 kPa : -21.737 mm, 100% des points élastiques
+avec fluage : -21.74 mm à 1 jours, -62.74 mm à 3651 jours

@@ -1,0 +1,3 @@
+temps de retard 15 jours, à long terme E = 0.86 GPa et nu = 0.393
+soutènement 0.0 MPa : la paroi avance de 24.5 mm au creusement, 41.8 mm après 15 jours, 50.8 mm après 60 jours
+soutènement 0.5 MPa : la paroi avance de 19.4 mm au creusement, 32.9 mm après 15 jours, 39.5 mm après 60 jours

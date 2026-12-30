@@ -1,0 +1,9 @@
+at 20 °C, q = 10 MPa: 0.15 % per year
+at 35 °C, q = 10 MPa: 0.44 % per year
+at 60 °C, q = 10 MPa: 2.15 % per year
+excavation: convergence   3.7 mm, at the wall q = 33.9 MPa, creep 0.00 %
+30 days   : convergence  12.0 mm, at the wall q = 14.1 MPa, creep 0.45 %
+1 year    : convergence  36.2 mm, at the wall q = 11.3 MPa, creep 1.51 %
+5 years   : convergence  91.6 mm, at the wall q = 10.3 MPa, creep 3.92 %
+10 years  : convergence 148.3 mm, at the wall q = 10.1 MPa, creep 6.37 %
+velocity of the wall from 5 to 10 years: 11.35 mm per year, steady state 10.69

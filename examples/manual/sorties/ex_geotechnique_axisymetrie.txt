@@ -1,0 +1,2 @@
+expansion of the wall: 23.96727 mm (Lamé 23.96727 mm)
+vertical reaction of the top: 675.000 kN/rad (closed form nu p a² = 675.000)

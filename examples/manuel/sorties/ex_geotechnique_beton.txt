@@ -1,0 +1,5 @@
+ 0.5 j : compression   5.5 MPa, traction 0.46 MPa
+ 1.0 j : compression  12.0 MPa, traction 1.00 MPa
+28.0 j : compression  30.0 MPa, traction 2.50 MPa
+chargement : âge 2.0 j, E 21.7 GPa, raccourcissement 0.22 mm, utilisation 0.28, fissuration 0.00
+attente : âge 62.0 j, E 30.0 GPa, raccourcissement 1.34 mm, utilisation 0.29, fissuration 0.00

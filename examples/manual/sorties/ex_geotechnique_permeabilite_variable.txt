@@ -1,0 +1,3 @@
+c_k = 0.409, c_v = 1.27e-07 m²/s, final settlement 55.5 cm
+T_v = 0.2: u max 262.9 kPa (closed form 262.9), settlement 27.9 cm (closed form 28.0), k/k0 from 0.26 to 0.73; constant k: u max 156.2 kPa, 43.7 cm
+T_v = 0.5: u max 161.4 kPa (closed form 160.8), settlement 42.3 cm (closed form 42.4), k/k0 from 0.25 to 0.42; constant k: u max 12.5 kPa, 54.6 cm

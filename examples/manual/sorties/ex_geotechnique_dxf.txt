@@ -1,0 +1,5 @@
+layers: polygons ('sable', 'argile'), lines ('charge',), points ('mesures',); skipped entities ('TEXT',)
+sides of the lens: [60.0, 60.0] degrees
+cluster 1 (sable): area 188.404982565622 m², by hand 188.404982565622 m²
+cluster 2 (argile): area 11.595017434378 m², by hand 11.595017434378 m²
+574 elements T15

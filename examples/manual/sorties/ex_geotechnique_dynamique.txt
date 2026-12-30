@@ -1,0 +1,5 @@
+mesh: frequencies carried up to 9 Hz
+rock outcrop: largest acceleration 0.98 m/s²
+free field: largest acceleration 1.54 m/s²
+crest: largest acceleration 2.68 m/s²
+crest, remaining horizontal displacement: -0.8 mm

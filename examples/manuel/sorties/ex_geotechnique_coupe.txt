@@ -1,0 +1,5 @@
+calcul terminé : True
+remblai sur le parement : poussée 28.6 kN/m, frottement 19.2 kN/m
+mur, 1.0 m sous la crête : N = -51.8 kN/m, V = -1.7 kN/m, M = -3.7 kN.m/m ; poids au-dessus : 48.0 kN/m
+mur, 2.0 m sous la crête : N = -105.5 kN/m, V = -6.8 kN/m, M = -5.5 kN.m/m ; poids au-dessus : 96.0 kN/m
+mur, 3.5 m sous la crête : N = -188.4 kN/m, V = -21.6 kN/m, M = 2.2 kN.m/m ; poids au-dessus : 168.0 kN/m

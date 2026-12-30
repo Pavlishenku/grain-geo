@@ -1,0 +1,3 @@
+nil step: no displacement (< 1e-12 m): True
+surface heave: 5.0000 mm (closed form 5.0000 mm)
+Δσxx in the treated layer: -106.67 kPa (closed form -106.67 kPa)

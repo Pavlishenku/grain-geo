@@ -1,0 +1,10 @@
+section 80.7 m², hauteur 9.91 m, rayon du radier 8.81 m
+taux de déconfinement à la pose : 0.53
+galerie, excavation 1        0 structures, tassement en surface  5.6 mm au plus
+galerie, soutènement 1      16 structures, tassement en surface  8.3 mm au plus
+galerie, excavation 2       15 structures, tassement en surface 10.3 mm au plus
+galerie, soutènement 2      21 structures, tassement en surface  9.1 mm au plus
+N = -644 kN/m, M = 2.2 kN m/m
+  un cintre : -157 kN, fibres -31 et -27 MPa
+  le béton  : -539 kN/m, fibres -2.3 et -2.0 MPa
+tunnelier : bouclier, injection, revêtement

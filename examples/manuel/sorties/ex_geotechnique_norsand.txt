@@ -1,0 +1,10 @@
+essai triaxial sous 100 kPa, déviateur en kPa : pic, puis à 20 %
+lâche, drainé     :  182.2  182.2
+lâche, non drainé :   60.1   31.4
+dense, drainé     :  261.7  203.9
+dense, non drainé : 3986.1 3986.1
+lâche, non drainé, état critique : 29.9 kPa
+psi = +0.03, drained     : charge portée 100 kPa sur 100
+psi = +0.03, undrained_a : charge portée 14 kPa sur 100
+psi = +0.01, undrained_a : charge portée 35 kPa sur 100
+psi = -0.05, undrained_a : charge portée 100 kPa sur 100

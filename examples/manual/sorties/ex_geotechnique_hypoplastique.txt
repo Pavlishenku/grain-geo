@@ -1,0 +1,13 @@
+drained triaxial test, q / p: peak, then at 40 %
+loose,  50 kPa: 1.366 1.366
+loose, 800 kPa: 1.379 1.379
+dense,  50 kPa: 2.058 1.469
+dense, 800 kPa: 1.719 1.465
+critical state, 6 sin / (3 - sin): 1.375
+five undrained cycles of 0.05 % at 200 kPa, mean pressure left
+intergranular strain: no, 43 kPa
+intergranular strain: yes, 173 kPa
+settlement of the strip under 100 kPa, then unloaded [mm]
+without intergranular strain    : 30.5 then 22.9
+with it, null at the start      : 2.7 then 0.1
+with it, mobilised vertically   : 30.2 then 27.7

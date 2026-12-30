@@ -1,0 +1,385 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><title>Géotechnique 2D : phases dynamiques — Manuel d&#x27;utilisation de l&#x27;API Python — grain</title><meta name="description" content="Ce chapitre décrit l&#x27;emploi du module grain.geo_dynamics : séisme, vibration ou choc sur un projet géotechnique, et ses modes propres. La théorie et la …"/><link rel="canonical" href="https://pavlishenku.github.io/grain-geo/fr/manuel/31-geotechnique-2d-phases-dynamiques.html"/><link rel="alternate" hreflang="fr" href="https://pavlishenku.github.io/grain-geo/fr/manuel/31-geotechnique-2d-phases-dynamiques.html"/><link rel="alternate" hreflang="en" href="https://pavlishenku.github.io/grain-geo/en/manual/31-2d-geotechnics-dynamic-phases.html"/><link rel="stylesheet" href="../../assets/fonts.css"/><link rel="stylesheet" href="../../assets/katex/katex.min.css"/><link rel="stylesheet" href="../../assets/site.css"/></head><body><header class="bandeau"><div class="bandeau-int"><a class="nom" href="../../fr/index.html">grain</a><nav><a href="../../fr/index.html">Accueil</a><a href="../../fr/manuel/index.html" class="actif">Manuel d'utilisation</a><a href="../../fr/principes/index.html">Principes de calcul</a><a href="../../fr/manuel/commandes.html">Aide-mémoire</a></nav><span class="langue"><b>FR</b> · <a href="../../en/manual/31-2d-geotechnics-dynamic-phases.html" hreflang="en">English</a></span></div></header><div class="cadre"><nav class="table-nav"><div class="doc"><a href="../../fr/manuel/index.html">Manuel d'utilisation de l'API Python</a></div><div class="partie">Prise en main</div><ol><li><a href="../../fr/manuel/01-presentation.html"><span class="n">1</span>Présentation</a></li><li><a href="../../fr/manuel/02-installation.html"><span class="n">2</span>Installation</a></li><li><a href="../../fr/manuel/03-unites-reperes-et-conventions-de-signe.html"><span class="n">3</span>Unités, repères et conventions de signe</a></li></ol><div class="partie">Projet géotechnique</div><ol><li><a href="../../fr/manuel/04-geotechnique-2d.html"><span class="n">4</span>Géotechnique 2D</a></li><li><a href="../../fr/manuel/05-geotechnique-2d-non-draine-securite-suivi-du-calcul.html"><span class="n">5</span>Géotechnique 2D : non drainé, sécurité, suivi du calcul</a></li><li><a href="../../fr/manuel/06-geotechnique-2d-structures-et-interfaces.html"><span class="n">6</span>Géotechnique 2D : structures et interfaces</a></li><li><a href="../../fr/manuel/07-maillage-actualise.html"><span class="n">7</span>Maillage actualisé</a></li></ol><div class="partie">Lois de sol et de roche</div><ol><li><a href="../../fr/manuel/08-geotechnique-2d-hardening-soil.html"><span class="n">8</span>Géotechnique 2D : Hardening Soil</a></li><li><a href="../../fr/manuel/09-geotechnique-2d-soft-soil.html"><span class="n">9</span>Géotechnique 2D : Soft Soil</a></li><li><a href="../../fr/manuel/10-geotechnique-2d-cam-clay-modifie.html"><span class="n">10</span>Géotechnique 2D : Cam-Clay modifié</a></li><li><a href="../../fr/manuel/11-geotechnique-2d-hoek-brown-generalise.html"><span class="n">11</span>Géotechnique 2D : Hoek-Brown généralisé</a></li><li><a href="../../fr/manuel/12-geotechnique-2d-elasticite-anisotrope-et-roche-a-joints.html"><span class="n">12</span>Géotechnique 2D : élasticité anisotrope et roche à joints</a></li><li><a href="../../fr/manuel/13-geotechnique-2d-argile-de-resistance-anisotrope-ngi-adp.html"><span class="n">13</span>Géotechnique 2D : argile de résistance anisotrope (NGI-ADP)</a></li><li><a href="../../fr/manuel/14-geotechnique-2d-argile-sous-chargement-cyclique-udcam-s.html"><span class="n">14</span>Géotechnique 2D : argile sous chargement cyclique (UDCAM-S)</a></li><li><a href="../../fr/manuel/15-geotechnique-2d-argile-consolidee-sous-k0-sekiguchi-ohta.html"><span class="n">15</span>Géotechnique 2D : argile consolidée sous K0 (Sekiguchi-Ohta)</a></li><li><a href="../../fr/manuel/16-geotechnique-2d-liquefaction-des-sables-pm4sand.html"><span class="n">16</span>Géotechnique 2D : liquéfaction des sables (PM4Sand)</a></li><li><a href="../../fr/manuel/17-geotechnique-2d-sables-par-leur-parametre-d-etat-norsand.html"><span class="n">17</span>Géotechnique 2D : sables par leur paramètre d'état (NorSand)</a></li><li><a href="../../fr/manuel/18-geotechnique-2d-montee-de-pression-des-sables-ubc3d-plm.html"><span class="n">18</span>Géotechnique 2D : montée de pression des sables (UBC3D-PLM)</a></li><li><a href="../../fr/manuel/19-geotechnique-2d-argiles-et-silts-sous-seisme-pm4silt.html"><span class="n">19</span>Géotechnique 2D : argiles et silts sous séisme (PM4Silt)</a></li><li><a href="../../fr/manuel/20-geotechnique-2d-beton-et-beton-projete-concrete.html"><span class="n">20</span>Géotechnique 2D : béton et béton projeté (Concrete)</a></li><li><a href="../../fr/manuel/21-geotechnique-2d-fluage-des-roches-et-du-sel.html"><span class="n">21</span>Géotechnique 2D : fluage des roches et du sel</a></li><li><a href="../../fr/manuel/22-geotechnique-2d-lois-de-sol-de-l-utilisateur.html"><span class="n">22</span>Géotechnique 2D : lois de sol de l'utilisateur</a></li><li><a href="../../fr/manuel/23-geotechnique-2d-hypoplasticite-des-sables.html"><span class="n">23</span>Géotechnique 2D : hypoplasticité des sables</a></li><li><a href="../../fr/manuel/24-geotechnique-2d-sols-non-satures-modele-de-barcelone.html"><span class="n">24</span>Géotechnique 2D : sols non saturés, modèle de Barcelone</a></li><li><a href="../../fr/manuel/25-geotechnique-2d-argiles-et-sables-a-l-etat-critique-casm.html"><span class="n">25</span>Géotechnique 2D : argiles et sables à l'état critique (CASM)</a></li><li><a href="../../fr/manuel/26-geotechnique-2d-gonflement-des-roches.html"><span class="n">26</span>Géotechnique 2D : gonflement des roches</a></li><li><a href="../../fr/manuel/27-geotechnique-2d-viscoelasticite-des-roches.html"><span class="n">27</span>Géotechnique 2D : viscoélasticité des roches</a></li><li><a href="../../fr/manuel/28-geotechnique-2d-hypoplasticite-des-argiles.html"><span class="n">28</span>Géotechnique 2D : hypoplasticité des argiles</a></li><li><a href="../../fr/manuel/29-geotechnique-2d-sables-sous-un-grand-nombre-de-cycles-sanisa.html"><span class="n">29</span>Géotechnique 2D : sables sous un grand nombre de cycles (SANISAND-MS)</a></li><li><a href="../../fr/manuel/30-geotechnique-2d-resistance-non-drainee-issue-de-la-consolida.html"><span class="n">30</span>Géotechnique 2D : résistance non drainée issue de la consolidation (SHANSEP)</a></li></ol><div class="partie">Dynamique, tunnels, températures et résultats</div><ol><li class="courant"><a href="../../fr/manuel/31-geotechnique-2d-phases-dynamiques.html"><span class="n">31</span>Géotechnique 2D : phases dynamiques</a><ol class="sections"><li><a href="#s31.1"><span class="n">31.1</span>Phase</a></li><li><a href="#s31.2"><span class="n">31.2</span>Amortissement</a></li><li><a href="#s31.3"><span class="n">31.3</span>Signaux et mouvements</a></li><li><a href="#s31.4"><span class="n">31.4</span>Frontières</a></li><li><a href="#s31.5"><span class="n">31.5</span>Charges et lignes en mouvement</a></li><li><a href="#s31.6"><span class="n">31.6</span>Écoulement de l'eau</a></li><li><a href="#s31.7"><span class="n">31.7</span>Parements dans l'eau</a></li><li><a href="#s31.8"><span class="n">31.8</span>Résultats</a></li><li><a href="#s31.9"><span class="n">31.9</span>Mouvements du sol</a></li><li><a href="#s31.10"><span class="n">31.10</span>Modes propres</a></li><li><a href="#s31.11"><span class="n">31.11</span>Limites</a></li><li><a href="#s31.12"><span class="n">31.12</span>Exemple</a></li></ol></li><li><a href="../../fr/manuel/32-geotechnique-2d-lecture-des-resultats.html"><span class="n">32</span>Géotechnique 2D : lecture des résultats</a></li><li><a href="../../fr/manuel/33-geotechnique-2d-tunnels.html"><span class="n">33</span>Géotechnique 2D : tunnels</a></li><li><a href="../../fr/manuel/34-geotechnique-2d-etats-limites-ultimes.html"><span class="n">34</span>Géotechnique 2D : états limites ultimes</a></li><li><a href="../../fr/manuel/35-geotechnique-2d-etudes-de-parametres-et-fiabilite.html"><span class="n">35</span>Géotechnique 2D : études de paramètres et fiabilité</a></li><li><a href="../../fr/manuel/36-geotechnique-2d-chaleur-dans-le-sol.html"><span class="n">36</span>Géotechnique 2D : chaleur dans le sol</a></li><li><a href="../../fr/manuel/37-geotechnique-2d-temperatures-dans-les-phases.html"><span class="n">37</span>Géotechnique 2D : températures dans les phases</a></li></ol><div class="partie">Stabilité, essais et fondations</div><ol><li><a href="../../fr/manuel/38-equilibre-limite-2d-stabilite-des-pentes.html"><span class="n">38</span>Équilibre limite 2D : stabilité des pentes</a></li><li><a href="../../fr/manuel/39-essais-de-laboratoire.html"><span class="n">39</span>Essais de laboratoire</a></li><li><a href="../../fr/manuel/40-monopieux-sous-charge-laterale.html"><span class="n">40</span>Monopieux sous charge latérale</a></li><li><a href="../../fr/manuel/41-sondages-au-penetrometre-statique.html"><span class="n">41</span>Sondages au pénétromètre statique</a></li><li><a href="../../fr/manuel/42-bibliotheque-de-materiaux.html"><span class="n">42</span>Bibliothèque de matériaux</a></li><li><a href="../../fr/manuel/43-consolidation-des-boues-en-grandes-deformations.html"><span class="n">43</span>Consolidation des boues en grandes déformations</a></li></ol></nav><main><h1 class="chapitre" id="c31"><span class="chap-label">Chapitre 31 </span><span class="chap-titre">Géotechnique 2D : phases dynamiques</span></h1>
+<p>Ce chapitre décrit l'emploi du module <code>grain.geo_dynamics</code> : séisme, vibration ou choc sur un projet géotechnique, et ses modes propres. La théorie et la vérification sont
+au chapitre « Géotechnique 2D : phases dynamiques » des principes de calcul.</p>
+
+<h2 id="s31.1"><span class="num">31.1</span> Phase<a class="ancre" href="#s31.1" aria-hidden="true">#</a></h2>
+<div class="cmd" id="k68"><div class="cmd-tag">Syntaxe</div><pre>geo.<b>Phase</b>(name, kind=&quot;dynamic&quot;, parent=..., soil=..., dynamics=gd.Dynamics(...))
+gd.Dynamics(duration, time_step=None, substeps=None, boundaries=DynamicBoundaries(),
+            loads=(), motions=(), integration=Newmark(), initial_velocity=(0, 0),
+            output=DynamicOutput(), consolidation=None, immersed_faces=[])</pre></div>
+<div class="tableau"><table class='params'><thead><tr><th>Paramètre</th><th>Unité</th><th>Défaut</th><th>Signification</th></tr></thead><tbody><tr><td class='pn'><code>duration</code></td><td class='pu'>s</td><td class='pd'>—</td><td>durée de la phase</td></tr><tr><td class='pn'><code>time_step</code></td><td class='pu'>s</td><td class='pd'>automatique</td><td>pas des enregistrements : le dixième de la plus courte période harmonique, le pas des tableaux, au plus le centième de la durée</td></tr><tr><td class='pn'><code>substeps</code></td><td class='pu'>—</td><td class='pd'>automatique</td><td>pas d'intégration par enregistrement : assez pour ne pas dépasser la traversée du plus petit élément par une onde de compression</td></tr><tr><td class='pn'><code>boundaries</code></td><td class='pu'>—</td><td class='pd'>appuis du projet</td><td>frontières de la phase</td></tr><tr><td class='pn'><code>loads</code></td><td class='pu'>—</td><td class='pd'>()</td><td>charges qui suivent un signal (<code>DynamicLoad</code>), ajoutées aux charges statiques de la phase</td></tr><tr><td class='pn'><code>motions</code></td><td class='pu'>—</td><td class='pd'>()</td><td>lignes déplacées dans le temps (<code>LineMotion</code>)</td></tr><tr><td class='pn'><code>integration</code></td><td class='pu'>—</td><td class='pd'>Newmark()</td><td><code>Newmark(beta, gamma)</code> ou <code>HilberHughesTaylor(alpha)</code></td></tr><tr><td class='pn'><code>initial_velocity</code></td><td class='pu'>m/s</td><td class='pd'>(0, 0)</td><td>vitesse de tout le modèle à <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6151em;"></span><span class="mord mathnormal">t</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">0</span></span></span></span></td></tr><tr><td class='pn'><code>output</code></td><td class='pu'>—</td><td class='pd'>rien</td><td>historiques à enregistrer</td></tr><tr><td class='pn'><code>consolidation</code></td><td class='pu'>—</td><td class='pd'>None</td><td>écoulement de l'eau pendant le mouvement (<code>DynamicConsolidation</code>)</td></tr><tr><td class='pn'><code>immersed_faces</code></td><td class='pu'>—</td><td class='pd'>[]</td><td>parements qui entraînent l'eau d'une retenue (<code>ImmersedFace</code>)</td></tr></tbody></table></div>
+<p>Le temps des signaux est compté depuis le début de la phase. Après une procédure K0 sous un terrain en pente,
+une phase plastique sans changement doit précéder la phase dynamique ; sinon, le message de la phase signale le
+déséquilibre libéré.</p>
+
+<h2 id="s31.2"><span class="num">31.2</span> Amortissement<a class="ancre" href="#s31.2" aria-hidden="true">#</a></h2>
+<div class="cmd" id="k69"><div class="cmd-tag">Syntaxe</div><pre>gd.<b>RayleighDamping</b>(alpha=0.0, beta=0.0)
+gd.RayleighDamping.from_ratios(ratio_1, frequency_1, ratio_2, frequency_2)</pre></div>
+<p>Il se donne par matériau : argument <code>rayleigh</code> de <code>SoilMaterial</code>,
+<code>PlateMaterial</code> et <code>EmbeddedBeamMaterial</code>. <code>ratio(f)</code> rend le taux d'amortissement
+à une fréquence. Les deux fréquences usuelles sont la première fréquence propre de la couche,
+<span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.22222em;">V</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:-0.2222em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">s</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mord">/</span><span class="mopen">(</span><span class="mord">4</span><span class="mord mathnormal" style="margin-right:0.08125em;">H</span><span class="mclose">)</span></span></span></span> si elle est homogène, et celle de l'excitation. Une phase modale donne les fréquences d'un modèle
+quelconque.</p>
+
+<h2 id="s31.3"><span class="num">31.3</span> Signaux et mouvements<a class="ancre" href="#s31.3" aria-hidden="true">#</a></h2>
+<div class="cmd" id="k70"><div class="cmd-tag">Syntaxe</div><pre>gd.<b>HarmonicSignal</b>(frequency, amplitude=1.0, phase=0.0)
+gd.TableSignal(times, values, factor=1.0)
+gd.TableSignal.sampled(time_step, values, factor=1.0)
+gd.TableSignal.from_file(path, factor=1.0)
+gd.ImposedMotion(signal, quantity=&quot;acceleration&quot;)</pre></div>
+<p><code>quantity</code> vaut <code>"acceleration"</code>, <code>"velocity"</code> ou <code>"displacement"</code>.
+<code>history(times)</code> rend les trois grandeurs telles que le calcul les emploie. Une accélération tabulée est
+intégrée depuis le repos, et la vitesse atteinte est conservée après la fin du tableau : un accélérogramme non corrigé
+laisse donc une dérive, que <code>GroundMotion.baseline_corrected</code> retire. Une vitesse ou un déplacement tabulé revient au repos après son dernier point.</p>
+
+<h2 id="s31.4"><span class="num">31.4</span> Frontières<a class="ancre" href="#s31.4" aria-hidden="true">#</a></h2>
+<div class="cmd" id="k71"><div class="cmd-tag">Syntaxe</div><pre>gd.<b>DynamicBoundaries</b>(x_min=&quot;supported&quot;, x_max=&quot;supported&quot;, base=RigidBase(),
+                     c1=1.0, c2=1.0)
+gd.RigidBase(x=None, y=None)
+gd.CompliantBase(x=None, y=None)
+gd.ViscousBase()</pre></div>
+<div class="tableau"><table>
+<tr><th>Situation</th><th>Bords latéraux</th><th>Base</th></tr>
+<tr><td>séisme, mouvement connu au rocher affleurant</td><td><code>"free_field"</code></td><td><code>CompliantBase(x=affleurement.scaled(0.5))</code></td></tr>
+<tr><td>séisme, mouvement connu à la cote de la base</td><td><code>"free_field"</code></td><td><code>RigidBase(x=mouvement)</code></td></tr>
+<tr><td>colonne de sol</td><td><code>"tied"</code> des deux côtés</td><td>l'une ou l'autre</td></tr>
+<tr><td>source en surface (machine, choc)</td><td><code>"viscous"</code></td><td><code>ViscousBase()</code></td></tr>
+</table></div>
+<p>Une base souple prend l'onde montante, moitié du mouvement d'un affleurement ; ses propriétés sont celles du sol au
+contact de la base. Les bords appuyés réfléchissent les ondes. Ils sont refusés avec un mouvement horizontal de la base ;
+<code>"free_field"</code> et <code>"tied"</code> sont refusés en axisymétrie.</p>
+
+<h2 id="s31.5"><span class="num">31.5</span> Charges et lignes en mouvement<a class="ancre" href="#s31.5" aria-hidden="true">#</a></h2>
+<div class="cmd" id="k72"><div class="cmd-tag">Syntaxe</div><pre>gd.<b>DynamicLoad</b>(load, signal)
+gd.LineMotion(line, motion, direction=(0.0, 1.0))</pre></div>
+<p><code>load</code> est une <code>LineLoad</code>, une <code>LocalLineLoad</code> ou une <code>PointLoad</code>, multipliée
+par le signal. Une ligne en mouvement se déplace de <code>direction</code> fois le mouvement ; une composante nulle de la
+direction reste libre.</p>
+
+<h2 id="s31.6"><span class="num">31.6</span> Écoulement de l'eau<a class="ancre" href="#s31.6" aria-hidden="true">#</a></h2>
+<div class="cmd" id="k73"><div class="cmd-tag">Syntaxe</div><pre>gd.<b>DynamicConsolidation</b>(closed_sides=(&quot;x_min&quot;, &quot;x_max&quot;, &quot;y_min&quot;), theta=1.0)</pre></div>
+<div class="tableau"><table class='params'><thead><tr><th>Paramètre</th><th>Unité</th><th>Défaut</th><th>Signification</th></tr></thead><tbody><tr><td class='pn'><code>closed_sides</code></td><td class='pu'>—</td><td class='pd'>base et bords latéraux</td><td>côtés du modèle imperméables ; les autres limites des sols poreux sont drainantes</td></tr><tr><td class='pn'><code>theta</code></td><td class='pu'>—</td><td class='pd'>1</td><td>intégration en temps de l'écoulement, de 0,5 à 1 ; 0,5 est plus précis à pas égal</td></tr></tbody></table></div>
+<p>Sans <code>consolidation</code>, l'eau ne s'écoule pas : un sol non drainé le reste, un sol drainé ne prend aucune
+surpression. Avec elle, les surpressions de tous les sols poreux, quel que soit leur drainage, naissent et se dissipent
+pendant le mouvement, selon leurs perméabilités <code>k_x</code> et <code>k_y</code>. Elle demande des bords visqueux, liés
+ou appuyés, et des fréquences faibles devant <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal">n</span><span class="mord mathnormal" style="margin-right:0.03588em;">g</span><span class="mord">/</span><span class="mopen">(</span><span class="mord">2</span><span class="mord mathnormal" style="margin-right:0.03148em;">πk</span><span class="mclose">)</span></span></span></span>, <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal">n</span></span></span></span> étant la porosité.</p>
+<p>Si la phase parente laisse une surpression au contact d'une limite drainante, elle est libérée brusquement à
+<span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6151em;"></span><span class="mord mathnormal">t</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">0</span></span></span></span> ; le message de la phase le signale, et une courte phase de consolidation, intercalée, l'évite.</p>
+
+<h2 id="s31.7"><span class="num">31.7</span> Parements dans l'eau<a class="ancre" href="#s31.7" aria-hidden="true">#</a></h2>
+<div class="cmd" id="k74"><div class="cmd-tag">Syntaxe</div><pre>gd.<b>ImmersedFace</b>(start, end, water_level, bottom_level, formula=&quot;westergaard&quot;)</pre></div>
+<div class="tableau"><table class='params'><thead><tr><th>Paramètre</th><th>Unité</th><th>Défaut</th><th>Signification</th></tr></thead><tbody><tr><td class='pn'><code>start, end</code></td><td class='pu'>m</td><td class='pd'>—</td><td>extrémités (x, y) du parement, droit ; il peut dépasser l'eau et descendre sous son fond</td></tr><tr><td class='pn'><code>water_level, bottom_level</code></td><td class='pu'>m</td><td class='pd'>—</td><td>cotes de la surface libre et du fond de l'eau ; seule l'eau entre elles compte</td></tr><tr><td class='pn'><code>formula</code></td><td class='pu'>—</td><td class='pd'>westergaard</td><td>parement vertical ; <code>zangar</code> : parement incliné de 75° au plus sur la verticale</td></tr></tbody></table></div>
+<p>L'eau d'une retenue ou d'un bassin résiste à l'accélération d'un barrage ou d'un quai : elle s'ajoute à la masse du
+parement, selon sa normale, et allonge les périodes. <code>immersed_faces</code> se donne à une phase dynamique ou à une
+analyse modale, en déformation plane. Le parement est fait de plaques actives ou de bords libres du sol ; une partie
+immergée qui ne l'est pas est refusée. La pression statique de l'eau reste celle du niveau phréatique de la phase.</p>
+
+<h2 id="s31.8"><span class="num">31.8</span> Résultats<a class="ancre" href="#s31.8" aria-hidden="true">#</a></h2>
+<div class="cmd" id="k75"><div class="cmd-tag">Syntaxe</div><pre>gd.<b>DynamicOutput</b>(points=(), stress_points=(), snapshot_interval=None)
+PhaseResults.dynamics</pre></div>
+<p><code>dynamics</code> est un <code>DynamicResults</code> :</p>
+<ul>
+<li><code>times</code> et <code>nodes</code> : un <code>NodeHistory</code> par point demandé, au nœud le plus proche
+(<code>displacement</code>, <code>velocity</code>, <code>acceleration</code>) ;</li>
+<li><code>stress_points</code> : contraintes effectives, surpression et déformations au point de contrainte le plus
+proche ;</li>
+<li><code>peak_displacement</code>, <code>peak_velocity</code>, <code>peak_acceleration</code> : maxima par nœud ;
+<code>snapshots</code> : déplacements de tous les nœuds à intervalles réguliers ;</li>
+<li><code>max_frequency</code> : la plus haute fréquence que le maillage transmet. Si elle est inférieure à celles du
+signal qui importent, le maillage est à raffiner.</li>
+</ul>
+
+<h2 id="s31.9"><span class="num">31.9</span> Mouvements du sol<a class="ancre" href="#s31.9" aria-hidden="true">#</a></h2>
+<p>Le module <code>grain.ground_motion</code> lit, corrige et mesure les accélérogrammes.</p>
+<div class="cmd" id="k76"><div class="cmd-tag">Syntaxe</div><pre>from grain import ground_motion as gm
+gm.MotionRecord.<b>from_file</b>(path, columns=None)
+gm.RecordColumns(quantity=&quot;acceleration&quot;, unit=1.0, time_step=None)
+gm.GroundMotion(time_step, acceleration, title=&quot;&quot;)</pre></div>
+<p><code>from_file</code> reconnaît le format à l'en-tête :</p>
+<div class="tableau"><table>
+<tr><th>Format</th><th>Contenu</th><th>Unités</th></tr>
+<tr><td>AT2 (base PEER)</td><td>4 lignes d'en-tête, puis les valeurs</td><td>lues dans l'en-tête : g, cm/s ou cm</td></tr>
+<tr><td>SMC (USGS)</td><td>27 lignes d'en-tête, commentaires, valeurs</td><td>cm/s², cm/s ou cm</td></tr>
+<tr><td>colonnes</td><td>valeur, ou temps et valeur</td><td>données par <code>RecordColumns</code></td></tr>
+</table></div>
+<p>Les colonnes sont séparées par des espaces, des tabulations, des points-virgules ou des virgules. La virgule est lue
+comme signe décimal à côté d'une autre séparation (« 0,5;1,2 ») ; si rien ne départage les deux emplois, le fichier est
+refusé.</p>
+<p><code>record.motion()</code> rend l'accélérogramme, un <code>GroundMotion</code> ; <code>record.motion(time_step)</code> le
+ramène à un pas constant. <code>record.imposed()</code> donne à une frontière un enregistrement de vitesse ou de
+déplacement.</p>
+<div class="cmd" id="k77"><div class="cmd-tag">Syntaxe</div><pre>motion.<b>baseline_corrected</b>(degree=2)
+motion.filtered(gm.Butterworth(low=None, high=None, order=4, zero_phase=True))
+motion.resampled(time_step)
+motion.scaled(factor)
+motion.imposed()</pre></div>
+<div class="tableau"><table class='params'><thead><tr><th>Paramètre</th><th>Unité</th><th>Défaut</th><th>Signification</th></tr></thead><tbody><tr><td class='pn'><code>degree</code></td><td class='pu'>—</td><td class='pd'>2</td><td>degré (0 à 8) du polynôme retiré à l'accélération, celui dont le déplacement s'ajuste le mieux à celui de l'enregistrement</td></tr><tr><td class='pn'><code>low, high</code></td><td class='pu'>Hz</td><td class='pd'>aucune</td><td>coupures du filtre de Butterworth : <code>low</code> retire les basses fréquences, <code>high</code> les hautes</td></tr><tr><td class='pn'><code>order</code></td><td class='pu'>—</td><td class='pd'>4</td><td>ordre du filtre, de 1 à 10</td></tr><tr><td class='pn'><code>zero_phase</code></td><td class='pu'>—</td><td class='pd'>True</td><td>filtre appliqué dans les deux sens : pas de déphasage, gain au carré, mais le mouvement commence avant l'enregistrement</td></tr></tbody></table></div>
+<p>Chaque opération rend un nouveau <code>GroundMotion</code>. Avant d'allonger le pas, retirez les fréquences supérieures
+à la moitié de la nouvelle fréquence d'échantillonnage.</p>
+<div class="cmd" id="k78"><div class="cmd-tag">Syntaxe</div><pre>motion.<b>history</b>()
+motion.measures()
+motion.fourier_spectrum()
+motion.response_spectrum(periods, damping=0.05)
+gm.transfer_function(input, output)
+StressHistory.pore_pressure_ratio</pre></div>
+<ul>
+<li><code>history()</code> : accélération, vitesse et déplacement ;</li>
+<li><code>measures()</code> : maxima, intensité d'Arias, instants de 5 % et 95 % de celle-ci, et
+<code>significant_duration</code> ;</li>
+<li><code>response_spectrum</code> : pseudo-accélérations élastiques ;</li>
+<li><code>transfer_function</code> : rapport des spectres de Fourier de deux mouvements de même pas. La phase dynamique doit
+durer jusqu'au retour au repos : ce qui est tronqué fausse le rapport aux fréquences absentes du mouvement
+d'entrée ;</li>
+<li><code>pore_pressure_ratio</code> : <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.5806em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.02778em;">r</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:-0.0278em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">u</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1.0019em;vertical-align:-0.25em;"></span><span class="mord"><span class="mord mathnormal">p</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">e</span><span class="mord mathnormal mtight">x</span><span class="mord mathnormal mtight">cess</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mord">/∣</span><span class="mord"><span class="mord mathnormal" style="margin-right:0.03588em;">σ</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.7519em;"><span style="top:-2.4519em;margin-left:-0.0359em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight" style="margin-right:0.03588em;">v</span><span class="mord mtight">0</span></span></span></span><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">′</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2481em;"><span></span></span></span></span></span></span><span class="mord">∣</span></span></span></span>, <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.2481em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.03588em;">σ</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.7519em;"><span style="top:-2.4519em;margin-left:-0.0359em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight" style="margin-right:0.03588em;">v</span><span class="mord mtight">0</span></span></span></span><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">′</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2481em;"><span></span></span></span></span></span></span></span></span></span> étant pris au début de la
+phase.</li>
+</ul>
+
+<h2 id="s31.10"><span class="num">31.10</span> Modes propres<a class="ancre" href="#s31.10" aria-hidden="true">#</a></h2>
+<div class="cmd" id="k79"><div class="cmd-tag">Syntaxe</div><pre>geo.<b>Phase</b>(name, kind=&quot;modal&quot;, parent=..., modal=gd.ModalAnalysis(modes=10, tied_sides=False, immersed_faces=[]))
+PhaseResults.modal</pre></div>
+<div class="tableau"><table class='params'><thead><tr><th>Paramètre</th><th>Unité</th><th>Défaut</th><th>Signification</th></tr></thead><tbody><tr><td class='pn'><code>modes</code></td><td class='pu'>—</td><td class='pd'>10</td><td>nombre de modes, les plus bas en fréquence</td></tr><tr><td class='pn'><code>tied_sides</code></td><td class='pu'>—</td><td class='pd'>False</td><td>bords latéraux libérés et liés à la même cote, pour une couche sans limite latérale ; sinon, appuis du projet</td></tr><tr><td class='pn'><code>immersed_faces</code></td><td class='pu'>—</td><td class='pd'>[]</td><td>parements qui entraînent l'eau, comptée dans les masses</td></tr></tbody></table></div>
+<p>La phase garde les sols, l'eau, les charges et les structures de sa phase parente, et n'en change pas l'état ; aucune
+phase ne la suit. <code>modal</code> est un <code>ModalResults</code> :</p>
+<ul>
+<li><code>frequencies</code> et <code>periods</code>, par fréquence croissante ;</li>
+<li><code>shapes</code> : déplacement de chaque nœud, normé par la masse ;</li>
+<li><code>participation</code>, <code>effective_mass</code> et <code>effective_mass_ratio</code> : facteurs de participation
+et masses effectives selon x et y, la dernière rapportée à <code>total_mass</code>, la masse que met en mouvement un
+déplacement des appuis.</li>
+</ul>
+<p>Les masses sont par mètre d'épaisseur, ou par radian en axisymétrie, où seule la direction verticale a une
+participation.</p>
+
+<h2 id="s31.11"><span class="num">31.11</span> Limites<a class="ancre" href="#s31.11" aria-hidden="true">#</a></h2>
+<p>Le champ libre n'est pas disponible avec l'écoulement de l'eau. Les lois de sol disponibles ne reproduisent pas la
+liquéfaction. L'analyse modale est élastique et sans amortissement. L'eau d'une retenue est incompressible et sans
+vagues.</p>
+
+<h2 id="s31.12"><span class="num">31.12</span> Exemple<a class="ancre" href="#s31.12" aria-hidden="true">#</a></h2>
+<p>Un remblai de 6 m sur 12 m de sable limoneux est secoué par un séisme de 0,1 g au rocher affleurant.</p>
+<div class="exemple"><div class="ex-tete"><span>Exemple</span><code>examples/manuel/ex_geotechnique_dynamique.py</code></div><pre class="code"><span class="co"># Séisme sur un remblai : 6 m de remblai sur 12 m de sol et le toit du rocher, entre des bords de champ libre,</span>
+<span class="co"># sur une base souple.</span>
+<span class="co"># Accélérations maximales au rocher, à la surface du champ libre et en crête.</span>
+<span class="kw">import</span> math
+
+<span class="kw">import</span> numpy <span class="kw">as</span> np
+
+<span class="kw">from</span> grain <span class="kw">import</span> geo
+<span class="kw">from</span> grain <span class="kw">import</span> geo_dynamics <span class="kw">as</span> gd
+
+<span class="co"># un accélérogramme synthétique au rocher affleurant : 0,1 g, 2,5 Hz, modulé sur 6 s</span>
+dt = <span class="nu">0.01</span>
+t = np.<span class="fn">arange</span>(<span class="nu">601</span>) * dt
+a = <span class="nu">0.1</span> * <span class="nu">9.81</span> * np.<span class="fn">sin</span>(<span class="nu">2</span> * math.pi * <span class="nu">2.5</span> * t) * np.<span class="fn">sin</span>(math.pi * t / <span class="nu">6</span>) ** <span class="nu">2</span>
+rocher = gd.<span class="fn">ImposedMotion</span>(gd.TableSignal.<span class="fn">sampled</span>(dt, a.<span class="fn">tolist</span>()))
+
+amortissement = gd.RayleighDamping.<span class="fn">from_ratios</span>(<span class="nu">0.05</span>, <span class="nu">2.0</span>, <span class="nu">0.05</span>, <span class="nu">10.0</span>)
+sol = geo.<span class="fn">SoilMaterial</span>(<span class="st">&quot;sable limoneux&quot;</span>, model=geo.SoilModel.LINEAR_ELASTIC, gamma_unsat=<span class="nu">19e3</span>, E=<span class="nu">200e6</span>, nu=<span class="nu">0.3</span>,
+                         rayleigh=amortissement)
+roche = geo.<span class="fn">SoilMaterial</span>(<span class="st">&quot;rocher&quot;</span>, model=geo.SoilModel.LINEAR_ELASTIC, gamma_unsat=<span class="nu">24e3</span>, E=<span class="nu">3e9</span>, nu=<span class="nu">0.25</span>)
+remblai = geo.<span class="fn">SoilMaterial</span>(<span class="st">&quot;remblai&quot;</span>, E=<span class="nu">80e6</span>, nu=<span class="nu">0.3</span>, c=<span class="nu">10e3</span>, phi=math.<span class="fn">radians</span>(<span class="nu">35</span>), gamma_unsat=<span class="nu">20e3</span>,
+                           rayleigh=amortissement)
+socle = geo.<span class="fn">SoilPolygon</span>([(<span class="nu">0</span>, -<span class="nu">2</span>), (<span class="nu">60</span>, -<span class="nu">2</span>), (<span class="nu">60</span>, <span class="nu">0</span>), (<span class="nu">0</span>, <span class="nu">0</span>)])
+couche = geo.<span class="fn">SoilPolygon</span>([(<span class="nu">0</span>, <span class="nu">0</span>), (<span class="nu">60</span>, <span class="nu">0</span>), (<span class="nu">60</span>, <span class="nu">12</span>), (<span class="nu">0</span>, <span class="nu">12</span>)])
+talus = geo.<span class="fn">SoilPolygon</span>([(<span class="nu">18</span>, <span class="nu">12</span>), (<span class="nu">42</span>, <span class="nu">12</span>), (<span class="nu">33</span>, <span class="nu">18</span>), (<span class="nu">27</span>, <span class="nu">18</span>)])
+m = geo.<span class="fn">mesh_geometry</span>(geo.<span class="fn">Geometry</span>([socle, couche, talus]),
+                      options=geo.<span class="fn">MeshOptions</span>(element_type=geo.ElementType.T6,
+                                              coarseness=geo.Coarseness.VERY_FINE))
+sols = {c.number: {id(socle): roche, id(couche): sol, id(talus): remblai}[id(c.polygon)] <span class="kw">for</span> c <span class="kw">in</span> m.partition.clusters}
+
+seul = {k: v <span class="kw">for</span> k, v <span class="kw">in</span> sols.<span class="fn">items</span>() <span class="kw">if</span> v <span class="kw">is</span> <span class="kw">not</span> remblai}
+initiale = geo.<span class="fn">Phase</span>(<span class="st">&quot;initiale&quot;</span>, kind=geo.PhaseKind.K0_PROCEDURE, soil=seul)
+construction = geo.<span class="fn">Phase</span>(<span class="st">&quot;remblai&quot;</span>, parent=initiale, soil=sols)
+bords = gd.<span class="fn">DynamicBoundaries</span>(x_min=gd.SideBoundary.FREE_FIELD, x_max=gd.SideBoundary.FREE_FIELD,
+                             base=gd.<span class="fn">CompliantBase</span>(x=rocher.<span class="fn">scaled</span>(<span class="nu">0.5</span>)))
+secousse = gd.<span class="fn">Dynamics</span>(duration=<span class="nu">7.0</span>, time_step=dt, substeps=<span class="nu">1</span>, boundaries=bords,
+                       output=gd.<span class="fn">DynamicOutput</span>(points=[(<span class="nu">0</span>, <span class="nu">12</span>), (<span class="nu">30</span>, <span class="nu">18</span>)]))
+seisme = geo.<span class="fn">Phase</span>(<span class="st">&quot;séisme&quot;</span>, kind=geo.PhaseKind.DYNAMIC, parent=construction, soil=sols, reset_displacements=<span class="kw">True</span>,
+                   dynamics=secousse)
+r = geo.<span class="fn">run</span>(geo.<span class="fn">Project</span>(<span class="st">&quot;remblai sous séisme&quot;</span>, mesh=m.mesh, phases=[initiale, construction, seisme]))[<span class="st">&quot;séisme&quot;</span>]
+
+d = r.dynamics
+libre, crete = d.nodes
+<span class="bi">print</span>(<span class="st">f&quot;</span><span class="st">maillage : fréquences transmises jusqu&#x27;à </span>{d.max_frequency:<span class="st">.0f</span>}<span class="st"> Hz</span><span class="st">&quot;</span>)
+<span class="kw">for</span> nom, acceleration <span class="kw">in</span> ((<span class="st">&quot;rocher affleurant&quot;</span>, a), (<span class="st">&quot;champ libre&quot;</span>, libre.acceleration[:, <span class="nu">0</span>]),
+                          (<span class="st">&quot;crête&quot;</span>, crete.acceleration[:, <span class="nu">0</span>])):
+    <span class="bi">print</span>(<span class="st">f&quot;</span>{nom}<span class="st"> : accélération maximale </span>{np.<span class="fn">abs</span>(acceleration).<span class="fn">max</span>():<span class="st">.2f</span>}<span class="st"> m/s²</span><span class="st">&quot;</span>)
+<span class="bi">print</span>(<span class="st">f&quot;</span><span class="st">crête, déplacement horizontal restant : </span>{<span class="nu">1000</span> * crete.displacement[-<span class="nu">1</span>, <span class="nu">0</span>]:<span class="st">.1f</span>}<span class="st"> mm</span><span class="st">&quot;</span>)
+</pre><div class="ex-sortie-tete">Sortie obtenue</div><pre class="sortie">maillage : fréquences transmises jusqu&#x27;à 9 Hz
+rocher affleurant : accélération maximale 0.98 m/s²
+champ libre : accélération maximale 1.54 m/s²
+crête : accélération maximale 2.68 m/s²
+crête, déplacement horizontal restant : -0.8 mm
+</pre></div>
+<p>Une semelle vibre sur du sable saturé : la surpression et l'amplitude dépendent de la perméabilité.</p>
+<div class="exemple"><div class="ex-tete"><span>Exemple</span><code>examples/manuel/ex_dynamique_consolidation.py</code></div><pre class="code"><span class="co"># Sable saturé sous une semelle vibrante : surpressions et déplacements selon la perméabilité, comparées</span>
+<span class="co"># aux deux calculs sans écoulement (sol non drainé, sol drainé).</span>
+<span class="kw">from</span> grain <span class="kw">import</span> geo
+<span class="kw">from</span> grain <span class="kw">import</span> geo_dynamics <span class="kw">as</span> gd
+
+L, H, B = <span class="nu">12.0</span>, <span class="nu">6.0</span>, <span class="nu">2.0</span>        <span class="co"># m : largeur du modèle, épaisseur de sable, largeur de la semelle</span>
+Q, FREQUENCE = <span class="nu">20e3</span>, <span class="nu">5.0</span>        <span class="co"># Pa, Hz</span>
+
+maillage = geo.<span class="fn">mesh_layered_rectangle</span>((<span class="nu">0</span>, L), (<span class="nu">0</span>, H), element_size=<span class="nu">0.5</span>)
+nappe = geo.<span class="fn">PhreaticLevel</span>([(<span class="nu">0</span>, H)])
+
+
+<span class="kw">def</span> calcul(drainage: geo.Drainage, k: <span class="bi">float</span>, ecoulement: bool) -&gt; <span class="bi">tuple</span>[<span class="bi">float</span>, <span class="bi">float</span>]:
+    <span class="st">&quot;&quot;&quot;Plus grande surpression à 1 m sous la semelle [kPa] et amplitude verticale de son axe [mm].&quot;&quot;&quot;</span>
+    sable = geo.<span class="fn">SoilMaterial</span>(<span class="st">&quot;sable&quot;</span>, model=geo.SoilModel.LINEAR_ELASTIC, gamma_unsat=<span class="nu">17e3</span>, gamma_sat=<span class="nu">20e3</span>, E=<span class="nu">40e6</span>,
+                             nu=<span class="nu">0.3</span>, drainage=drainage, k_x=k, k_y=k,
+                             rayleigh=gd.RayleighDamping.<span class="fn">from_ratios</span>(<span class="nu">0.03</span>, <span class="nu">3.0</span>, <span class="nu">0.03</span>, <span class="nu">15.0</span>))
+    initiale = geo.<span class="fn">Phase</span>(<span class="st">&quot;initiale&quot;</span>, kind=geo.PhaseKind.K0_PROCEDURE, soil={<span class="nu">1</span>: sable}, phreatic_level=nappe)
+    semelle = geo.<span class="fn">LineLoad</span>(((L - B) / <span class="nu">2</span>, H), ((L + B) / <span class="nu">2</span>, H), qy=-Q)
+    vibration = geo.<span class="fn">Phase</span>(
+        <span class="st">&quot;vibration&quot;</span>, kind=geo.PhaseKind.DYNAMIC, parent=initiale, soil={<span class="nu">1</span>: sable}, phreatic_level=nappe,
+        dynamics=gd.<span class="fn">Dynamics</span>(
+            duration=<span class="nu">1.0</span>, time_step=<span class="nu">0.005</span>, loads=[gd.<span class="fn">DynamicLoad</span>(semelle, gd.<span class="fn">HarmonicSignal</span>(FREQUENCE))],
+            boundaries=gd.<span class="fn">DynamicBoundaries</span>(x_min=gd.SideBoundary.VISCOUS, x_max=gd.SideBoundary.VISCOUS,
+                                            base=gd.<span class="fn">ViscousBase</span>()),
+            output=gd.<span class="fn">DynamicOutput</span>(points=[(L / <span class="nu">2</span>, H)], stress_points=[(L / <span class="nu">2</span>, H - <span class="nu">1</span>)]),
+            consolidation=gd.<span class="fn">DynamicConsolidation</span>() <span class="kw">if</span> ecoulement <span class="kw">else</span> <span class="kw">None</span>))
+    r = geo.<span class="fn">run</span>(geo.<span class="fn">Project</span>(<span class="st">&quot;semelle&quot;</span>, mesh=maillage, phases=[initiale, vibration]))[<span class="st">&quot;vibration&quot;</span>].dynamics
+    regime = r.times &gt; <span class="nu">1.0</span> - <span class="nu">1</span> / FREQUENCE
+    u = r.nodes[<span class="nu">0</span>].displacement[regime, <span class="nu">1</span>]
+    <span class="kw">return</span> <span class="bi">float</span>(<span class="bi">abs</span>(r.stress_points[<span class="nu">0</span>].p_excess).<span class="fn">max</span>()) / <span class="nu">1e3</span>, <span class="bi">float</span>(u.<span class="fn">max</span>() - u.<span class="fn">min</span>()) / <span class="nu">2</span> * <span class="nu">1e3</span>
+
+
+<span class="bi">print</span>(<span class="st">&quot;k [m/s]      p max [kPa]   amplitude [mm]&quot;</span>)
+<span class="kw">for</span> nom, drainage, k, ecoulement <span class="kw">in</span> [
+        (<span class="st">&quot;non drainé&quot;</span>, geo.Drainage.UNDRAINED_A, <span class="nu">0.0</span>, <span class="kw">False</span>),
+        (<span class="st">&quot;1e-06&quot;</span>, geo.Drainage.DRAINED, <span class="nu">1e-6</span>, <span class="kw">True</span>),
+        (<span class="st">&quot;1e-04&quot;</span>, geo.Drainage.DRAINED, <span class="nu">1e-4</span>, <span class="kw">True</span>),
+        (<span class="st">&quot;1e-02&quot;</span>, geo.Drainage.DRAINED, <span class="nu">1e-2</span>, <span class="kw">True</span>),
+        (<span class="st">&quot;drainé&quot;</span>, geo.Drainage.DRAINED, <span class="nu">0.0</span>, <span class="kw">False</span>)]:
+    p_max, amplitude = calcul(drainage, k, ecoulement)
+    <span class="bi">print</span>(<span class="st">f&quot;</span>{nom:<span class="st">11s</span>}<span class="st"> </span>{p_max:<span class="st">10.2f</span>}<span class="st"> </span>{amplitude:<span class="st">14.3f</span>}<span class="st">&quot;</span>)
+</pre><div class="ex-sortie-tete">Sortie obtenue</div><pre class="sortie">k [m/s]      p max [kPa]   amplitude [mm]
+non drainé        9.13          0.846
+1e-06             8.71          0.903
+1e-04             9.49          0.911
+1e-02             5.35          1.144
+drainé            0.00          1.259
+</pre></div>
+<p>Un accélérogramme décalé est corrigé, puis transmis par une colonne de 20 m de sable.</p>
+<div class="exemple"><div class="ex-tete"><span>Exemple</span><code>examples/manuel/ex_mouvement_sol.py</code></div><pre class="code"><span class="co"># Un accélérogramme corrigé et filtré, transmis par 20 m de sable : fréquence de résonance de la colonne,</span>
+<span class="co"># spectres de réponse au rocher et en surface.</span>
+<span class="kw">import</span> math
+
+<span class="kw">import</span> numpy <span class="kw">as</span> np
+
+<span class="kw">from</span> grain <span class="kw">import</span> geo
+<span class="kw">from</span> grain <span class="kw">import</span> geo_dynamics <span class="kw">as</span> gd
+<span class="kw">from</span> grain <span class="kw">import</span> ground_motion <span class="kw">as</span> gm
+
+<span class="co"># un enregistrement synthétique en g, avec un décalage de l&#x27;appareil ; un fichier AT2 ou SMC se lirait par</span>
+<span class="co"># gm.MotionRecord.from_file(&quot;station.AT2&quot;).motion()</span>
+dt = <span class="nu">0.01</span>
+t = np.<span class="fn">arange</span>(<span class="nu">1601</span>) * dt
+secousse = np.<span class="fn">where</span>(t &lt; <span class="nu">8</span>, np.<span class="fn">sin</span>(math.pi * t / <span class="nu">8</span>) ** <span class="nu">2</span> * np.<span class="fn">sin</span>(<span class="nu">2</span> * math.pi * (<span class="nu">1.0</span> * t + <span class="nu">0.35</span> * t**<span class="nu">2</span>)), <span class="nu">0.0</span>)
+brut = gm.<span class="fn">GroundMotion</span>(dt, <span class="nu">9.80665</span> * (<span class="nu">0.12</span> * secousse + <span class="nu">0.001</span>))
+rocher = brut.<span class="fn">filtered</span>(gm.<span class="fn">Butterworth</span>(low=<span class="nu">0.1</span>, high=<span class="nu">20.0</span>)).<span class="fn">baseline_corrected</span>(degree=<span class="nu">2</span>)
+<span class="kw">for</span> nom, mouvement <span class="kw">in</span> ((<span class="st">&quot;enregistrement&quot;</span>, brut), (<span class="st">&quot;corrigé&quot;</span>, rocher)):
+    m = mouvement.<span class="fn">measures</span>()
+    <span class="bi">print</span>(<span class="st">f&quot;</span>{nom}<span class="st"> : PGA </span>{m.peak_acceleration:<span class="st">.2f</span>}<span class="st"> m/s²</span><span class="st">&quot;</span>
+          <span class="st">f&quot;</span><span class="st">, PGV </span>{m.peak_velocity:<span class="st">.3f</span>}<span class="st"> m/s, PGD </span>{m.peak_displacement:<span class="st">.3f</span>}<span class="st"> m, </span><span class="st">&quot;</span>
+          <span class="st">f&quot;</span><span class="st">Arias </span>{m.arias_intensity:<span class="st">.3f</span>}<span class="st"> m/s, durée </span>{m.significant_duration:<span class="st">.1f</span>}<span class="st"> s</span><span class="st">&quot;</span>)
+
+<span class="co"># la colonne de sol : V_s = 200 m/s, première fréquence propre V_s / 4H = 2,5 Hz</span>
+rho, vs, nu = <span class="nu">1900.0</span>, <span class="nu">200.0</span>, <span class="nu">0.3</span>
+sable = geo.<span class="fn">SoilMaterial</span>(<span class="st">&quot;sable&quot;</span>, model=geo.SoilModel.LINEAR_ELASTIC, gamma_unsat=<span class="nu">9.81</span> * rho,
+                         E=<span class="nu">2</span> * (<span class="nu">1</span> + nu) * rho * vs**<span class="nu">2</span>, nu=nu,
+                         rayleigh=gd.RayleighDamping.<span class="fn">from_ratios</span>(<span class="nu">0.05</span>, <span class="nu">2.5</span>, <span class="nu">0.05</span>, <span class="nu">10.0</span>))
+maillage = geo.<span class="fn">mesh_layered_rectangle</span>((<span class="nu">0</span>, <span class="nu">1</span>), (<span class="nu">0</span>, <span class="nu">20</span>), element_size=<span class="nu">1.0</span>)
+initiale = geo.<span class="fn">Phase</span>(<span class="st">&quot;initiale&quot;</span>, kind=geo.PhaseKind.K0_PROCEDURE, soil={<span class="nu">1</span>: sable})
+bords = gd.<span class="fn">DynamicBoundaries</span>(x_min=gd.SideBoundary.TIED, x_max=gd.SideBoundary.TIED,
+                             base=gd.<span class="fn">RigidBase</span>(x=rocher.<span class="fn">imposed</span>()))
+seisme = geo.<span class="fn">Phase</span>(<span class="st">&quot;séisme&quot;</span>, kind=geo.PhaseKind.DYNAMIC, parent=initiale, soil={<span class="nu">1</span>: sable}, dynamics=gd.<span class="fn">Dynamics</span>(
+    duration=<span class="nu">16.0</span>, time_step=dt, substeps=<span class="nu">1</span>, boundaries=bords, output=gd.<span class="fn">DynamicOutput</span>(points=[(<span class="nu">0.5</span>, <span class="nu">20</span>)])))
+d = geo.<span class="fn">run</span>(geo.<span class="fn">Project</span>(<span class="st">&quot;colonne&quot;</span>, mesh=maillage, phases=[initiale, seisme]))[<span class="st">&quot;séisme&quot;</span>].dynamics
+surface = gm.<span class="fn">GroundMotion</span>(d.time_step, d.nodes[<span class="nu">0</span>].acceleration[:, <span class="nu">0</span>])
+
+h = gm.<span class="fn">transfer_function</span>(rocher, surface)
+k = h.amplification.<span class="fn">argmax</span>()
+<span class="bi">print</span>(<span class="st">f&quot;</span><span class="st">amplification maximale </span>{h.amplification[k]:<span class="st">.1f</span>}<span class="st"> à </span>{h.frequencies[k]:<span class="st">.2f</span>}<span class="st"> Hz</span><span class="st">&quot;</span>)
+periodes = [<span class="nu">0.1</span>, <span class="nu">0.2</span>, <span class="nu">0.4</span>, <span class="nu">1.0</span>]
+bas, haut = (x.<span class="fn">response_spectrum</span>(periodes, damping=<span class="nu">0.05</span>).acceleration <span class="kw">for</span> x <span class="kw">in</span> (rocher, surface))
+<span class="kw">for</span> periode, a, b <span class="kw">in</span> <span class="bi">zip</span>(periodes, bas, haut):
+    <span class="bi">print</span>(<span class="st">f&quot;</span><span class="st">T = </span>{periode:<span class="st">.1f</span>}<span class="st"> s : S_a </span>{a:<span class="st">.2f</span>}<span class="st"> m/s² au rocher, </span>{b:<span class="st">.2f</span>}<span class="st"> m/s² en surface</span><span class="st">&quot;</span>)
+</pre><div class="ex-sortie-tete">Sortie obtenue</div><pre class="sortie">enregistrement : PGA 1.18 m/s², PGV 0.156 m/s, PGD 1.239 m, Arias 0.330 m/s, durée 3.7 s
+corrigé : PGA 1.18 m/s², PGV 0.052 m/s, PGD 0.004 m, Arias 0.329 m/s, durée 3.7 s
+amplification maximale 12.8 à 2.49 Hz
+T = 0.1 s : S_a 1.37 m/s² au rocher, 6.47 m/s² en surface
+T = 0.2 s : S_a 5.46 m/s² au rocher, 8.58 m/s² en surface
+T = 0.4 s : S_a 4.51 m/s² au rocher, 31.08 m/s² en surface
+T = 1.0 s : S_a 0.17 m/s² au rocher, 1.01 m/s² en surface
+</pre></div>
+<p>Les fréquences propres d'un site de trois couches fixent son amortissement de Rayleigh.</p>
+<div class="exemple"><div class="ex-tete"><span>Exemple</span><code>examples/manuel/ex_modes_couche.py</code></div><pre class="code"><span class="co"># Fréquences propres de trois couches de sol, bords liés : période du site, masses effectives, et amortissement</span>
+<span class="co"># de Rayleigh calé sur les deux premiers modes de cisaillement.</span>
+<span class="kw">from</span> grain <span class="kw">import</span> geo
+<span class="kw">from</span> grain <span class="kw">import</span> geo_dynamics <span class="kw">as</span> gd
+
+G = <span class="nu">9.81</span>
+couches = [(<span class="st">&quot;grave&quot;</span>, <span class="nu">21e3</span>, <span class="nu">450.0</span>, <span class="nu">8.0</span>), (<span class="st">&quot;sable&quot;</span>, <span class="nu">19e3</span>, <span class="nu">280.0</span>, <span class="nu">7.0</span>), (<span class="st">&quot;limon&quot;</span>, <span class="nu">18e3</span>, <span class="nu">160.0</span>, <span class="nu">5.0</span>)]  <span class="co"># γ, V_s, épaisseur</span>
+
+sols, cotes, nu = {}, [<span class="nu">0.0</span>], <span class="nu">0.3</span>
+<span class="kw">for</span> i, (nom, gamma, v_s, epaisseur) <span class="kw">in</span> <span class="bi">enumerate</span>(couches, <span class="nu">1</span>):
+    module = <span class="nu">2</span> * (<span class="nu">1</span> + nu) * gamma / G * v_s**<span class="nu">2</span>
+    sols[i] = geo.<span class="fn">SoilMaterial</span>(nom, model=geo.SoilModel.LINEAR_ELASTIC, gamma_unsat=gamma, E=module, nu=nu)
+    cotes.<span class="fn">append</span>(cotes[-<span class="nu">1</span>] + epaisseur)
+maillage = geo.<span class="fn">mesh_layered_rectangle</span>((<span class="nu">0</span>, <span class="nu">2</span>), (<span class="nu">0</span>, cotes[-<span class="nu">1</span>]), layer_boundaries=cotes[<span class="nu">1</span>:-<span class="nu">1</span>], element_size=<span class="nu">1.0</span>)
+
+initiale = geo.<span class="fn">Phase</span>(<span class="st">&quot;initiale&quot;</span>, kind=geo.PhaseKind.K0_PROCEDURE, soil=sols)
+propres = geo.<span class="fn">Phase</span>(<span class="st">&quot;modes&quot;</span>, kind=geo.PhaseKind.MODAL, parent=initiale,
+                    modal=gd.<span class="fn">ModalAnalysis</span>(modes=<span class="nu">6</span>, tied_sides=<span class="kw">True</span>))
+modes = geo.<span class="fn">run</span>(geo.<span class="fn">Project</span>(<span class="st">&quot;site&quot;</span>, mesh=maillage, phases=[initiale, propres]))[<span class="st">&quot;modes&quot;</span>].modal
+
+<span class="bi">print</span>(<span class="st">&quot;  f [Hz]   T [s]   masse x   masse y&quot;</span>)
+<span class="kw">for</span> f, periode, (mx, my) <span class="kw">in</span> <span class="bi">zip</span>(modes.frequencies, modes.periods, modes.effective_mass_ratio):
+    <span class="bi">print</span>(<span class="st">f&quot;</span>{f:<span class="st">8.2f</span>}<span class="st"> </span>{periode:<span class="st">7.3f</span>}<span class="st"> </span>{mx:<span class="st">8.1%</span>}<span class="st"> </span>{my:<span class="st">9.1%</span>}<span class="st">&quot;</span>)
+
+cisaillement = modes.frequencies[modes.effective_mass_ratio[:, <span class="nu">0</span>] &gt; <span class="nu">1e-6</span>]
+amortissement = gd.RayleighDamping.<span class="fn">from_ratios</span>(<span class="nu">0.05</span>, <span class="bi">float</span>(cisaillement[<span class="nu">0</span>]), <span class="nu">0.05</span>, <span class="bi">float</span>(cisaillement[<span class="nu">1</span>]))
+<span class="bi">print</span>(<span class="st">f&quot;</span><span class="st">Rayleigh à 5 % : alpha = </span>{amortissement.alpha:<span class="st">.3f</span>}<span class="st"> 1/s, beta = </span>{amortissement.beta:<span class="st">.3e</span>}<span class="st"> s</span><span class="st">&quot;</span>)
+</pre><div class="ex-sortie-tete">Sortie obtenue</div><pre class="sortie">  f [Hz]   T [s]   masse x   masse y
+    4.45   0.225    62.9%      0.0%
+    8.33   0.120     0.0%     62.9%
+   10.11   0.099    17.2%      0.0%
+   16.58   0.060     9.9%      0.0%
+   18.91   0.053     0.0%     17.2%
+   23.40   0.043     1.7%      0.0%
+Rayleigh à 5 % : alpha = 1.942 1/s, beta = 1.093e-03 s
+</pre></div>
+<p>L'eau d'une retenue abaisse les fréquences propres d'un barrage-poids.</p>
+<div class="exemple"><div class="ex-tete"><span>Exemple</span><code>examples/manuel/ex_barrage_eau.py</code></div><pre class="code"><span class="co"># Barrage-poids en béton, parement amont incliné de 10° : fréquences propres selon la hauteur d&#x27;eau de la retenue.</span>
+<span class="kw">import</span> math
+
+<span class="kw">from</span> grain <span class="kw">import</span> geo
+<span class="kw">from</span> grain <span class="kw">import</span> geo_dynamics <span class="kw">as</span> gd
+
+H = <span class="nu">40.0</span>                      <span class="co"># m : hauteur du barrage</span>
+
+fruit = math.<span class="fn">tan</span>(math.<span class="fn">radians</span>(<span class="nu">10</span>))
+barrage = geo.<span class="fn">SoilPolygon</span>([(<span class="nu">0</span>, <span class="nu">0</span>), (<span class="nu">32</span>, <span class="nu">0</span>), (<span class="nu">14</span>, H), (fruit * H, H)])
+maillage = geo.<span class="fn">mesh_geometry</span>(geo.<span class="fn">Geometry</span>([barrage])).mesh
+beton = geo.<span class="fn">SoilMaterial</span>(<span class="st">&quot;béton&quot;</span>, model=geo.SoilModel.LINEAR_ELASTIC, E=<span class="nu">30e9</span>, nu=<span class="nu">0.2</span>, gamma_unsat=<span class="nu">24e3</span>)
+poids = geo.<span class="fn">Phase</span>(<span class="st">&quot;poids propre&quot;</span>, kind=geo.PhaseKind.GRAVITY_LOADING, soil={<span class="nu">1</span>: beton})
+libres = geo.<span class="fn">BoundaryConditions</span>(x_min=geo.Fixity.FREE, x_max=geo.Fixity.FREE)
+
+<span class="bi">print</span>(<span class="st">&quot;eau [m]   f1 [Hz]   f2 [Hz]   masse horizontale [t/m]&quot;</span>)
+<span class="kw">for</span> eau <span class="kw">in</span> (<span class="nu">0.0</span>, <span class="nu">20.0</span>, <span class="nu">30.0</span>, <span class="nu">40.0</span>):
+    parement = [gd.<span class="fn">ImmersedFace</span>((<span class="nu">0</span>, <span class="nu">0</span>), (fruit * H, H), water_level=eau, bottom_level=<span class="nu">0.0</span>,
+                              formula=gd.AddedMassFormula.ZANGAR)] <span class="kw">if</span> eau &gt; <span class="nu">0</span> <span class="kw">else</span> []
+    modes = geo.<span class="fn">Phase</span>(<span class="st">&quot;modes&quot;</span>, kind=geo.PhaseKind.MODAL, parent=poids,
+                      modal=gd.<span class="fn">ModalAnalysis</span>(modes=<span class="nu">3</span>, immersed_faces=parement))
+    r = geo.<span class="fn">run</span>(geo.<span class="fn">Project</span>(<span class="st">&quot;barrage&quot;</span>, mesh=maillage, phases=[poids, modes], boundary=libres))[<span class="st">&quot;modes&quot;</span>].modal
+    <span class="bi">print</span>(<span class="st">f&quot;</span>{eau:<span class="st">7.0f</span>}<span class="st"> </span>{r.frequencies[<span class="nu">0</span>]:<span class="st">10.3f</span>}<span class="st"> </span>{r.frequencies[<span class="nu">1</span>]:<span class="st">10.3f</span>}<span class="st"> </span>{r.total_mass[<span class="nu">0</span>] / <span class="nu">1e3</span>:<span class="st">16.0f</span>}<span class="st">&quot;</span>)
+</pre><div class="ex-sortie-tete">Sortie obtenue</div><pre class="sortie">eau [m]   f1 [Hz]   f2 [Hz]   masse horizontale [t/m]
+      0     10.984     27.592             1900
+     20     10.940     26.902             2092
+     30     10.616     25.466             2333
+     40      9.529     23.806             2670
+</pre></div>
+
+<div class="suite"><a href="30-geotechnique-2d-resistance-non-drainee-issue-de-la-consolida.html"><span class="lib">Précédent</span>30. Géotechnique 2D : résistance non drainée issue de la consolidation (SHANSEP)</a><a class="suiv" href="32-geotechnique-2d-lecture-des-resultats.html"><span class="lib">Suivant</span>32. Géotechnique 2D : lecture des résultats</a></div><footer class="pied">grain — licence MIT</footer></main></div></body></html>

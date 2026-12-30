@@ -1,0 +1,5 @@
+soulèvement par le gel : 35.49 mm (formule : 35.49 mm)
+  19 j à 1 m :   7.2 °C, surpression  3258 kPa (solution : 3364)
+  40 j à 1 m :   9.4 °C, surpression  3115 kPa (solution : 3117)
+  61 j à 1 m :  10.3 °C, surpression  2791 kPa (solution : 2781)
+ 100 j à 1 m :  11.3 °C, surpression  2341 kPa (solution : 2331)

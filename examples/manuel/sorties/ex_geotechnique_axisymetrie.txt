@@ -1,0 +1,2 @@
+expansion de la paroi : 23.96727 mm (Lamé 23.96727 mm)
+réaction verticale du dessus : 675.000 kN/rad (forme fermée nu p a² = 675.000)

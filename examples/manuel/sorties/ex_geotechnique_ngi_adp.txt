@@ -1,0 +1,5 @@
+essai                    s_u / s_A
+compression triaxiale       0.990
+extension triaxiale         0.390
+cisaillement simple         0.650
+portance q / s_A : 3.527 ; lignes de glissement 3.521 ; isotrope 5.142

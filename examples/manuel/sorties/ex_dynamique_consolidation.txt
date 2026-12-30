@@ -1,0 +1,6 @@
+k [m/s]      p max [kPa]   amplitude [mm]
+non drainé        9.13          0.846
+1e-06             8.71          0.903
+1e-04             9.49          0.911
+1e-02             5.35          1.144
+drainé            0.00          1.259

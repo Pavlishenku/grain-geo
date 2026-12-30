@@ -1,0 +1,6 @@
+point (0.08 ; 3.83) m
+sigma'1 = -142.7 kPa, sigma'3 = -46.5 kPa, direction de sigma'1 : -89 degrés
+p' = 83.1 kPa, q = 90.1 kPa
+cisaillement relatif : 0.98
+déformation volumique : -2.68 pour mille, cisaillement gamma_s : 7.30 pour mille
+part des points à la rupture : 11.0%

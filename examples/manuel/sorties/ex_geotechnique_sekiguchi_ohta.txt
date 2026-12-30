@@ -1,0 +1,10 @@
+essai                             s_u / σ'v0   publié
+compression, déformation plane        0.347     0.347
+compression triaxiale                 0.318     0.318
+boîte de cisaillement                 0.239     0.239
+extension, déformation plane          0.165     0.165
+extension triaxiale                   0.135     0.135
+cisaillement à 5 % en  0.1 j : s_u / σ'v0 = 0.337
+cisaillement à 5 % en    1 j : s_u / σ'v0 = 0.309
+cisaillement à 5 % en   10 j : s_u / σ'v0 = 0.283
+tassement différé : 131.2 mm, H α* ln(1 + v0 t / α*) = 131.2 mm

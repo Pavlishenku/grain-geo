@@ -1,0 +1,6 @@
+point (0.08, 3.83) m
+sigma'1 = -142.7 kPa, sigma'3 = -46.5 kPa, direction of sigma'1: -89 degrees
+p' = 83.1 kPa, q = 90.1 kPa
+relative shear stress: 0.98
+volumetric strain: -2.68 per mille, shear strain gamma_s: 7.30 per mille
+share of the points at failure: 11.0%

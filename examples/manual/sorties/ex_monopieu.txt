@@ -1,0 +1,7 @@
+clay alone    : ultimate load  11.0 MN (displacement of D/10 at the ground surface)
+clay over sand: ultimate load  30.2 MN (displacement of D/10 at the ground surface)
+under 4 MN and 60 MN.m: head 0.15 m, rotation at the ground 1.5 mrad,
+largest moment 271 MN.m at a depth of 5.2 m
+at 10 m: initial stiffness 286 MN/m², reaction at 10 cm 1617 kN/m
+on the soil          : 0.242 Hz, 1.249 Hz
+clamped at the ground: 0.270 Hz, 1.516 Hz

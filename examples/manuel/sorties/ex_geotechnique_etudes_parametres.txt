@@ -1,0 +1,9 @@
+score [%]         tassement   sécurité
+argile, E              46          0
+sable, E               14          0
+sable, phi              5         64
+argile, c              10          1
+charge variable        25         35
+tassement : 18 à 41 mm sur 8 calculs
+FORM : beta = 2.80, E argile = 9.3 MPa, charge variable x 1.32
+tirages : P_f = 2.8e-03, coefficient de variation 18 %

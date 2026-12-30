@@ -1,0 +1,3 @@
+sable : q = 269.0 kPa à la fin (rupture à 269.0 kPa), sur l'hyperbole à 1e-6 près
+argile : q_f = 68.92 kPa (forme fermée 68.92 kPa), u = 65.5 kPa
+argile molle : ε = 0.0281 après 1000 jours de fluage (forme fermée 0.0276)

@@ -1,0 +1,5 @@
+plastic strain 0.0 %: m_b = 2.40, unconfined strength 4.28 MPa
+plastic strain 0.5 %: m_b = 1.40, unconfined strength 1.79 MPa
+plastic strain 1.0 %: m_b = 0.82, unconfined strength 0.69 MPa
+without softening: the wall moves in by 19 mm, broken rock up to 4.5 m from the axis
+with softening: the wall moves in by 37 mm, broken rock up to 5.9 m from the axis

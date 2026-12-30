@@ -1,0 +1,4 @@
+undrained excess pressure 96.535 kPa (formula 96.535 kPa), c_v = 1.3247e-05 m²/s
+T_v = 0.05 (   1.1 days): max error to Terzaghi 1.5e-03 p0, U = 0.2526 (Terzaghi 0.2523)
+T_v = 0.20 (   4.4 days): max error to Terzaghi 2.5e-04 p0, U = 0.5042 (Terzaghi 0.5041)
+T_v = 0.50 (  10.9 days): max error to Terzaghi 2.3e-04 p0, U = 0.7641 (Terzaghi 0.7640)

@@ -1,0 +1,10 @@
+test                              s_u / σ'v0   published
+compression, plane strain             0.347       0.347
+triaxial compression                  0.318       0.318
+shear box                             0.239       0.239
+extension, plane strain               0.165       0.165
+triaxial extension                    0.135       0.135
+shearing to 5% in  0.1 d: s_u / σ'v0 = 0.337
+shearing to 5% in    1 d: s_u / σ'v0 = 0.309
+shearing to 5% in   10 d: s_u / σ'v0 = 0.283
+delayed settlement: 131.2 mm, H α* ln(1 + v0 t / α*) = 131.2 mm

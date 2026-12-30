@@ -1,0 +1,6 @@
+n_b_wet = 0.8: peak 26.8 kPa, at 10 % 25.1 kPa
+n_b_wet = 0.3: peak 33.5 kPa, at 10 % 25.5 kPa
+h_p0 = 23.5
+CSR = 0.210: 9.7 cycles to 3 %
+CSR = 0.175: 25.2 cycles to 3 %
+CSR = 0.150: 54.2 cycles to 3 %

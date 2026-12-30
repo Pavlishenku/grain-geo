@@ -1,0 +1,10 @@
+déformation accumulée depuis le premier cycle, en % :
+mu_0 =  60 : 0.309 après 10 cycles, 0.799 après 100
+mu_0 = 260 : 0.144 après 10 cycles, 0.273 après 100
+mu_0 = 560 : 0.095 après 10 cycles, 0.165 après 100
+tassement le plus grand, chargée puis déchargée, en mm :
+cycle 1 : 6.78, 2.07
+cycle 2 : 8.11, 3.49
+cycle 3 : 9.05, 4.48
+cycle 4 : 9.78, 5.26
+cycle 5 : 10.38, 5.88

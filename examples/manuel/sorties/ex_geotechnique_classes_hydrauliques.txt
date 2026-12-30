@@ -1,0 +1,4 @@
+sable          k = 8.2e-05 m/s, n = 0.43 : S = 0.15 en moyenne, 0.11 en tête
+limon sableux  k = 1.2e-05 m/s, n = 0.41 : S = 0.32 en moyenne, 0.21 en tête
+limon silteux  k = 1.3e-06 m/s, n = 0.45 : S = 0.70 en moyenne, 0.55 en tête
+argile         k = 5.6e-07 m/s, n = 0.38 : S = 0.95 en moyenne, 0.92 en tête

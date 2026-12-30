@@ -1,0 +1,4 @@
+K0nc of the model: 0.6429
+settlement under q2: -181.055 mm (closed form -181.049 mm)
+points of the clay on the yield surface: 100%
+σ'_h / σ'_v in the clay: 0.6429

@@ -1,0 +1,11 @@
+flèche au milieu : 0.14221 mm (Timoshenko : 0.14221 mm)
+moment au milieu : 100.000 kN m/m (w L²/8 = 100.000)
+réaction d'appui : -100.000 kN/m (compression)
+paires en glissement : 36 sur 36
+effort de glissement : 26.4941 kN/m (c_i L + W tan(phi_i) = 26.4941)
+glissement moyen : 19.95 mm
+rideau   : terminée True, u_x en tête   -0.00 mm, |M| max    0.0 kN m/m, tirant    0.0 kN
+passe 1  : terminée True, u_x en tête   -0.07 mm, |M| max    5.8 kN m/m, tirant    0.0 kN
+tirant   : terminée True, u_x en tête    2.71 mm, |M| max   15.6 kN m/m, tirant  150.0 kN
+passe 2  : terminée True, u_x en tête    2.75 mm, |M| max   24.1 kN m/m, tirant  161.9 kN
+côté fouille, paires en glissement : 19 sur 24

@@ -1,0 +1,11 @@
+argile non drainée : cellule, plus grand q, q à 20 % [kPa]
+ 207.0  114.7   90.9
+  34.5   81.0   81.0
+à l'état critique, q = 2 su = 89.7 kPa
+sable drainé sous 100 kPa : e, plus grand q/p', variation de volume à 5 % [%]
+0.59  1.59   1.66
+0.70  1.36   0.50
+0.80  1.03  -0.95
+tassement de la bande [mm]
+OCR 1.5  200.8
+OCR 4.0   81.2

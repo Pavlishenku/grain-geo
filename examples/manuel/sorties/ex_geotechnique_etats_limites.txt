@@ -1,0 +1,9 @@
+fouille (EC7 AC1-1)    vérifiée
+  écran   M =     30 kN m/m  E_d/R_d = 0.10
+  buton   N =    -75 kN      E_d/R_d = 0.16
+fouille (EC7 AC1-2)    vérifiée
+  écran   M =     41 kN m/m  E_d/R_d = 0.13
+  buton   N =   -116 kN      E_d/R_d = 0.26
+fouille (EC7 AC2*)     vérifiée
+  écran   M =     37 kN m/m  E_d/R_d = 0.12
+  buton   N =    -88 kN      E_d/R_d = 0.19

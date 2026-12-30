@@ -1,0 +1,9 @@
+à 20 °C, q = 10 MPa : 0.15 % par an
+à 35 °C, q = 10 MPa : 0.44 % par an
+à 60 °C, q = 10 MPa : 2.15 % par an
+creusement : convergence   3.7 mm, à la paroi q = 33.9 MPa, fluage 0.00 %
+30 jours   : convergence  12.0 mm, à la paroi q = 14.1 MPa, fluage 0.45 %
+1 an       : convergence  36.2 mm, à la paroi q = 11.3 MPa, fluage 1.51 %
+5 ans      : convergence  91.6 mm, à la paroi q = 10.3 MPa, fluage 3.92 %
+10 ans     : convergence 148.3 mm, à la paroi q = 10.1 MPa, fluage 6.37 %
+vitesse de la paroi de 5 à 10 ans : 11.35 mm par an, régime permanent 10.69

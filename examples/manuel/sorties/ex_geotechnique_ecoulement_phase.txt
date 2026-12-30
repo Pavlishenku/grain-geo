@@ -1,0 +1,3 @@
+5064 points de contrainte, σ'_v écart à Terzaghi 1.6e-10 Pa
+à la base : p_w = 82.22 kPa, σ'_v = -37.51 kPa
+gradient i = 0.40, gradient critique i_c = 1.039, sécurité à la boulance 2.60

@@ -1,0 +1,7 @@
+<grain.geo.Partition: 2 cluster(s), 11 segment(s)>
+<grain.geo.Mesh: 2199 nodes, 261 T15 elements, 2 clusters>
+<grain.geo.MeshReport: min angle 26.55 deg, min q 0.606, 0 element(s) below the target>
+<grain.geo.PhaseResults 'poids propre': completed, 4 step(s)>
+<grain.geo.PhaseResults 'charge': completed, 5 step(s)>
+tassement au milieu de la charge : 14.83 mm, points plastiques : 234
+sans l'erreur locale : 13.80 mm, points plastiques : 393

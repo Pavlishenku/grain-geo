@@ -1,0 +1,2 @@
+prevent_punching=False : 0 points élastiques sur 123 dans la zone sous le pied, 2796 points plastiques en tout
+prevent_punching=True : 123 points élastiques sur 123 dans la zone sous le pied, 2673 points plastiques en tout

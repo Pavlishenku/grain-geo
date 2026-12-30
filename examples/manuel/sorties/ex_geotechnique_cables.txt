@@ -1,0 +1,3 @@
+pose (P0 = 100 kN) : effort 92.6 kN au plus, nul aux deux bouts
+adhérence du coulis : 40.8 à 49.8 kN/m selon la profondeur
+traction : arrachement à 272 kN sur les 400 demandés

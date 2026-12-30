@@ -1,0 +1,76 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><title>Installation — Manuel d&#x27;utilisation de l&#x27;API Python — grain</title><meta name="description" content="Le module Python grain est une extension compilée : le noyau de calcul, écrit en C++, est livré avec sa liaison Python dans un même paquet. Il s&#x27;installe de …"/><link rel="canonical" href="https://pavlishenku.github.io/grain-geo/fr/manuel/02-installation.html"/><link rel="alternate" hreflang="fr" href="https://pavlishenku.github.io/grain-geo/fr/manuel/02-installation.html"/><link rel="alternate" hreflang="en" href="https://pavlishenku.github.io/grain-geo/en/manual/02-installation.html"/><link rel="stylesheet" href="../../assets/fonts.css"/><link rel="stylesheet" href="../../assets/katex/katex.min.css"/><link rel="stylesheet" href="../../assets/site.css"/></head><body><header class="bandeau"><div class="bandeau-int"><a class="nom" href="../../fr/index.html">grain</a><nav><a href="../../fr/index.html">Accueil</a><a href="../../fr/manuel/index.html" class="actif">Manuel d'utilisation</a><a href="../../fr/principes/index.html">Principes de calcul</a><a href="../../fr/manuel/commandes.html">Aide-mémoire</a></nav><span class="langue"><b>FR</b> · <a href="../../en/manual/02-installation.html" hreflang="en">English</a></span></div></header><div class="cadre"><nav class="table-nav"><div class="doc"><a href="../../fr/manuel/index.html">Manuel d'utilisation de l'API Python</a></div><div class="partie">Prise en main</div><ol><li><a href="../../fr/manuel/01-presentation.html"><span class="n">1</span>Présentation</a></li><li class="courant"><a href="../../fr/manuel/02-installation.html"><span class="n">2</span>Installation</a><ol class="sections"><li><a href="#s2.1"><span class="n">2.1</span>Principe</a></li><li><a href="#s2.2"><span class="n">2.2</span>Installation par pip</a></li><li><a href="#s2.3"><span class="n">2.3</span>Construction depuis le dépôt</a></li><li><a href="#s2.4"><span class="n">2.4</span>Éditeur de code</a></li><li><a href="#s2.5"><span class="n">2.5</span>Vérification de l'installation</a></li><li><a href="#s2.6"><span class="n">2.6</span>Fils de calcul</a></li></ol></li><li><a href="../../fr/manuel/03-unites-reperes-et-conventions-de-signe.html"><span class="n">3</span>Unités, repères et conventions de signe</a></li></ol><div class="partie">Projet géotechnique</div><ol><li><a href="../../fr/manuel/04-geotechnique-2d.html"><span class="n">4</span>Géotechnique 2D</a></li><li><a href="../../fr/manuel/05-geotechnique-2d-non-draine-securite-suivi-du-calcul.html"><span class="n">5</span>Géotechnique 2D : non drainé, sécurité, suivi du calcul</a></li><li><a href="../../fr/manuel/06-geotechnique-2d-structures-et-interfaces.html"><span class="n">6</span>Géotechnique 2D : structures et interfaces</a></li><li><a href="../../fr/manuel/07-maillage-actualise.html"><span class="n">7</span>Maillage actualisé</a></li></ol><div class="partie">Lois de sol et de roche</div><ol><li><a href="../../fr/manuel/08-geotechnique-2d-hardening-soil.html"><span class="n">8</span>Géotechnique 2D : Hardening Soil</a></li><li><a href="../../fr/manuel/09-geotechnique-2d-soft-soil.html"><span class="n">9</span>Géotechnique 2D : Soft Soil</a></li><li><a href="../../fr/manuel/10-geotechnique-2d-cam-clay-modifie.html"><span class="n">10</span>Géotechnique 2D : Cam-Clay modifié</a></li><li><a href="../../fr/manuel/11-geotechnique-2d-hoek-brown-generalise.html"><span class="n">11</span>Géotechnique 2D : Hoek-Brown généralisé</a></li><li><a href="../../fr/manuel/12-geotechnique-2d-elasticite-anisotrope-et-roche-a-joints.html"><span class="n">12</span>Géotechnique 2D : élasticité anisotrope et roche à joints</a></li><li><a href="../../fr/manuel/13-geotechnique-2d-argile-de-resistance-anisotrope-ngi-adp.html"><span class="n">13</span>Géotechnique 2D : argile de résistance anisotrope (NGI-ADP)</a></li><li><a href="../../fr/manuel/14-geotechnique-2d-argile-sous-chargement-cyclique-udcam-s.html"><span class="n">14</span>Géotechnique 2D : argile sous chargement cyclique (UDCAM-S)</a></li><li><a href="../../fr/manuel/15-geotechnique-2d-argile-consolidee-sous-k0-sekiguchi-ohta.html"><span class="n">15</span>Géotechnique 2D : argile consolidée sous K0 (Sekiguchi-Ohta)</a></li><li><a href="../../fr/manuel/16-geotechnique-2d-liquefaction-des-sables-pm4sand.html"><span class="n">16</span>Géotechnique 2D : liquéfaction des sables (PM4Sand)</a></li><li><a href="../../fr/manuel/17-geotechnique-2d-sables-par-leur-parametre-d-etat-norsand.html"><span class="n">17</span>Géotechnique 2D : sables par leur paramètre d'état (NorSand)</a></li><li><a href="../../fr/manuel/18-geotechnique-2d-montee-de-pression-des-sables-ubc3d-plm.html"><span class="n">18</span>Géotechnique 2D : montée de pression des sables (UBC3D-PLM)</a></li><li><a href="../../fr/manuel/19-geotechnique-2d-argiles-et-silts-sous-seisme-pm4silt.html"><span class="n">19</span>Géotechnique 2D : argiles et silts sous séisme (PM4Silt)</a></li><li><a href="../../fr/manuel/20-geotechnique-2d-beton-et-beton-projete-concrete.html"><span class="n">20</span>Géotechnique 2D : béton et béton projeté (Concrete)</a></li><li><a href="../../fr/manuel/21-geotechnique-2d-fluage-des-roches-et-du-sel.html"><span class="n">21</span>Géotechnique 2D : fluage des roches et du sel</a></li><li><a href="../../fr/manuel/22-geotechnique-2d-lois-de-sol-de-l-utilisateur.html"><span class="n">22</span>Géotechnique 2D : lois de sol de l'utilisateur</a></li><li><a href="../../fr/manuel/23-geotechnique-2d-hypoplasticite-des-sables.html"><span class="n">23</span>Géotechnique 2D : hypoplasticité des sables</a></li><li><a href="../../fr/manuel/24-geotechnique-2d-sols-non-satures-modele-de-barcelone.html"><span class="n">24</span>Géotechnique 2D : sols non saturés, modèle de Barcelone</a></li><li><a href="../../fr/manuel/25-geotechnique-2d-argiles-et-sables-a-l-etat-critique-casm.html"><span class="n">25</span>Géotechnique 2D : argiles et sables à l'état critique (CASM)</a></li><li><a href="../../fr/manuel/26-geotechnique-2d-gonflement-des-roches.html"><span class="n">26</span>Géotechnique 2D : gonflement des roches</a></li><li><a href="../../fr/manuel/27-geotechnique-2d-viscoelasticite-des-roches.html"><span class="n">27</span>Géotechnique 2D : viscoélasticité des roches</a></li><li><a href="../../fr/manuel/28-geotechnique-2d-hypoplasticite-des-argiles.html"><span class="n">28</span>Géotechnique 2D : hypoplasticité des argiles</a></li><li><a href="../../fr/manuel/29-geotechnique-2d-sables-sous-un-grand-nombre-de-cycles-sanisa.html"><span class="n">29</span>Géotechnique 2D : sables sous un grand nombre de cycles (SANISAND-MS)</a></li><li><a href="../../fr/manuel/30-geotechnique-2d-resistance-non-drainee-issue-de-la-consolida.html"><span class="n">30</span>Géotechnique 2D : résistance non drainée issue de la consolidation (SHANSEP)</a></li></ol><div class="partie">Dynamique, tunnels, températures et résultats</div><ol><li><a href="../../fr/manuel/31-geotechnique-2d-phases-dynamiques.html"><span class="n">31</span>Géotechnique 2D : phases dynamiques</a></li><li><a href="../../fr/manuel/32-geotechnique-2d-lecture-des-resultats.html"><span class="n">32</span>Géotechnique 2D : lecture des résultats</a></li><li><a href="../../fr/manuel/33-geotechnique-2d-tunnels.html"><span class="n">33</span>Géotechnique 2D : tunnels</a></li><li><a href="../../fr/manuel/34-geotechnique-2d-etats-limites-ultimes.html"><span class="n">34</span>Géotechnique 2D : états limites ultimes</a></li><li><a href="../../fr/manuel/35-geotechnique-2d-etudes-de-parametres-et-fiabilite.html"><span class="n">35</span>Géotechnique 2D : études de paramètres et fiabilité</a></li><li><a href="../../fr/manuel/36-geotechnique-2d-chaleur-dans-le-sol.html"><span class="n">36</span>Géotechnique 2D : chaleur dans le sol</a></li><li><a href="../../fr/manuel/37-geotechnique-2d-temperatures-dans-les-phases.html"><span class="n">37</span>Géotechnique 2D : températures dans les phases</a></li></ol><div class="partie">Stabilité, essais et fondations</div><ol><li><a href="../../fr/manuel/38-equilibre-limite-2d-stabilite-des-pentes.html"><span class="n">38</span>Équilibre limite 2D : stabilité des pentes</a></li><li><a href="../../fr/manuel/39-essais-de-laboratoire.html"><span class="n">39</span>Essais de laboratoire</a></li><li><a href="../../fr/manuel/40-monopieux-sous-charge-laterale.html"><span class="n">40</span>Monopieux sous charge latérale</a></li><li><a href="../../fr/manuel/41-sondages-au-penetrometre-statique.html"><span class="n">41</span>Sondages au pénétromètre statique</a></li><li><a href="../../fr/manuel/42-bibliotheque-de-materiaux.html"><span class="n">42</span>Bibliothèque de matériaux</a></li><li><a href="../../fr/manuel/43-consolidation-des-boues-en-grandes-deformations.html"><span class="n">43</span>Consolidation des boues en grandes déformations</a></li></ol></nav><main><h1 class="chapitre" id="c2"><span class="chap-label">Chapitre 2 </span><span class="chap-titre">Installation</span></h1>
+
+<h2 id="s2.1"><span class="num">2.1</span> Principe<a class="ancre" href="#s2.1" aria-hidden="true">#</a></h2>
+<p>Le module Python <code>grain</code> est une extension compilée : le noyau de calcul, écrit en C++,
+est livré avec sa liaison Python dans un même paquet. Il s'installe de trois façons, de la
+plus simple à la plus complète : une roue précompilée (fichier <code>.whl</code>), l'archive source
+compilée par <code>pip</code>, ou la construction directe depuis le dépôt.</p>
+<p>Le paquet s'utilise avec Python 3.11 ou plus récent, sous Windows ou Linux. Il dépend de
+<b>numpy</b>, installé avec lui par <code>pip</code> : les résultats sont des tableaux numpy.
+macOS n'est pas pris en charge.</p>
+
+<h2 id="s2.2"><span class="num">2.2</span> Installation par pip<a class="ancre" href="#s2.2" aria-hidden="true">#</a></h2>
+<h3 id="s2.2.1"><span class="num">2.2.1</span> Roue précompilée<a class="ancre" href="#s2.2.1" aria-hidden="true">#</a></h3>
+<p>Lorsqu'une roue correspond au système et à la version de Python, l'installation est immédiate.
+Il est conseillé de travailler dans un environnement virtuel propre au projet :</p>
+<pre class="court">python -m venv .venv
+.venv\Scripts\activate            (Windows)
+source .venv/bin/activate         (Linux)
+pip install grain-geo</pre>
+<p>Le paquet s'appelle <code>grain-geo</code> et s'importe par <code>import grain</code>. Un autre logiciel,
+sans rapport avec celui-ci, est publié sous le nom <code>grain</code> : ne pas installer les deux dans le même
+environnement.</p>
+<p>Des roues sont prévues pour Python 3.11 à 3.14, sous Linux x86-64 (glibc 2.28 ou plus) et Windows
+64 bits. Sur un autre système Linux, <code>pip</code> compile l'archive source (paragraphe suivant).</p>
+<h3 id="s2.2.2"><span class="num">2.2.2</span> Archive source<a class="ancre" href="#s2.2.2" aria-hidden="true">#</a></h3>
+<p>À défaut de roue, <code>pip</code> compile le paquet lui-même à partir de l'archive source ou du
+dépôt ; il télécharge CMake et Ninja s'il le faut. Il suffit d'un compilateur C++20 : sous Windows,
+les « Build Tools » de Visual Studio 2022 (charge de travail « Développement Desktop en C++ ») ; sous
+Linux, GCC 13 ou plus récent.</p>
+<pre class="court">pip install grain_geo-1.0.0.tar.gz        (archive source)
+pip install .                       (à la racine du dépôt)</pre>
+<p>La compilation complète du noyau demande de dix à vingt minutes.</p>
+
+<h2 id="s2.3"><span class="num">2.3</span> Construction depuis le dépôt<a class="ancre" href="#s2.3" aria-hidden="true">#</a></h2>
+<p>Le module se construit aussi avec CMake :</p>
+<pre class="court">cmake -S . -B build -G Ninja
+cmake --build build --target grain_python</pre>
+<p>La construction écrit le paquet dans <code>build/python/grain</code>. On le rend visible de
+Python par la variable <code>PYTHONPATH</code> (numpy doit être installé dans l'interpréteur
+utilisé) :</p>
+<pre class="court">export PYTHONPATH=/chemin/vers/grain/build/python      (Linux)
+set PYTHONPATH=C:\chemin\vers\grain\build\python        (Windows)
+python -c "import grain; print(grain.__version__)"</pre>
+<div class="tableau"><table class="simple">
+<thead><tr><th>Option CMake</th><th>Défaut</th><th>Effet</th></tr></thead>
+<tbody>
+<tr><td><code>-DGRAIN_PYTHON=ON|OFF</code></td><td>ON</td><td>construit ou non le module Python</td></tr>
+<tr><td><code>-DGRAIN_NATIVE=ON</code></td><td>OFF</td><td>optimise pour le processeur de la machine de construction ; le module n'est
+alors utilisable que sur des processeurs compatibles</td></tr>
+<tr><td><code>-DPython3_EXECUTABLE=…</code></td><td>—</td><td>choisit l'interpréteur Python visé lorsque plusieurs sont installés</td></tr>
+</tbody></table></div>
+<div class="imp"><span class="rem-tag">Important</span><p>Le module compilé n'est utilisable qu'avec la version de Python qui a servi à le construire :
+le nom de la bibliothèque porte cette version (par exemple
+<code>_grain.cpython-313-x86_64-linux-gnu.so</code> ou <code>_grain.cp313-win_amd64.pyd</code>).</p></div>
+
+<h2 id="s2.4"><span class="num">2.4</span> Éditeur de code<a class="ancre" href="#s2.4" aria-hidden="true">#</a></h2>
+<p>Le paquet est entièrement annoté (il porte le marqueur <code>py.typed</code>) : un éditeur comme
+Visual Studio Code, avec l'extension Python, propose donc la complétion des classes, des méthodes et des résultats, affiche leur documentation au survol et signale avant toute
+exécution les arguments mal nommés ou d'un autre type. Un contrôleur de types comme mypy fait les mêmes vérifications sur un script
+entier.</p>
+
+<h2 id="s2.5"><span class="num">2.5</span> Vérification de l'installation<a class="ancre" href="#s2.5" aria-hidden="true">#</a></h2>
+<p>Les exemples de ce manuel servent à vérifier l'installation. Le script suivant
+exécute chacun d'eux et compare sa sortie, caractère pour caractère, à la sortie reproduite dans le
+manuel ; il utilise le module installé, ou celui du répertoire donné par <code>--module</code> :</p>
+<pre class="court">python3 examples/manuel/executer_tous.py</pre>
+<p>Chaque exemple conforme est signalé par <code>OK</code> ; le script se termine par le nombre
+d'exemples conformes et renvoie un code de sortie nul si tous le sont. Un écart est affiché sous la
+forme d'une différence ligne à ligne.</p>
+
+<h2 id="s2.6"><span class="num">2.6</span> Fils de calcul<a class="ancre" href="#s2.6" aria-hidden="true">#</a></h2>
+<p>Le nombre de fils d'exécution se donne par <code>geo.CalculationOptions(threads=n)</code>, 0 valant tous les
+cœurs disponibles (valeur par défaut) :</p>
+<pre class="court">resultats = geo.run(projet, options=geo.CalculationOptions(threads=4))</pre>
+
+<div class="suite"><a href="01-presentation.html"><span class="lib">Précédent</span>1. Présentation</a><a class="suiv" href="03-unites-reperes-et-conventions-de-signe.html"><span class="lib">Suivant</span>3. Unités, repères et conventions de signe</a></div><footer class="pied">grain — licence MIT</footer></main></div></body></html>

@@ -1,0 +1,2 @@
+service (P0 = 200 kN): tie-back force 200.0 kN, head of the grout body moved by 6.618 mm towards A, N at the head 200.0 kN
+pull-out (P0 = 375 kN): Sigma M_stage = 0.8001 (T_max L_g / P0 = 0.8000)

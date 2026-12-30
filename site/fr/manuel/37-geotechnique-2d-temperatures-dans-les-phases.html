@@ -1,0 +1,203 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><title>Géotechnique 2D : températures dans les phases — Manuel d&#x27;utilisation de l&#x27;API Python — grain</title><meta name="description" content="Une phase peut changer la température du sol : gel artificiel, source de chaleur, géostructure énergétique, paroi chauffée. Le sol se dilate ou se contracte, …"/><link rel="canonical" href="https://pavlishenku.github.io/grain-geo/fr/manuel/37-geotechnique-2d-temperatures-dans-les-phases.html"/><link rel="alternate" hreflang="fr" href="https://pavlishenku.github.io/grain-geo/fr/manuel/37-geotechnique-2d-temperatures-dans-les-phases.html"/><link rel="alternate" hreflang="en" href="https://pavlishenku.github.io/grain-geo/en/manual/37-2d-geotechnics-temperatures-in-the-phases.html"/><link rel="stylesheet" href="../../assets/fonts.css"/><link rel="stylesheet" href="../../assets/katex/katex.min.css"/><link rel="stylesheet" href="../../assets/site.css"/></head><body><header class="bandeau"><div class="bandeau-int"><a class="nom" href="../../fr/index.html">grain</a><nav><a href="../../fr/index.html">Accueil</a><a href="../../fr/manuel/index.html" class="actif">Manuel d'utilisation</a><a href="../../fr/principes/index.html">Principes de calcul</a><a href="../../fr/manuel/commandes.html">Aide-mémoire</a></nav><span class="langue"><b>FR</b> · <a href="../../en/manual/37-2d-geotechnics-temperatures-in-the-phases.html" hreflang="en">English</a></span></div></header><div class="cadre"><nav class="table-nav"><div class="doc"><a href="../../fr/manuel/index.html">Manuel d'utilisation de l'API Python</a></div><div class="partie">Prise en main</div><ol><li><a href="../../fr/manuel/01-presentation.html"><span class="n">1</span>Présentation</a></li><li><a href="../../fr/manuel/02-installation.html"><span class="n">2</span>Installation</a></li><li><a href="../../fr/manuel/03-unites-reperes-et-conventions-de-signe.html"><span class="n">3</span>Unités, repères et conventions de signe</a></li></ol><div class="partie">Projet géotechnique</div><ol><li><a href="../../fr/manuel/04-geotechnique-2d.html"><span class="n">4</span>Géotechnique 2D</a></li><li><a href="../../fr/manuel/05-geotechnique-2d-non-draine-securite-suivi-du-calcul.html"><span class="n">5</span>Géotechnique 2D : non drainé, sécurité, suivi du calcul</a></li><li><a href="../../fr/manuel/06-geotechnique-2d-structures-et-interfaces.html"><span class="n">6</span>Géotechnique 2D : structures et interfaces</a></li><li><a href="../../fr/manuel/07-maillage-actualise.html"><span class="n">7</span>Maillage actualisé</a></li></ol><div class="partie">Lois de sol et de roche</div><ol><li><a href="../../fr/manuel/08-geotechnique-2d-hardening-soil.html"><span class="n">8</span>Géotechnique 2D : Hardening Soil</a></li><li><a href="../../fr/manuel/09-geotechnique-2d-soft-soil.html"><span class="n">9</span>Géotechnique 2D : Soft Soil</a></li><li><a href="../../fr/manuel/10-geotechnique-2d-cam-clay-modifie.html"><span class="n">10</span>Géotechnique 2D : Cam-Clay modifié</a></li><li><a href="../../fr/manuel/11-geotechnique-2d-hoek-brown-generalise.html"><span class="n">11</span>Géotechnique 2D : Hoek-Brown généralisé</a></li><li><a href="../../fr/manuel/12-geotechnique-2d-elasticite-anisotrope-et-roche-a-joints.html"><span class="n">12</span>Géotechnique 2D : élasticité anisotrope et roche à joints</a></li><li><a href="../../fr/manuel/13-geotechnique-2d-argile-de-resistance-anisotrope-ngi-adp.html"><span class="n">13</span>Géotechnique 2D : argile de résistance anisotrope (NGI-ADP)</a></li><li><a href="../../fr/manuel/14-geotechnique-2d-argile-sous-chargement-cyclique-udcam-s.html"><span class="n">14</span>Géotechnique 2D : argile sous chargement cyclique (UDCAM-S)</a></li><li><a href="../../fr/manuel/15-geotechnique-2d-argile-consolidee-sous-k0-sekiguchi-ohta.html"><span class="n">15</span>Géotechnique 2D : argile consolidée sous K0 (Sekiguchi-Ohta)</a></li><li><a href="../../fr/manuel/16-geotechnique-2d-liquefaction-des-sables-pm4sand.html"><span class="n">16</span>Géotechnique 2D : liquéfaction des sables (PM4Sand)</a></li><li><a href="../../fr/manuel/17-geotechnique-2d-sables-par-leur-parametre-d-etat-norsand.html"><span class="n">17</span>Géotechnique 2D : sables par leur paramètre d'état (NorSand)</a></li><li><a href="../../fr/manuel/18-geotechnique-2d-montee-de-pression-des-sables-ubc3d-plm.html"><span class="n">18</span>Géotechnique 2D : montée de pression des sables (UBC3D-PLM)</a></li><li><a href="../../fr/manuel/19-geotechnique-2d-argiles-et-silts-sous-seisme-pm4silt.html"><span class="n">19</span>Géotechnique 2D : argiles et silts sous séisme (PM4Silt)</a></li><li><a href="../../fr/manuel/20-geotechnique-2d-beton-et-beton-projete-concrete.html"><span class="n">20</span>Géotechnique 2D : béton et béton projeté (Concrete)</a></li><li><a href="../../fr/manuel/21-geotechnique-2d-fluage-des-roches-et-du-sel.html"><span class="n">21</span>Géotechnique 2D : fluage des roches et du sel</a></li><li><a href="../../fr/manuel/22-geotechnique-2d-lois-de-sol-de-l-utilisateur.html"><span class="n">22</span>Géotechnique 2D : lois de sol de l'utilisateur</a></li><li><a href="../../fr/manuel/23-geotechnique-2d-hypoplasticite-des-sables.html"><span class="n">23</span>Géotechnique 2D : hypoplasticité des sables</a></li><li><a href="../../fr/manuel/24-geotechnique-2d-sols-non-satures-modele-de-barcelone.html"><span class="n">24</span>Géotechnique 2D : sols non saturés, modèle de Barcelone</a></li><li><a href="../../fr/manuel/25-geotechnique-2d-argiles-et-sables-a-l-etat-critique-casm.html"><span class="n">25</span>Géotechnique 2D : argiles et sables à l'état critique (CASM)</a></li><li><a href="../../fr/manuel/26-geotechnique-2d-gonflement-des-roches.html"><span class="n">26</span>Géotechnique 2D : gonflement des roches</a></li><li><a href="../../fr/manuel/27-geotechnique-2d-viscoelasticite-des-roches.html"><span class="n">27</span>Géotechnique 2D : viscoélasticité des roches</a></li><li><a href="../../fr/manuel/28-geotechnique-2d-hypoplasticite-des-argiles.html"><span class="n">28</span>Géotechnique 2D : hypoplasticité des argiles</a></li><li><a href="../../fr/manuel/29-geotechnique-2d-sables-sous-un-grand-nombre-de-cycles-sanisa.html"><span class="n">29</span>Géotechnique 2D : sables sous un grand nombre de cycles (SANISAND-MS)</a></li><li><a href="../../fr/manuel/30-geotechnique-2d-resistance-non-drainee-issue-de-la-consolida.html"><span class="n">30</span>Géotechnique 2D : résistance non drainée issue de la consolidation (SHANSEP)</a></li></ol><div class="partie">Dynamique, tunnels, températures et résultats</div><ol><li><a href="../../fr/manuel/31-geotechnique-2d-phases-dynamiques.html"><span class="n">31</span>Géotechnique 2D : phases dynamiques</a></li><li><a href="../../fr/manuel/32-geotechnique-2d-lecture-des-resultats.html"><span class="n">32</span>Géotechnique 2D : lecture des résultats</a></li><li><a href="../../fr/manuel/33-geotechnique-2d-tunnels.html"><span class="n">33</span>Géotechnique 2D : tunnels</a></li><li><a href="../../fr/manuel/34-geotechnique-2d-etats-limites-ultimes.html"><span class="n">34</span>Géotechnique 2D : états limites ultimes</a></li><li><a href="../../fr/manuel/35-geotechnique-2d-etudes-de-parametres-et-fiabilite.html"><span class="n">35</span>Géotechnique 2D : études de paramètres et fiabilité</a></li><li><a href="../../fr/manuel/36-geotechnique-2d-chaleur-dans-le-sol.html"><span class="n">36</span>Géotechnique 2D : chaleur dans le sol</a></li><li class="courant"><a href="../../fr/manuel/37-geotechnique-2d-temperatures-dans-les-phases.html"><span class="n">37</span>Géotechnique 2D : températures dans les phases</a><ol class="sections"><li><a href="#s37.1"><span class="n">37.1</span>Préparer le projet</a></li><li><a href="#s37.2"><span class="n">37.2</span>Températures d'une phase</a></li><li><a href="#s37.3"><span class="n">37.3</span>Structures</a></li><li><a href="#s37.4"><span class="n">37.4</span>Résultats</a></li></ol></li></ol><div class="partie">Stabilité, essais et fondations</div><ol><li><a href="../../fr/manuel/38-equilibre-limite-2d-stabilite-des-pentes.html"><span class="n">38</span>Équilibre limite 2D : stabilité des pentes</a></li><li><a href="../../fr/manuel/39-essais-de-laboratoire.html"><span class="n">39</span>Essais de laboratoire</a></li><li><a href="../../fr/manuel/40-monopieux-sous-charge-laterale.html"><span class="n">40</span>Monopieux sous charge latérale</a></li><li><a href="../../fr/manuel/41-sondages-au-penetrometre-statique.html"><span class="n">41</span>Sondages au pénétromètre statique</a></li><li><a href="../../fr/manuel/42-bibliotheque-de-materiaux.html"><span class="n">42</span>Bibliothèque de matériaux</a></li><li><a href="../../fr/manuel/43-consolidation-des-boues-en-grandes-deformations.html"><span class="n">43</span>Consolidation des boues en grandes déformations</a></li></ol></nav><main><h1 class="chapitre" id="c37"><span class="chap-label">Chapitre 37 </span><span class="chap-titre">Géotechnique 2D : températures dans les phases</span></h1>
+<p>Une phase peut changer la température du sol : gel artificiel, source de chaleur, géostructure énergétique, paroi chauffée. Le sol se
+dilate ou se contracte, et l'eau retenue monte en pression. Les équations et leur vérification sont
+au chapitre « Géotechnique 2D : températures dans les phases » des principes de calcul. Les matériaux thermiques, les conditions, les
+sources et les tubes sont ceux du chapitre précédent.</p>
+
+<h2 id="s37.1"><span class="num">37.1</span> Préparer le projet<a class="ancre" href="#s37.1" aria-hidden="true">#</a></h2>
+<div class="tableau"><table class='params'><thead><tr><th>Paramètre</th><th>Unité</th><th>Défaut</th><th>Signification</th></tr></thead><tbody><tr><td class='pn'><code>SoilMaterial.thermal</code></td><td class='pu'>—</td><td class='pd'>None</td><td>un <code>gt.ThermalMaterial</code>, exigé de tous les sols actifs dès qu'une phase a des températures ; la porosité et la courbe de rétention sont celles du sol</td></tr><tr><td class='pn'><code>Phase.temperature</code></td><td class='pu'>—</td><td class='pd'>None</td><td>les températures de la phase ; None : celles de la phase précédente</td></tr><tr><td class='pn'><code>Project.water</code></td><td class='pu'>—</td><td class='pd'>None</td><td>None : propriétés de l'eau à chaque température ; ou <code>gt.ConstantWater()</code></td></tr><tr><td class='pn'><code>Project.ice</code></td><td class='pu'>—</td><td class='pd'>None</td><td>None : <code>gt.Ice()</code></td></tr></tbody></table></div>
+<p>La phase initiale donne les premières températures, sans déformation. Les dilatations
+<code>expansion</code>, <code>expansion_y</code> et <code>expansion_z</code> du matériau valent 0 par défaut : sans elles, le squelette ne se dilate pas.</p>
+<p>Un sol au modèle hydraulique par défaut, <code>geo.Saturated()</code>, reste saturé au-dessus du niveau phréatique. Pour qu'un sol
+sèche, donnez-lui une courbe de rétention. Une phase sans niveau phréatique ni écoulement est sèche.</p>
+
+<h2 id="s37.2"><span class="num">37.2</span> Températures d'une phase<a class="ancre" href="#s37.2" aria-hidden="true">#</a></h2>
+<div class="tableau"><table>
+<tr><th>Objet</th><th>Températures</th><th>Phases</th></tr>
+<tr><td><code>gt.GeothermalGradient(surface_temperature, surface, gradient)</code></td><td>uniformes ou croissantes avec la profondeur</td><td>initiale, plastique, thermique, couplage complet</td></tr>
+<tr><td><code>gt.SteadyTemperature(conditions, …)</code></td><td>le régime permanent des conditions</td><td>initiale, plastique, thermique</td></tr>
+<tr><td><code>gt.TransientTemperature(conditions, …)</code></td><td>calculées dans le temps depuis la phase précédente</td><td>thermique, couplage complet</td></tr>
+</table></div>
+<div class="cmd" id="k101"><div class="cmd-tag">Syntaxe</div><pre>gt.<b>TransientTemperature</b>(conditions=(), sources=(), contacts=(), exchangers=(), options=gt.HeatOptions(), duration=None, steps=50, coupling_tolerance=1e-3)</pre></div>
+<div class="tableau"><table class='params'><thead><tr><th>Paramètre</th><th>Unité</th><th>Défaut</th><th>Signification</th></tr></thead><tbody><tr><td class='pn'><code>conditions, sources, contacts, exchangers</code></td><td class='pu'>—</td><td class='pd'>aucun</td><td>comme pour <code>gt.HeatTransfer</code> ; leurs variations comptent le temps depuis le début de la phase</td></tr><tr><td class='pn'><code>duration</code></td><td class='pu'>s</td><td class='pd'>None</td><td>durée d'une phase thermique ; None en couplage complet, où elle vient de <code>flow_deformation</code></td></tr><tr><td class='pn'><code>steps</code></td><td class='pu'>—</td><td class='pd'>50</td><td>pas de temps égaux d'une phase thermique</td></tr><tr><td class='pn'><code>coupling_tolerance</code></td><td class='pu'>K</td><td class='pd'>1e-3</td><td>couplage complet : écart de température qui arrête les itérations d'un pas</td></tr></tbody></table></div>
+<p>Quatre usages :</p>
+<div class="tableau"><table>
+<tr><th>But</th><th>Phases</th></tr>
+<tr><td>effet d'un changement connu, sol drainé ou non drainé</td><td>une phase plastique avec un gradient ou un régime permanent</td></tr>
+<tr><td>température après un temps donné, puis ses effets</td><td>une phase <code>kind=geo.PhaseKind.THERMAL</code>, puis une phase plastique</td></tr>
+<tr><td>pressions qui montent et se dissipent pendant le chauffage</td><td>une phase <code>kind=geo.PhaseKind.FULLY_COUPLED</code> avec <code>gt.TransientTemperature</code></td></tr>
+<tr><td>sécurité après le changement</td><td>une phase plastique, puis une phase de sécurité</td></tr>
+</table></div>
+<p>Une phase thermique ne change ni les contraintes ni les déplacements : la phase suivante, plastique ou en couplage complet, prend les
+déformations. Une phase qui change la température garde <code>sum_m_stage=1</code>.</p>
+
+<h2 id="s37.3"><span class="num">37.3</span> Structures<a class="ancre" href="#s37.3" aria-hidden="true">#</a></h2>
+<p>Les structures se dilatent quand leur matériau a une <code>expansion</code> (1/K). Les plaques, les géogrilles et les pieux ancrés suivent la
+température du sol qui les entoure. Un changement propre à une plaque, un ancrage ou un pieu se donne dans la phase, avec ou sans températures du
+sol : un buton au soleil, une dalle chauffée, le fluide d'un pieu énergétique.</p>
+<div class="cmd" id="k102"><div class="cmd-tag">Syntaxe</div><pre>geo.<b>Phase</b>(…, heating={buton: geo.TemperatureChange(25.0), paroi: geo.TemperatureChange(-5.0, difference=10.0)})</pre></div>
+<div class="tableau"><table class='params'><thead><tr><th>Paramètre</th><th>Unité</th><th>Défaut</th><th>Signification</th></tr></thead><tbody><tr><td class='pn'><code>expansion</code></td><td class='pu'>1/K</td><td class='pd'>0</td><td>dilatation linéique de <code>PlateMaterial</code>, <code>GeogridMaterial</code>, <code>AnchorMaterial</code> et <code>EmbeddedBeamMaterial</code></td></tr><tr><td class='pn'><code>thermal_thickness</code></td><td class='pu'>m</td><td class='pd'>None</td><td><code>PlateMaterial</code> : distance entre les faces, qui donne la courbure ; None : <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1.24em;vertical-align:-0.305em;"></span><span class="mord sqrt"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.935em;"><span class="svg-align" style="top:-3.2em;"><span class="pstrut" style="height:3.2em;"></span><span class="mord" style="padding-left:1em;"><span class="mord">12</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal" style="margin-right:0.05764em;">E</span><span class="mord mathnormal" style="margin-right:0.07847em;">I</span><span class="mord">/</span><span class="mord mathnormal" style="margin-right:0.05764em;">E</span><span class="mord mathnormal">A</span></span></span><span style="top:-2.895em;"><span class="pstrut" style="height:3.2em;"></span><span class="hide-tail" style="min-width:1.02em;height:1.28em;"><svg xmlns="http://www.w3.org/2000/svg" width="400em" height="1.28em" viewBox="0 0 400000 1296" preserveAspectRatio="xMinYMin slice"><path d="M263,681c0.7,0,18,39.7,52,119
+c34,79.3,68.167,158.7,102.5,238c34.3,79.3,51.8,119.3,52.5,120
+c340,-704.7,510.7,-1060.3,512,-1067
+l0 -0
+c4.7,-7.3,11,-11,19,-11
+H40000v40H1012.3
+s-271.3,567,-271.3,567c-38.7,80.7,-84,175,-136,283c-52,108,-89.167,185.3,-111.5,232
+c-22.3,46.7,-33.8,70.3,-34.5,71c-4.7,4.7,-12.3,7,-23,7s-12,-1,-12,-1
+s-109,-253,-109,-253c-72.7,-168,-109.3,-252,-110,-252c-10.7,8,-22,16.7,-34,26
+c-22,17.3,-33.3,26,-34,26s-26,-26,-26,-26s76,-59,76,-59s76,-60,76,-60z
+M1001 80h400000v40h-400000z"/></svg></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.305em;"><span></span></span></span></span></span></span></span></span></td></tr><tr><td class='pn'><code>TemperatureChange.mean</code></td><td class='pu'>K</td><td class='pd'>—</td><td>changement de la température moyenne</td></tr><tr><td class='pn'><code>TemperatureChange.difference</code></td><td class='pu'>K</td><td class='pd'>0</td><td>plaque : changement de l'écart entre la face gauche et la face droite, vues du début de la ligne vers sa fin</td></tr></tbody></table></div>
+<p>Chaque phase donne le changement qu'elle ajoute ; les phases suivantes le gardent. Un ancrage mis en tension dans une phase n'y reçoit pas de
+changement de température : donnez-le dans la suivante. Les phases K0, thermique, de sécurité, dynamique et modale n'en prennent pas. Pour une plaque
+continue hors du plan, en déformation plane, donnez <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0037em;">α</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mopen">(</span><span class="mord">1</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.06366em;">ν</span><span class="mclose">)</span></span></span></span>.</p>
+<p>L'exemple donne l'effort d'un buton en été et la flexion de la paroi en hiver.</p>
+<div class="exemple"><div class="ex-tete"><span>Exemple</span><code>examples/manuel/ex_geotechnique_structures_chauffees.py</code></div><pre class="code"><span class="co"># Fouille de 4 m butonnée (demi-coupe, axe de symétrie à gauche) : le buton s&#x27;échauffe de 25 K en</span>
+<span class="co"># été, puis la face de la paroi côté fouille se refroidit de 10 K en hiver.</span>
+<span class="kw">import</span> math
+
+<span class="kw">import</span> numpy <span class="kw">as</span> np
+
+<span class="kw">from</span> grain <span class="kw">import</span> geo
+<span class="kw">from</span> grain.units <span class="kw">import</span> kN, kPa, MPa
+
+ALPHA = <span class="nu">1.2e-5</span>  <span class="co"># acier [1/K]</span>
+
+
+<span class="kw">def</span> rectangle(x0: <span class="bi">float</span>, y0: <span class="bi">float</span>, x1: <span class="bi">float</span>, y1: <span class="bi">float</span>) -&gt; geo.SoilPolygon:
+    <span class="kw">return</span> geo.<span class="fn">SoilPolygon</span>([(x0, y0), (x1, y0), (x1, y1), (x0, y1)])
+
+
+ligne = geo.<span class="fn">GeometryLine</span>((<span class="nu">5</span>, <span class="nu">12</span>), (<span class="nu">5</span>, <span class="nu">4</span>), refinement=<span class="nu">0.5</span>, interface_left=<span class="kw">True</span>, interface_right=<span class="kw">True</span>)
+appui = geo.<span class="fn">GeometryPoint</span>((<span class="nu">5</span>, <span class="nu">11</span>))
+m = geo.<span class="fn">mesh_geometry</span>(geo.<span class="fn">Geometry</span>([rectangle(<span class="nu">0</span>, <span class="nu">8</span>, <span class="nu">5</span>, <span class="nu">12</span>), rectangle(<span class="nu">5</span>, <span class="nu">8</span>, <span class="nu">20</span>, <span class="nu">12</span>), rectangle(<span class="nu">0</span>, <span class="nu">0</span>, <span class="nu">20</span>, <span class="nu">8</span>)],
+                                   lines=[ligne], points=[appui]),
+                      options=geo.<span class="fn">MeshOptions</span>(element_type=geo.ElementType.T6))
+sable = geo.<span class="fn">SoilMaterial</span>(<span class="st">&quot;sable&quot;</span>, gamma_unsat=<span class="nu">18</span> * kN, gamma_sat=<span class="nu">20</span> * kN, E=<span class="nu">40</span> * MPa, nu=<span class="nu">0.3</span>,
+                         c=<span class="nu">5</span> * kPa, phi=math.<span class="fn">radians</span>(<span class="nu">32</span>), psi=math.<span class="fn">radians</span>(<span class="nu">2</span>))
+tout = {c.number: sable <span class="kw">for</span> c <span class="kw">in</span> m.partition.clusters}
+fouille = m.partition.<span class="fn">cluster_at</span>((<span class="nu">2</span>, <span class="nu">10</span>)).number
+paroi = geo.<span class="fn">Plate</span>(<span class="st">&quot;paroi&quot;</span>, ligne, geo.<span class="fn">PlateMaterial</span>(<span class="st">&quot;palplanches&quot;</span>, EA=<span class="nu">3.8e9</span>, EI=<span class="nu">7.6e7</span>, w=<span class="nu">1.4</span> * kN, expansion=ALPHA,
+                                                    thermal_thickness=<span class="nu">0.4</span>))
+interfaces = [geo.<span class="fn">Interface</span>(<span class="st">&quot;fouille&quot;</span>, ligne, side=geo.InterfaceSide.RIGHT, R_inter=<span class="nu">0.67</span>),
+              geo.<span class="fn">Interface</span>(<span class="st">&quot;terre&quot;</span>, ligne, side=geo.InterfaceSide.LEFT, R_inter=<span class="nu">0.67</span>)]
+tube = geo.<span class="fn">AnchorMaterial</span>(<span class="st">&quot;tube&quot;</span>, EA=<span class="nu">2.5e9</span>, spacing=<span class="nu">4.0</span>, expansion=ALPHA)
+buton = geo.<span class="fn">Anchor</span>(<span class="st">&quot;buton&quot;</span>, appui, geo.<span class="fn">FixedEnd</span>((-<span class="nu">1</span>, <span class="nu">0</span>), <span class="nu">5.0</span>), tube)  <span class="co"># demi-longueur : jusqu&#x27;à l&#x27;axe</span>
+structures: <span class="bi">list</span>[geo.Structure] = [paroi, *interfaces, buton]
+
+initiale = geo.<span class="fn">Phase</span>(<span class="st">&quot;initiale&quot;</span>, kind=geo.PhaseKind.K0_PROCEDURE, soil=tout)
+ecran = geo.<span class="fn">Phase</span>(<span class="st">&quot;paroi et buton&quot;</span>, parent=initiale, soil=tout, structures=structures)
+creusee = geo.<span class="fn">Phase</span>(<span class="st">&quot;fouille&quot;</span>, parent=ecran, soil={n: s <span class="kw">for</span> n, s <span class="kw">in</span> tout.<span class="fn">items</span>() <span class="kw">if</span> n != fouille}, structures=structures)
+ete = geo.<span class="fn">Phase</span>(<span class="st">&quot;été&quot;</span>, parent=creusee, soil=creusee.soil, structures=structures,
+                heating={buton: geo.<span class="fn">TemperatureChange</span>(<span class="nu">25.0</span>)})
+<span class="co"># la ligne descend : sa gauche est côté terre ; la face de droite, côté fouille, perd 10 K, la moyenne 5 K</span>
+hiver = geo.<span class="fn">Phase</span>(<span class="st">&quot;hiver&quot;</span>, parent=creusee, soil=creusee.soil, structures=structures,
+                  heating={paroi: geo.<span class="fn">TemperatureChange</span>(-<span class="nu">5.0</span>, difference=<span class="nu">10.0</span>)})
+phases = [initiale, ecran, creusee, ete, hiver]
+r = geo.<span class="fn">run</span>(geo.<span class="fn">Project</span>(<span class="st">&quot;fouille butonnée&quot;</span>, mesh=m.mesh, phases=phases, structures=structures))
+<span class="kw">for</span> p <span class="kw">in</span> (creusee, ete, hiver):
+    s = r[p].structures
+    <span class="bi">print</span>(<span class="st">f&quot;</span>{p.name:<span class="st">8s</span>}<span class="st">: buton </span>{s.<span class="fn">anchor_force</span>(buton) * tube.spacing / kN:<span class="st">7.1f</span>}<span class="st"> kN, </span><span class="st">&quot;</span>
+          <span class="st">f&quot;</span><span class="st">|M| max </span>{np.<span class="fn">abs</span>(s.<span class="fn">plate_forces</span>(paroi).M).<span class="fn">max</span>() / kN:<span class="st">5.1f</span>}<span class="st"> kN m/m</span><span class="st">&quot;</span>)
+gain = (r[creusee].structures.<span class="fn">anchor_force</span>(buton) - r[ete].structures.<span class="fn">anchor_force</span>(buton)) * tube.spacing
+bloque = tube.EA * ALPHA * <span class="nu">25</span>
+<span class="bi">print</span>(<span class="st">f&quot;</span><span class="st">l&#x27;échauffement ajoute </span>{gain / kN:<span class="st">.0f</span>}<span class="st"> kN, </span>{<span class="nu">100</span> * gain / bloque:<span class="st">.0f</span>}<span class="st"> % de E A alpha dT = </span>{bloque / kN:<span class="st">.0f</span>}<span class="st"> kN</span><span class="st">&quot;</span>)
+<span class="kw">assert</span> <span class="nu">0</span> &lt; gain &lt; bloque
+</pre><div class="ex-sortie-tete">Sortie obtenue</div><pre class="sortie">fouille : buton   -85.3 kN, |M| max  18.6 kN m/m
+été     : buton  -177.7 kN, |M| max  23.2 kN m/m
+hiver   : buton  -112.3 kN, |M| max  36.0 kN m/m
+l&#x27;échauffement ajoute 92 kN, 12 % de E A alpha dT = 750 kN
+</pre></div>
+
+<h2 id="s37.4"><span class="num">37.4</span> Résultats<a class="ancre" href="#s37.4" aria-hidden="true">#</a></h2>
+<p><code>PhaseResults.temperatures</code> (<code>gt.PhaseTemperatures</code>) donne la température aux nœuds, la chaleur qui sort par les bords,
+l'état des tubes et, dans le temps, la chaleur emmagasinée par pas (<code>history</code>). Les points de contrainte portent
+<code>temperature</code> et <code>ice_saturation</code>, les nœuds suivis <code>temperature</code> après chaque pas.</p>
+<p>Le pas de temps d'un couplage complet double tant que les itérations convergent. Bornez-le par <code>max_time_step</code> pour suivre une pointe
+de pression : le schéma implicite l'étale quand le pas est long.</p>
+<p>L'exemple suit une couche qui gèle, puis la surpression autour d'une source de chaleur.</p>
+<div class="exemple"><div class="ex-tete"><span>Exemple</span><code>examples/manuel/ex_geotechnique_thermomecanique.py</code></div><pre class="code"><span class="co"># Températures dans les phases. 1) Une couche de limon gèle : le gonflement de l&#x27;eau la soulève,</span>
+<span class="co"># comparé à la formule. 2) Une source de chaleur ponctuelle dans une argile raide saturée (axisymétrie) :</span>
+<span class="co"># la surpression monte puis se dissipe, comparée à Booker et Savvidou (1985).</span>
+<span class="kw">import</span> math
+
+<span class="kw">from</span> grain <span class="kw">import</span> geo
+<span class="kw">from</span> grain <span class="kw">import</span> geo_thermal <span class="kw">as</span> gt
+
+<span class="co"># 1) le gel, eps_x = eps_z = 0 et sigma_y = 0 : eps_y = eps_libre (1 + nu) / (1 - nu)</span>
+nu, porosite, reste = <span class="nu">0.3</span>, <span class="nu">0.4</span>, <span class="nu">0.2</span>
+limon = geo.<span class="fn">SoilMaterial</span>(
+    <span class="st">&quot;limon&quot;</span>, model=geo.SoilModel.LINEAR_ELASTIC, E=<span class="nu">30e6</span>, nu=nu, porosity=porosite,
+    thermal=gt.<span class="fn">ThermalMaterial</span>(conductivity=<span class="nu">3.0</span>, specific_heat=<span class="nu">800.0</span>, expansion=<span class="nu">1e-5</span>,
+                               freezing=gt.<span class="fn">TableFreezing</span>([(-<span class="nu">1.0</span>, reste), (<span class="nu">0.0</span>, <span class="nu">1.0</span>)])))
+maillage = geo.<span class="fn">mesh_layered_rectangle</span>((<span class="nu">0</span>, <span class="nu">1</span>), (<span class="nu">0</span>, <span class="nu">2</span>), element_size=<span class="nu">0.5</span>)
+nappe = geo.<span class="fn">PhreaticLevel</span>([(<span class="nu">0</span>, <span class="nu">2</span>), (<span class="nu">1</span>, <span class="nu">2</span>)])
+initiale = geo.<span class="fn">Phase</span>(<span class="st">&quot;initiale&quot;</span>, kind=geo.PhaseKind.K0_PROCEDURE, soil={<span class="nu">1</span>: limon}, phreatic_level=nappe,
+                     temperature=gt.<span class="fn">GeothermalGradient</span>(<span class="nu">4.0</span>, <span class="nu">2</span>, <span class="nu">0</span>))
+gel = geo.<span class="fn">Phase</span>(<span class="st">&quot;gel&quot;</span>, parent=initiale, soil={<span class="nu">1</span>: limon}, phreatic_level=nappe,
+                temperature=gt.<span class="fn">GeothermalGradient</span>(-<span class="nu">6.0</span>, <span class="nu">2</span>, <span class="nu">0</span>))
+resultat = geo.<span class="fn">run</span>(geo.<span class="fn">Project</span>(<span class="st">&quot;gel&quot;</span>, mesh=maillage, phases=[initiale, gel], water=gt.<span class="fn">ConstantWater</span>()))[gel]
+libre = <span class="nu">1e-5</span> * -<span class="nu">10</span> + porosite * (<span class="nu">1</span> - reste) * (<span class="nu">1000</span> / <span class="nu">917</span> - <span class="nu">1</span>) / <span class="nu">3</span>  <span class="co"># contraction, puis glace</span>
+souleve = <span class="bi">float</span>(resultat.displacement[:, <span class="nu">1</span>].<span class="fn">max</span>())
+<span class="bi">print</span>(<span class="st">f&quot;</span><span class="st">soulèvement par le gel : </span>{<span class="nu">1e3</span> * souleve:<span class="st">.2f</span>}<span class="st"> mm (formule : </span>{<span class="nu">2e3</span> * libre * (<span class="nu">1</span> + nu) / (<span class="nu">1</span> - nu):<span class="st">.2f</span>}<span class="st"> mm)</span><span class="st">&quot;</span>)
+<span class="kw">assert</span> <span class="bi">abs</span>(souleve - <span class="nu">2</span> * libre * (<span class="nu">1</span> + nu) / (<span class="nu">1</span> - nu)) &lt; <span class="nu">1e-6</span>
+
+<span class="co"># 2) la source de 300 W ; le demi-espace au-dessus d&#x27;elle en reçoit la moitié</span>
+argile = geo.<span class="fn">SoilMaterial</span>(
+    <span class="st">&quot;argile raide&quot;</span>, model=geo.SoilModel.LINEAR_ELASTIC, E=<span class="nu">5e9</span>, nu=<span class="nu">0.3</span>, nu_u=<span class="nu">0.4999</span>, porosity=<span class="nu">0.16</span>, k_x=<span class="nu">1.962e-13</span>,
+    thermal=gt.<span class="fn">ThermalMaterial</span>(conductivity=<span class="nu">1.838</span>, specific_heat=<span class="nu">917.654</span>, density=<span class="nu">2290.0</span>, expansion=<span class="nu">1.5e-5</span>))
+rayon = <span class="nu">20.0</span>
+massif = geo.<span class="fn">Geometry</span>([geo.<span class="fn">SoilPolygon</span>([(<span class="nu">0</span>, <span class="nu">0</span>), (rayon, <span class="nu">0</span>), (rayon, rayon), (<span class="nu">0</span>, rayon)])],
+                      points=[geo.<span class="fn">GeometryPoint</span>((<span class="nu">0</span>, <span class="nu">0</span>), <span class="nu">0.1</span>)])
+maillage = geo.<span class="fn">mesh_geometry</span>(massif, options=geo.<span class="fn">MeshOptions</span>(coarseness=geo.Coarseness.VERY_COARSE)).mesh
+nappe = geo.<span class="fn">PhreaticLevel</span>([(<span class="nu">0</span>, rayon), (rayon, rayon)])
+repos = geo.<span class="fn">Phase</span>(<span class="st">&quot;repos&quot;</span>, kind=geo.PhaseKind.K0_PROCEDURE, soil={<span class="nu">1</span>: argile}, phreatic_level=nappe,
+                  temperature=gt.<span class="fn">GeothermalGradient</span>(<span class="nu">0.0</span>, <span class="nu">0</span>, <span class="nu">0</span>))
+annees = <span class="nu">0.3</span>
+duree = annees * <span class="nu">365.25</span> * <span class="nu">86400</span>
+chauffage = geo.<span class="fn">Phase</span>(
+    <span class="st">&quot;chauffage&quot;</span>, kind=geo.PhaseKind.FULLY_COUPLED, parent=repos, soil={<span class="nu">1</span>: argile}, phreatic_level=nappe,
+    temperature=gt.<span class="fn">TransientTemperature</span>(sources=[gt.<span class="fn">PointHeatSource</span>((<span class="nu">0</span>, <span class="nu">0</span>), <span class="nu">150.0</span>)]),
+    flow_deformation=geo.<span class="fn">FlowDeformation</span>(
+        duration=duree, first_time_step=<span class="nu">2e3</span>, max_time_step=<span class="nu">2e5</span>,
+        conditions=[geo.<span class="fn">HeadBoundary</span>((rayon, <span class="nu">0</span>), (rayon, rayon), rayon), geo.<span class="fn">HeadBoundary</span>((<span class="nu">0</span>, rayon), (rayon, rayon), rayon)]))
+projet = geo.<span class="fn">Project</span>(<span class="st">&quot;source de chaleur&quot;</span>, mesh=maillage, phases=[repos, chauffage], model_type=geo.ModelType.AXISYMMETRY,
+                     boundary=geo.<span class="fn">BoundaryConditions</span>(y_min=geo.Fixity.NORMAL),  <span class="co"># plan de symétrie</span>
+                     water=gt.<span class="fn">ConstantWater</span>(density=<span class="nu">1000.0</span>, specific_heat=<span class="nu">4280.0</span>, expansion=<span class="nu">4e-4</span>),
+                     tracked=geo.<span class="fn">TrackedPoints</span>(stress_points=[(<span class="nu">1</span>, <span class="nu">0</span>)]))
+resultat = geo.<span class="fn">run</span>(projet)[chauffage]
+suivi = resultat.tracked_stress_points[<span class="nu">0</span>]
+
+conductivite = <span class="nu">0.84</span> * <span class="nu">1.838</span> + <span class="nu">0.16</span> * <span class="nu">0.6</span>
+capacite = <span class="nu">0.84</span> * <span class="nu">2290</span> * <span class="nu">917.654</span> + <span class="nu">0.16</span> * <span class="nu">1000</span> * <span class="nu">4280</span>
+diffusivite = conductivite / capacite
+module = <span class="nu">5e9</span> * <span class="nu">0.7</span> / (<span class="nu">1.3</span> * <span class="nu">0.4</span>)  <span class="co"># oedométrique</span>
+consolidation = <span class="nu">1.962e-13</span> / <span class="nu">9810</span> * module
+dilatation = <span class="nu">0.84</span> * <span class="nu">4.5e-5</span> + <span class="nu">0.16</span> * <span class="nu">4e-4</span>  <span class="co"># des grains et de l&#x27;eau</span>
+squelette = <span class="nu">5e9</span> / (<span class="nu">3</span> * <span class="nu">0.4</span>) * <span class="nu">4.5e-5</span>
+
+
+<span class="kw">def</span> surpression(r: <span class="bi">float</span>, t: <span class="bi">float</span>) -&gt; <span class="bi">float</span>:
+    <span class="kw">def</span> f(a: <span class="bi">float</span>) -&gt; <span class="bi">float</span>:
+        <span class="kw">return</span> math.<span class="fn">erfc</span>(r / (<span class="nu">2</span> * math.<span class="fn">sqrt</span>(a * t)))
+    x = (dilatation * module - squelette) / (<span class="nu">1</span> - consolidation / diffusivite)
+    <span class="kw">return</span> x * <span class="nu">300</span> / (<span class="nu">4</span> * math.pi * conductivite * r) * (f(diffusivite) - f(consolidation))
+
+
+temps = [pas.time <span class="kw">for</span> pas <span class="kw">in</span> resultat.history]
+x, y = suivi.position
+distance = math.<span class="fn">hypot</span>(x, y)
+<span class="kw">for</span> jours <span class="kw">in</span> (<span class="nu">20</span>, <span class="nu">40</span>, <span class="nu">60</span>, <span class="nu">100</span>):
+    i = <span class="bi">min</span>(<span class="bi">range</span>(<span class="bi">len</span>(temps)), key=<span class="kw">lambda</span> k: <span class="bi">abs</span>(temps[k] - jours * <span class="nu">86400</span>))
+    calculee = <span class="bi">float</span>(suivi.states.p_water[i]) - <span class="nu">9810</span> * (rayon - y)
+    exacte = surpression(distance, temps[i])
+    <span class="bi">print</span>(<span class="st">f&quot;</span>{temps[i] / <span class="nu">86400</span>:<span class="st">4.0f</span>}<span class="st"> j à 1 m : </span>{suivi.states.temperature[i]:<span class="st">5.1f</span>}<span class="st"> °C, surpression </span>{calculee / <span class="nu">1e3</span>:<span class="st">5.0f</span>}<span class="st"> kPa </span><span class="st">&quot;</span>
+          <span class="st">f&quot;</span><span class="st">(solution : </span>{exacte / <span class="nu">1e3</span>:<span class="st">.0f</span>}<span class="st">)</span><span class="st">&quot;</span>)
+    <span class="kw">assert</span> <span class="bi">abs</span>(calculee - exacte) &lt; <span class="nu">0.04</span> * exacte
+</pre><div class="ex-sortie-tete">Sortie obtenue</div><pre class="sortie">soulèvement par le gel : 35.49 mm (formule : 35.49 mm)
+  19 j à 1 m :   7.2 °C, surpression  3258 kPa (solution : 3364)
+  40 j à 1 m :   9.4 °C, surpression  3115 kPa (solution : 3117)
+  61 j à 1 m :  10.3 °C, surpression  2791 kPa (solution : 2781)
+ 100 j à 1 m :  11.3 °C, surpression  2341 kPa (solution : 2331)
+</pre></div>
+
+<div class="suite"><a href="36-geotechnique-2d-chaleur-dans-le-sol.html"><span class="lib">Précédent</span>36. Géotechnique 2D : chaleur dans le sol</a><a class="suiv" href="38-equilibre-limite-2d-stabilite-des-pentes.html"><span class="lib">Suivant</span>38. Équilibre limite 2D : stabilité des pentes</a></div><footer class="pied">grain — licence MIT</footer></main></div></body></html>

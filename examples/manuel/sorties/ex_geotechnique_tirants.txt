@@ -1,0 +1,2 @@
+service (P0 = 200 kN) : effort du tirant 200.0 kN, tête du scellement déplacée de 6.618 mm vers A, N en tête 200.0 kN
+arrachement (P0 = 375 kN) : Sigma M_stage = 0.8001 (T_max L_g / P0 = 0.8000)

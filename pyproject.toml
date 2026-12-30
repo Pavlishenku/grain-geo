@@ -1,0 +1,47 @@
+[build-system]
+requires = ["scikit-build-core>=0.10"]
+build-backend = "scikit_build_core.build"
+
+[project]
+name = "grain-geo"
+version = "1.0.0"
+description = "2D geotechnical finite elements: C++20 kernel, Python API"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = ["numpy"]
+authors = [{ name = "Anas Hafid" }]
+license = { text = "MIT" }
+keywords = ["finite element", "geotechnics", "soil mechanics", "soil-structure interaction", "Eurocode", "staged construction"]
+classifiers = [
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+    "Programming Language :: C++",
+    "Topic :: Scientific/Engineering",
+    "Typing :: Typed",
+]
+
+[tool.scikit-build]
+minimum-version = "build-system.requires"
+build-dir = "build-wheel/{wheel_tag}"
+cmake.version = ">=3.26"
+cmake.build-type = "Release"
+ninja.make-fallback = true
+cmake.define = { GRAIN_PYTHON = "ON", GRAIN_NATIVE = "OFF" }
+wheel.packages = []
+sdist.exclude = [
+    "docs/**", "site/**", "bench/**", "build*/**", "dist/**",
+    "*.txt", "!CMakeLists.txt",
+    ".github/**",
+]
+sdist.include = ["third_party/eigen/**", "third_party/pybind11/**", "python/grain/*.pyi", "python/grain/py.typed"]
+
+[project.optional-dependencies]
+pandas = ["pandas"]
+
+[project.urls]
+Documentation = "https://pavlishenku.github.io/grain-geo/"
+Source = "https://github.com/Pavlishenku/grain-geo"

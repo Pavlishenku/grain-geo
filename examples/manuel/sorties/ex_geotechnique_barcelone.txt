@@ -1,0 +1,13 @@
+succion [kPa], indice de compression, pression de plastification [kPa]
+   0 0.0970   60.0
+ 100 0.0844   95.3
+ 300 0.0807  112.6
+indice des vides sous 20 kPa, sous 400 kPa, puis mouillé sous 400 kPa
+0.8000 0.6798 0.6075
+mouillé sous 20 kPa, puis chargé à 400 kPa
+0.8029 0.6075
+tassement de la bande [mm]
+chargement     68.6
+2 m mouillés  186.7
+6 m mouillés  435.3
+sans succion  396.7

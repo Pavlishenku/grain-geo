@@ -1,0 +1,3 @@
+capacity Q = 659.5 kN/m; default skin stiffness R_S = 6.799 MPa/m
+service (0.4 Q): head settlement 8.34 mm, N at the head -263.8 kN/m, foot force 57.9 kN/m
+failure (1.25 Q): Sigma M_stage = 0.8003 (Q / P = 0.8), foot force 250.0 kN/m (F_max / L_s = 250.0)

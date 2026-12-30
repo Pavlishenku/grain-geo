@@ -1,0 +1,3 @@
+excavation of 1 m: heave 5.35 mm (closed form 5.35 mm)
+excavation of 2 m: heave 10.70 mm (closed form 10.70 mm)
+excavation of 3 m: heave 16.05 mm (closed form 16.05 mm)

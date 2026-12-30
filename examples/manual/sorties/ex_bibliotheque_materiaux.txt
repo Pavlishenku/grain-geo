@@ -1,0 +1,3 @@
+Sand: E' = 30 MPa, drained (Drained triaxial tests, borehole F2)
+Clay: E' = 8 MPa, undrained_b (Vane tests, 4 to 9 m)
+2 materials added, 1 renamed: Sand, Sand (2), Clay

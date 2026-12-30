@@ -1,0 +1,13 @@
+suction [kPa], compression index, yield pressure [kPa]
+   0 0.0970   60.0
+ 100 0.0844   95.3
+ 300 0.0807  112.6
+void ratio at 20 kPa, at 400 kPa, then wetted at 400 kPa
+0.8000 0.6798 0.6075
+wetted at 20 kPa, then loaded to 400 kPa
+0.8029 0.6075
+settlement of the strip [mm]
+loading        68.6
+2 m wetted    186.7
+6 m wetted    435.3
+no suction    396.7

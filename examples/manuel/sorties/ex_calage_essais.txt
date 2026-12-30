@@ -1,0 +1,5 @@
+E50 = 30.2 ± 0.5 MPa (30)
+m = 0.50 ± 0.01 (0,50)
+φ' = 35.0 ± 0.1° (35)
+écart-type des résidus : 3.1 kPa (erreur posée : 3,0 kPa)
+corrélation E50 - φ' : -0.42

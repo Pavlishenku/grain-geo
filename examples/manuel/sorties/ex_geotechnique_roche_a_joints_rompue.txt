@@ -1,0 +1,9 @@
+ β (°)   calcul (MPa)   formes fermées (MPa)   rupture
+   0.0         6.0885                 6.0885   roche
+  20.0         6.0885                 6.0885   roche
+  30.0         5.2011                 5.2011   joint
+  45.0         1.6232                 1.6232   joint
+  57.5         1.3598                 1.3598   joint
+  75.0         1.9800                 1.9800   joint
+  85.0         5.2011                 5.2011   joint
+  90.0         6.0885                 6.0885   roche
